@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react'
-import poolside from '@/assets/photos/poolside.webp'
+import pool from '@/assets/photos/pool.webp'
 import { TransitionLink } from '@/app/transition'
 import { useUI } from '@/app/ui'
-import { ProductCard } from '@/components/sections/product-card'
-import { ColourBlock } from '@/components/sections/colour-block'
+import { Perks } from '@/components/home/perks'
+import { ShopRow } from '@/components/home/shop-row'
 import { Button } from '@/components/ui/button'
 import { SETS } from '@/data/sets'
 import { useDocumentTitle } from '@/hooks/use-document-title'
@@ -67,7 +67,7 @@ export function CollectionPage() {
           collection 01 · april 2027
         </p>
         <h1 className="display" data-split>
-          the <em>sets</em>
+          the sets
         </h1>
         <p className="page-head__sub" data-reveal>
           Four colourways to start. Each set is a modest one-piece with matching shorts that go over the top.
@@ -76,39 +76,21 @@ export function CollectionPage() {
 
       <ColourCloud />
 
-      <section className="card-sec">
-        <div className="wrap">
-          <div className="card-sec__card">
-            <p className="card-sec__title" data-reveal>
-              modest, modern swim sets for teen girls
-            </p>
-            <div className="card-sec__grid">
-              {SETS.map((s) => (
-                <ProductCard key={s.slug} set={s} />
-              ))}
-            </div>
-            <Button variant="coral" className="card-sec__cta" onClick={() => openSheet('waitlist')} data-reveal>
-              join the waitlist for april
-            </Button>
+      <ShopRow title="all sets" sub="tap a set to see it up close" all={false} />
+
+      <Perks />
+
+      <section className="wrap">
+        <div className="banner">
+          <img src={pool} alt="" loading="lazy" decoding="async" data-zoom />
+          <div className="banner__card" data-reveal>
+            <p className="eyebrow">every set, two pieces</p>
+            <h2 className="h2">modest, stylish and completely your own</h2>
+            <p>Wear them together and you are set, or mix colours across the collection.</p>
+            <Button onClick={() => openSheet('waitlist')}>join the waitlist</Button>
           </div>
         </div>
       </section>
-
-      <ColourBlock
-        tone="seafoam"
-        flip
-        eyebrow="every set, two pieces"
-        title={
-          <>
-            modest, stylish and <em>completely your own.</em>
-          </>
-        }
-        text="Wear them together and you are set, or mix colours across the collection."
-        action={<Button onClick={() => openSheet('waitlist')}>join the waitlist</Button>}
-        image={poolside}
-        alt="The coral pink set folded on a white towel at the edge of a pool"
-        badge="two pieces · one set · collection 01 · "
-      />
     </div>
   )
 }

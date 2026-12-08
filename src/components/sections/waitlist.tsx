@@ -1,9 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { ArrowUpRight } from 'lucide-react'
-import { useLocation } from 'react-router'
 import { toast } from 'sonner'
 import { useUI } from '@/app/ui'
-import { Badge } from '@/components/brand/badge'
 import { Sun } from '@/components/brand/sun'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
@@ -32,8 +30,6 @@ type FormProps = {
   done?: string
   idle?: string
   className?: string
-  /** on berry */
-  dark?: boolean
   onDone?: () => void
 }
 
@@ -45,7 +41,6 @@ export function WaitlistForm({
   done = 'You are on the list. See you in the sun this April.',
   idle = 'Launch news and first pick of Collection 01. Nothing else.',
   className,
-  dark,
   onDone,
 }: FormProps) {
   const [email, setEmail] = useState('')
@@ -87,7 +82,6 @@ export function WaitlistForm({
           className={cn(
             'h-[46px] flex-1 rounded-full border-berry/25 bg-white/55 px-5 text-[15px] text-berry shadow-none placeholder:text-berry/45 focus-visible:border-berry focus-visible:ring-0 aria-invalid:border-[#A3263C] aria-invalid:ring-0 md:text-[15px]',
             cta && 'h-10 border-0 bg-transparent focus-visible:border-0',
-            dark && 'border-cream/35 bg-transparent text-cream placeholder:text-cream/55 focus-visible:border-cream',
           )}
         />
         {cta ? (
@@ -95,39 +89,23 @@ export function WaitlistForm({
             {cta}
           </Button>
         ) : (
-          <Button
-            type="submit"
-            size="icon"
-            variant={dark ? 'coral' : 'outline'}
-            className={cn('shrink-0', !dark && 'border-berry/25')}
-            aria-label="Join the waitlist"
-          >
+          <Button type="submit" size="icon" variant="outline" className="shrink-0 border-berry/25" aria-label="Join the waitlist">
             <ArrowUpRight />
           </Button>
         )}
       </div>
-      <p id={`${id}-note`} className={cn('form-note', dark && 'form-note--dark', note?.error && 'form-note--error')} aria-live="polite">
+      <p id={`${id}-note`} className={cn('form-note', note?.error && 'form-note--error')} aria-live="polite">
         {note?.text ?? idle}
       </p>
     </form>
   )
 }
 
-/** Floating round "join the waitlist" stamp + its dialog */
+/** Floating "join the waitlist" pill + its dialog (after K2O's rewards button) */
 export function WaitlistDialog() {
   const { sheet, openSheet, closeSheet, menuOpen } = useUI()
   const open = sheet === 'waitlist'
   const [footer, setFooter] = useState(false)
-  // set pages carry their own notify form
-  const onSet = /^\/sets\/[^/]+/.test(useLocation().pathname)
-  // appears once you are past the first screen
-  const [past, setPast] = useState(false)
-  useEffect(() => {
-    const onScroll = () => setPast(window.scrollY > window.innerHeight * 0.6)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
   // step aside once the footer (with its own sign-up) is on screen
   useEffect(() => {
@@ -141,11 +119,15 @@ export function WaitlistDialog() {
     <>
       <button
         type="button"
-        className={cn('float-badge', (menuOpen || open || footer || onSet || !past) && 'is-hidden')}
+        className={cn('float-cta', (menuOpen || open || footer) && 'is-hidden')}
         onClick={() => openSheet('waitlist')}
-        aria-label="Join the waitlist"
       >
-        <Badge text="join the waitlist · join the waitlist · " />
+        <span className="float-cta__sun" aria-hidden="true">
+          <Sun />
+        </span>
+        <span>
+          <span className="float-cta__long">join the </span>waitlist
+        </span>
       </button>
       <Dialog open={open} onOpenChange={(o) => !o && closeSheet()}>
         <DialogContent

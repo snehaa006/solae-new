@@ -70,11 +70,11 @@
 }
 
 :root {
-  --background: #FAF2E3;          /* brand cream */
+  --background: #FFFAF2;          /* page cream */
   --foreground: #6B1F4A;          /* berry */
   --card: #FFFCF6;                /* paper */
   --card-foreground: #6B1F4A;
-  --popover: #FAF2E3;
+  --popover: #FFFAF2;
   --popover-foreground: #6B1F4A;
   --primary: #6B1F4A;             /* berry */
   --primary-foreground: #FAF2E3;
@@ -93,7 +93,7 @@
 
 @layer base {
   * { @apply border-border outline-ring/50; }
-  html { @apply font-sans; background: #FAF2E3; }
+  html { @apply font-sans; background: #FFFAF2; }
   body { @apply bg-background text-foreground; }
   button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
 }

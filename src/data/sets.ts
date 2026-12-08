@@ -14,7 +14,7 @@ export type SwimSet = {
   name: string
   /** one-piece colour, used for swatches */
   color: string
-  /** soft field behind the product photo (matches the photo's own background) */
+  /** soft field behind the product photo */
   tint: string
   /** print background + motif colours, for the CSS print swatch */
   printBg: string
@@ -36,7 +36,7 @@ export const SETS: SwimSet[] = [
     no: '01',
     name: 'Berry',
     color: COLORS.berry,
-    tint: '#F9D7D0',
+    tint: COLORS.shell,
     printBg: COLORS.berry,
     printInk: COLORS.apricot,
     photo: setBerry,
@@ -49,7 +49,7 @@ export const SETS: SwimSet[] = [
     no: '02',
     name: 'Coral Pink',
     color: COLORS.coral,
-    tint: '#FDEADD',
+    tint: '#FCE6DD',
     printBg: COLORS.coral,
     printInk: COLORS.berry,
     photo: setCoral,
@@ -62,7 +62,7 @@ export const SETS: SwimSet[] = [
     no: '03',
     name: 'Seafoam',
     color: COLORS.seafoam,
-    tint: '#DEF0E7',
+    tint: COLORS.seafoamLight,
     printBg: COLORS.seafoam,
     printInk: COLORS.berry,
     photo: setSeafoam,
@@ -75,7 +75,7 @@ export const SETS: SwimSet[] = [
     no: '04',
     name: 'Apricot',
     color: COLORS.apricot,
-    tint: '#F4E9D4',
+    tint: COLORS.creamDeep,
     printBg: COLORS.apricot,
     printInk: COLORS.berry,
     photo: setApricot,

@@ -2,13 +2,11 @@
 
 Website for **Solae**, modest swim sets for teen girls.
 
-The design is built from flat fields of the brand colours (coral, berry, seafoam,
-apricot, shell) on cream, drawing on the client's references: a coral ticker, icon
-band and colour blocks with turning stamps; a three-panel hero, featured product grid
-and two-voice headlines; a ribbon of words and a white product card; checkered bands
-and arched photo frames; a huge serif word on the story hero and the wordmark set
-across the footer. The spiral sun, coastal motifs and fonts (Lora headings, Poppins
-body) come from the brand kit.
+The layout follows a soft direct-to-consumer storefront: rounded, inset photo frames,
+a berry announcement pill, product tiles on pastel grounds, polaroids, white cards,
+pill buttons and a beige footer. The brand's spiral sun, coastal motifs, colours and
+fonts (Lora italic headings, Poppins body) come from the brand kit. A fine line that
+ends in the Solae sun is used as the divider and accent.
 
 ## Stack
 
@@ -22,10 +20,10 @@ body) come from the brand kit.
 
 | Path | Page |
 | --- | --- |
-| `/` | Home: three-panel hero with a ribbon of words, icon band, product grid, what makes a set, colour block, about, photo frames |
-| `/sets` | The launch collection: colourway names around the set, product card, colour block |
+| `/` | Home: hero, benefits strip, product row, feature band, about, photo row |
+| `/sets` | The launch collection: colourway names around the set, product grid, banner |
 | `/sets/:slug` | One swim set (`berry`, `coral-pink`, `seafoam`, `apricot`): gallery, colourways, notify form, FAQ, packaging details. An unknown slug shows the 404 page |
-| `/story` | Our story: the name, vision, mission, how Solae feels, colour block |
+| `/story` | Our story: the name, vision, mission, how Solae feels |
 | `*` | 404, "Lost at sea" |
 
 ## Scripts

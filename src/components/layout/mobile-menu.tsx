@@ -3,7 +3,7 @@ import { X } from 'lucide-react'
 import { TransitionLink } from '@/app/transition'
 import { useUI } from '@/app/ui'
 import { Logo } from '@/components/brand/logo'
-import { Sun } from '@/components/brand/sun'
+import { Swoosh } from '@/components/brand/swoosh'
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet'
 
 const i = (n: number) => ({ '--i': n }) as CSSProperties
@@ -17,7 +17,7 @@ export function MobileMenu() {
         side="top"
         showCloseButton={false}
         showOverlay={false}
-        className="menu z-[95] bg-berry text-cream gap-0 border-0 shadow-none data-[side=top]:h-svh data-[side=top]:border-0 data-open:animate-menu-in data-closed:animate-menu-out"
+        className="menu z-[95] gap-0 border-0 shadow-none data-[side=top]:h-svh data-[side=top]:border-0 data-open:animate-menu-in data-closed:animate-menu-out"
       >
         <SheetTitle className="sr-only">Menu</SheetTitle>
         <SheetDescription className="sr-only">Site navigation</SheetDescription>
@@ -39,7 +39,7 @@ export function MobileMenu() {
           </div>
         </nav>
         <div className="menu__foot">
-          <Sun className="menu__sun" />
+          <Swoosh long />
           <p>collection 01 · april 2027</p>
         </div>
       </SheetContent>
