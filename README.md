@@ -32,15 +32,25 @@ npm run dev            # local dev server
 npm run build          # production build in dist/ (browser routing)
 npm run build:preview  # static preview in dist-preview/ (hash routing, relative paths)
 npm run typecheck
+npm run deploy         # build and deploy to Cloudflare
 ```
 
 Use `build:preview` for any host that serves from a subfolder or can't rewrite URLs.
 It uses `#/` URLs, so it works from any folder.
 
-## Deploying `dist/`
+## Deploying
 
-The production build uses clean URLs, so the host must serve `index.html` for every
-path. `public/_redirects` (Netlify) and `vercel.json` (Vercel) already do this.
+Live on Cloudflare (Workers static assets): https://solae.snehagupta.workers.dev
+
+`wrangler.jsonc` serves `dist/` and falls back to `index.html` for client routes,
+so clean URLs like `/sets/seafoam` work. To redeploy:
+
+```bash
+CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... npm run deploy
+```
+
+The token needs the account's Workers Scripts edit permission. On Vercel,
+`vercel.json` does the same `index.html` fallback.
 
 ## Placeholders to replace
 
