@@ -6,7 +6,6 @@ import { UIProvider } from '@/app/ui'
 import { Sprite } from '@/components/brand/sprite'
 import { Toaster } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
-import { Cursor } from './cursor'
 import { Loader } from './loader'
 import { MobileMenu } from './mobile-menu'
 import { ScrollManager } from './scroll-manager'
@@ -33,8 +32,6 @@ export function RootLayout() {
                 Skip to content
               </a>
               <Loader />
-              <Cursor />
-              <div className="grain" aria-hidden="true" />
               <SiteHeader />
               <MobileMenu />
               <ScrollManager />

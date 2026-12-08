@@ -10,55 +10,55 @@ export function SiteHeader() {
   const { openSheet, menuOpen, setMenuOpen } = useUI()
   const { pathname } = useLocation()
 
+  // tucks away while reading down, returns as soon as you scroll up
   useEffect(() => {
     let last = window.scrollY
     const onScroll = () => {
       const y = window.scrollY
       const el = head.current
       if (!el) return
-      el.classList.toggle('is-scrolled', y > 24)
-      if (y > last + 2 && y > 520) el.classList.add('is-hidden')
-      if (y < last - 2 || y < 520) el.classList.remove('is-hidden')
+      if (y > last + 4 && y > 640) el.classList.add('is-hidden')
+      if (y < last - 4 || y < 640) el.classList.remove('is-hidden')
       last = y
     }
-    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   useEffect(() => head.current?.classList.remove('is-hidden'), [pathname])
 
-  const shopActive = pathname.startsWith('/sets')
-
   return (
     <div className="site-head" ref={head}>
       <div className="announce">
         <p>
-          <Sun /> Collection 01 lands April 2027 <span aria-hidden="true">·</span>{' '}
-          <TransitionLink to="/#waitlist" label="Join the waitlist">
-            Join the waitlist
-          </TransitionLink>
+          Collection 01 arrives April 2027 <span aria-hidden="true">·</span>{' '}
+          <TransitionLink to="/#waitlist">Join the waitlist</TransitionLink>
         </p>
       </div>
       <header className="nav">
-        <TransitionLink to="/" label="Good morning" className="nav__logo" aria-label="Solae, home">
+        <nav className="nav__links" aria-label="Main">
+          <TransitionLink to="/sets" className="u-link" aria-current={pathname.startsWith('/sets') ? 'page' : undefined}>
+            Shop
+          </TransitionLink>
+          <TransitionLink to="/story" className="u-link">
+            Our story
+          </TransitionLink>
+          <TransitionLink to="/#details" className="u-link">
+            The details
+          </TransitionLink>
+        </nav>
+        <TransitionLink to="/" className="nav__logo" aria-label="Solae, home">
           <Sun className="nav__sun" />
           <Wordmark className="nav__word" />
         </TransitionLink>
-        <nav className="nav__links" aria-label="Main">
-          <TransitionLink to="/sets" label="Collection 01" className="u-link" aria-current={shopActive ? 'page' : undefined}>
-            Shop
-          </TransitionLink>
-          <TransitionLink to="/story" label="Our story" className="u-link">
-            Our story
-          </TransitionLink>
+        <div className="nav__links nav__links--end">
           <button type="button" className="u-link" onClick={() => openSheet('size')}>
             Size guide
           </button>
           <button type="button" className="u-link" onClick={() => openSheet('bag')}>
             Bag (0)
           </button>
-        </nav>
+        </div>
         <button
           className="nav__burger"
           type="button"

@@ -34,7 +34,7 @@ type SunProps = Omit<SVGProps<SVGSVGElement>, 'mask'> & {
 
 export function Sun({ draw, ...rest }: SunProps) {
   return (
-    <svg viewBox={SUN.viewBox} aria-hidden="true" {...rest}>
+    <svg viewBox={SUN.viewBox} fill="currentColor" aria-hidden="true" {...rest}>
       <g className="sun-g">
         <SunPaths draw={draw} />
       </g>

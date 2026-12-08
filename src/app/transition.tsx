@@ -1,6 +1,6 @@
 /**
- * Route transitions: a berry tide rises over the page with the Solae sun,
- * the route changes underneath, then the tide pulls away.
+ * Route transitions: a cream panel rises over the page with a small sun,
+ * the route changes underneath, then the panel lifts away.
  */
 import {
   createContext,
@@ -8,7 +8,6 @@ import {
   useContext,
   useMemo,
   useRef,
-  useState,
   type MouseEvent,
   type ReactNode,
 } from 'react'
@@ -20,8 +19,7 @@ import { useIntro } from './intro'
 import { useSmoothScroll } from './smooth-scroll'
 import { useUI } from './ui'
 
-type GoOptions = { label?: string }
-type TransitionCtx = { go: (to: string, opts?: GoOptions) => void }
+type TransitionCtx = { go: (to: string) => void }
 
 const Ctx = createContext<TransitionCtx | null>(null)
 
@@ -39,12 +37,11 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null)
   const panel = useRef<HTMLDivElement>(null)
   const busy = useRef(false)
-  const [label, setLabel] = useState('')
   const pathRef = useRef(location.pathname)
   pathRef.current = location.pathname
 
   const go = useCallback(
-    async (to: string, opts: GoOptions = {}) => {
+    async (to: string) => {
       const { path, section } = split(to)
       setMenuOpen(false)
       closeSheet()
@@ -60,21 +57,14 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
       }
 
       busy.current = true
-      setLabel(opts.label ?? '')
       const el = panel.current
       const sun = el.querySelector('.pt__sun')
-      const text = el.querySelector('.pt__label')
       root.current.classList.add('is-active')
 
       await gsap
         .timeline()
-        .fromTo(
-          el,
-          { yPercent: 102, borderRadius: '50% 50% 0 0 / 14vh 14vh 0 0' },
-          { yPercent: 0, borderRadius: '0% 0% 0 0 / 0vh 0vh 0 0', duration: 0.8, ease: 'expo.inOut' },
-        )
-        .fromTo(sun, { rotate: -120, scale: 0.4, opacity: 0 }, { rotate: 0, scale: 1, opacity: 1, duration: 0.7 }, 0.35)
-        .fromTo(text, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6 }, 0.45)
+        .fromTo(el, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.75, ease: 'expo.inOut' })
+        .fromTo(sun, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6 }, 0.35)
         .then()
 
       lenis()?.scrollTo(0, { immediate: true, force: true })
@@ -97,9 +87,8 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
             window.setTimeout(() => setEnterDelay(0), 600)
           },
         })
-        .to(sun, { rotate: 90, scale: 0.6, opacity: 0, duration: 0.5, ease: 'power3.in' }, 0)
-        .to(text, { yPercent: -60, opacity: 0, duration: 0.4, ease: 'power3.in' }, 0)
-        .to(el, { yPercent: -102, borderRadius: '0 0 50% 50% / 0 0 14vh 14vh', duration: 0.85, ease: 'expo.inOut' }, 0.15)
+        .to(sun, { opacity: 0, y: -14, duration: 0.45, ease: 'power2.in' }, 0)
+        .to(el, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.85, ease: 'expo.inOut' }, 0.1)
     },
     [navigate, scrollTo, lenis, setEnterDelay, setMenuOpen, closeSheet],
   )
@@ -111,10 +100,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
       {children}
       <div className="pt" ref={root} aria-hidden="true">
         <div className="pt__panel" ref={panel}>
-          <div className="pt__inner">
-            <Sun className="pt__sun" />
-            <p className="pt__label">{label}</p>
-          </div>
+          <Sun className="pt__sun" />
         </div>
       </div>
     </Ctx.Provider>
@@ -127,10 +113,10 @@ export function useGo() {
   return c.go
 }
 
-type TLinkProps = Omit<LinkProps, 'to'> & { to: string; label?: string }
+type TLinkProps = Omit<LinkProps, 'to'> & { to: string }
 
-/** <Link> that plays the sun transition (and handles /#section links) */
-export function TransitionLink({ to, label, onClick, className, children, ...rest }: TLinkProps) {
+/** <Link> that plays the route transition (and handles /#section links) */
+export function TransitionLink({ to, onClick, className, children, ...rest }: TLinkProps) {
   const go = useGo()
   const { path } = split(to)
   const location = useLocation()
@@ -138,7 +124,7 @@ export function TransitionLink({ to, label, onClick, className, children, ...res
     onClick?.(e)
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
     e.preventDefault()
-    go(to, { label })
+    go(to)
   }
   const current = location.pathname === path && !to.includes('#')
   return (

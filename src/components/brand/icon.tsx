@@ -14,7 +14,7 @@ export function Icon({ name, ...rest }: IconProps) {
 
 export function Wordmark(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg viewBox="0 0 1243 415" aria-hidden="true" {...props}>
+    <svg viewBox="0 0 1243 415" fill="currentColor" aria-hidden="true" {...props}>
       <use href="#i-wordmark" />
     </svg>
   )

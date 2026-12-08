@@ -54,9 +54,9 @@ The token needs the account's Workers Scripts edit permission. On Vercel,
 
 ## Placeholders to replace
 
-- **Product imagery:** the swim sets are drawn SVG illustrations until real product photos exist.
+- **Product imagery:** the swim sets are fine-line SVG flats (`src/components/art/sketch.tsx`) until real product photos exist. The palm-shadow light in the arches is drawn live in code (`src/lib/palm-light.ts`), so it needs no photo.
 - **Set names, colours and copy** in `src/data/sets.ts`.
-- **Launch date:** the "April 2027" badge on the set cards.
+- **Launch date:** "April 2027" in the announcement bar, hero and waitlist.
 - **Instagram link** in `src/components/layout/site-footer.tsx`.
 - **Waitlist:** front-end only for now (saved to `localStorage`). Connect it to an email
   service in `joinWaitlist()` in `src/components/sections/waitlist.tsx`.
@@ -67,7 +67,9 @@ The token needs the account's Workers Scripts edit permission. On Vercel,
 
 - `src/lib/brand.ts`: brand colours and the sun, letter and motif artwork parsed from the sprite
 - `src/index.css`: Tailwind theme and shadcn tokens mapped to the brand palette
-- `src/styles/solae.css`: bespoke section styles
+- `src/styles/solae.css`: the design system ("Golden hour, framed") and section styles
+- `src/components/art/`: the palm-light canvas and the swim-set sketches
+- `src/hooks/use-reveals.ts`: scroll reveals (`data-split`, `data-reveal`, `data-arch`, `data-draw`)
 - `src/app/`: providers for the intro, smooth scroll, overlays and page transitions
 - `src/components/sections/`: home page sections
 - `src/pages/`: route pages

@@ -1,64 +1,54 @@
-import { useRef } from 'react'
 import { TransitionLink } from '@/app/transition'
 import { useUI } from '@/app/ui'
 import { Wordmark } from '@/components/brand/icon'
 import { Sun } from '@/components/brand/sun'
-import { COLORS, SUN } from '@/lib/brand'
-import { gsap, reduceMotion, useGSAP } from '@/lib/gsap'
+import { SETS } from '@/data/sets'
 
-/** Sunset: the sun sinks behind the wordmark as the page ends */
 export function SiteFooter() {
-  const ref = useRef<HTMLElement>(null)
   const { openSheet } = useUI()
-
-  useGSAP(
-    () => {
-      const wrap = '.footer__sunwrap'
-      if (reduceMotion) {
-        gsap.set(wrap, { yPercent: 30 })
-        return
-      }
-      const st = { trigger: ref.current, start: 'top bottom', end: 'bottom bottom', scrub: true }
-      gsap.fromTo(wrap, { yPercent: -18 }, { yPercent: 38, ease: 'none', scrollTrigger: st })
-      gsap.fromTo('.footer__sun .sun-g', { rotation: -60 }, { rotation: 40, svgOrigin: SUN.origin, ease: 'none', scrollTrigger: st })
-      gsap.fromTo(
-        '.footer__sun',
-        { fill: COLORS.apricot },
-        { fill: COLORS.coral, ease: 'none', scrollTrigger: { ...st, start: 'top 60%' } },
-      )
-    },
-    { scope: ref },
-  )
-
   return (
-    <footer className="footer" ref={ref}>
+    <footer className="footer">
       <div className="wrap footer__top">
-        <p className="footer__tag">
-          Modest swim sets
-          <br />
-          for teen girls.
-        </p>
-        <nav className="footer__nav" aria-label="Footer">
-          <TransitionLink to="/sets" label="Collection 01" className="u-link">Shop</TransitionLink>
-          <TransitionLink to="/story" label="Our story" className="u-link">Our story</TransitionLink>
-          <button type="button" className="u-link" onClick={() => openSheet('size')}>Size guide</button>
-          <TransitionLink to="/#waitlist" label="Join the waitlist" className="u-link">Waitlist</TransitionLink>
-          {/* TODO: swap in the real Instagram handle */}
-          <a href="https://www.instagram.com/" className="u-link" rel="noopener" target="_blank">Instagram</a>
-        </nav>
-        <button type="button" className="footer__top-link" onClick={() => window.dispatchEvent(new Event('solae:top'))}>
-          Back to sunrise <span aria-hidden="true">↑</span>
-        </button>
-      </div>
-      <div className="footer__sunset" aria-hidden="true">
-        <div className="footer__sunwrap">
-          <Sun className="footer__sun" />
+        <div className="footer__brand">
+          <TransitionLink to="/" className="footer__logo" aria-label="Solae, home">
+            <Sun className="nav__sun" />
+            <Wordmark className="nav__word" />
+          </TransitionLink>
+          <p>Modest, modern swim sets for teen girls across Saudi Arabia and the Gulf.</p>
         </div>
-        <Wordmark className="footer__word" />
+        <div>
+          <h4>Shop</h4>
+          <ul>
+            <li><TransitionLink to="/sets" className="u-link">All sets</TransitionLink></li>
+            {SETS.map((s) => (
+              <li key={s.slug}>
+                <TransitionLink to={`/sets/${s.slug}`} className="u-link">{s.name}</TransitionLink>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h4>Solae</h4>
+          <ul>
+            <li><TransitionLink to="/story" className="u-link">Our story</TransitionLink></li>
+            <li><TransitionLink to="/#details" className="u-link">The details</TransitionLink></li>
+            <li><button type="button" className="u-link" onClick={() => openSheet('size')}>Size guide</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Follow</h4>
+          <ul>
+            {/* TODO: swap in the real Instagram handle */}
+            <li><a href="https://www.instagram.com/" className="u-link" rel="noopener" target="_blank">Instagram</a></li>
+            <li><TransitionLink to="/#waitlist" className="u-link">Waitlist</TransitionLink></li>
+          </ul>
+        </div>
       </div>
-      <div className="wrap footer__base">
-        <p>© {new Date().getFullYear()} Solae</p>
-        <p>Collection 01 · April 2027</p>
+      <div className="wrap footer__bottom">
+        <p>© {new Date().getFullYear()} Solae. Collection 01 · April 2027</p>
+        <button type="button" className="u-link" onClick={() => window.dispatchEvent(new Event('solae:top'))}>
+          Back to top
+        </button>
       </div>
     </footer>
   )

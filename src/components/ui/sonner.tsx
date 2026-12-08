@@ -11,12 +11,12 @@ const Toaster = ({ ...props }: ToasterProps) => {
           "--normal-bg": "var(--color-berry)",
           "--normal-text": "var(--color-cream)",
           "--normal-border": "transparent",
-          "--border-radius": "999px",
+          "--border-radius": "0px",
         } as React.CSSProperties
       }
       toastOptions={{
         classNames: {
-          toast: "!font-sans !px-6 !py-4 !text-[0.92rem] !shadow-[0_24px_50px_-24px_rgba(107,31,74,.6)]",
+          toast: "!font-sans !px-6 !py-4 !text-[14px] !font-light !shadow-[0_24px_50px_-24px_rgba(107,31,74,.6)]",
           description: "!text-cream/80",
         },
       }}

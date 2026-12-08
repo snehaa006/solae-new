@@ -1,50 +1,49 @@
 import { isRouteErrorResponse, useRouteError } from 'react-router'
 import { TransitionLink } from '@/app/transition'
-import { Sun } from '@/components/brand/sun'
+import { PalmLight } from '@/components/art/palm-light'
 import { Button } from '@/components/ui/button'
 import { useDocumentTitle } from '@/hooks/use-document-title'
 
-/** 404 — the sun has drifted out to sea */
-export function NotFoundPage() {
-  useDocumentTitle('Lost at sea')
+function Lost({ label, title, text, cta }: { label: string; title: React.ReactNode; text: string; cta: string }) {
   return (
-    <section className="lost">
-      <div className="lost__copy">
-        <p className="lost__code">Error 404</p>
-        <h1>
-          Lost at <em>sea</em>
-        </h1>
-        <p className="max-w-[34ch]">This page drifted off with the tide. Let us get you back to the beach.</p>
-        <Button variant="coral" size="lg" asChild className="mt-2">
-          <TransitionLink to="/" label="Good morning">
-            <span className="relative">Back to shore</span>
-          </TransitionLink>
+    <section className="wrap lost">
+      <div>
+        <p className="label label--dash">{label}</p>
+        <h1 className="display">{title}</h1>
+        <p className="lede">{text}</p>
+        <Button asChild>
+          <TransitionLink to="/">{cta}</TransitionLink>
         </Button>
       </div>
-      <Sun className="lost__sun" />
-      <div className="lost__sea" aria-hidden="true" />
+      <div className="arch arch--frame lost__arch">
+        <PalmLight tone="warm" seed={13} />
+      </div>
     </section>
   )
 }
 
-/** Route error boundary: 404s get the sea, anything else a gentle note */
+export function NotFoundPage() {
+  useDocumentTitle('Page not found')
+  return (
+    <Lost
+      label="Error 404"
+      title={<>Lost at <em>sea.</em></>}
+      text="This page drifted off with the tide. Let us get you back to the beach."
+      cta="Back to the shore"
+    />
+  )
+}
+
+/** Route error boundary: 404s get the page above, anything else a gentle note */
 export function RouteError() {
   const error = useRouteError()
   if (isRouteErrorResponse(error) && error.status === 404) return <NotFoundPage />
   return (
-    <section className="lost">
-      <div className="lost__copy">
-        <p className="lost__code">Something went wrong</p>
-        <h1>
-          A little <em>cloud</em>
-        </h1>
-        <Button variant="coral" size="lg" asChild>
-          <TransitionLink to="/">
-            <span className="relative">Back home</span>
-          </TransitionLink>
-        </Button>
-      </div>
-      <div className="lost__sea" aria-hidden="true" />
-    </section>
+    <Lost
+      label="Something went wrong"
+      title={<>A passing <em>cloud.</em></>}
+      text="Something did not load as it should. Try again in a moment."
+      cta="Back home"
+    />
   )
 }

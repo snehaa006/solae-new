@@ -1,135 +1,122 @@
 import { useRef, type CSSProperties } from 'react'
-import { useIntro } from '@/app/intro'
+import sketch from '@/assets/img/ghalia-sketch.webp'
 import { TransitionLink } from '@/app/transition'
+import { PalmLight } from '@/components/art/palm-light'
+import { Sketch } from '@/components/art/sketch'
 import { Icon } from '@/components/brand/icon'
-import { Sun } from '@/components/brand/sun'
-import { Story } from '@/components/sections/story'
 import { useDocumentTitle } from '@/hooks/use-document-title'
 import { useReveals } from '@/hooks/use-reveals'
-import { COLORS, SUN, type MotifName } from '@/lib/brand'
-import { gsap, reduceMotion, useGSAP } from '@/lib/gsap'
+import { COLORS, type MotifName } from '@/lib/brand'
 
-const FEELS: { word: string; bg: string; motif: MotifName; text: string }[] = [
-  { word: 'Bright', bg: COLORS.apricot, motif: 'palm', text: 'Sunny colours and a little sparkle, like the first swim of summer.' },
-  { word: 'Free', bg: COLORS.seafoam, motif: 'stingray', text: 'Made to move in, so you can jump in and stay out all day.' },
-  { word: 'Your own', bg: COLORS.coral, motif: 'crab', text: 'Modest and stylish, on your terms. No one else gets to decide.' },
+const FACTS = [
+  { label: 'The name', title: 'Soleil', text: 'From soleil, the French word for sun, comes Solae.' },
+  { label: 'Made for', title: 'Teen girls', text: 'Across Saudi Arabia and the Gulf, who want coverage and style in one.' },
+  { label: 'What we make', title: 'Swim sets', text: 'A modest one-piece paired with matching shorts that go over the top.' },
+]
+
+const FEELS: { word: string; tint: string; motif: MotifName; text: string }[] = [
+  { word: 'Bright', tint: COLORS.creamDeep, motif: 'palm', text: 'Sunny colours and a little sparkle, like the first swim of summer.' },
+  { word: 'Free', tint: COLORS.seafoamLight, motif: 'stingray', text: 'Made to move in, so you can jump in and stay out all day.' },
+  { word: 'Your own', tint: COLORS.shell, motif: 'crab', text: 'Modest and stylish, on your terms. No one else gets to decide.' },
 ]
 
 export function StoryPage() {
   const ref = useRef<HTMLDivElement>(null)
-  const { ready, enterDelay } = useIntro()
   useDocumentTitle('Our story')
   useReveals(ref)
 
-  useGSAP(
-    () => {
-      if (!ready || reduceMotion) return
-      const q = gsap.utils.selector(ref)
-      // soleil → solae, on a slow loop
-      const eil = q('.soleil__swap .is-eil')
-      const ae = q('.soleil__swap .is-ae')
-      gsap.set(ae, { yPercent: 110 })
-      gsap
-        .timeline({ repeat: -1, repeatDelay: 1.4, delay: enterDelay() + 1.4 })
-        .to(eil, { yPercent: -110, duration: 0.9, ease: 'expo.inOut' })
-        .to(ae, { yPercent: 0, duration: 0.9, ease: 'expo.inOut' }, '<0.08')
-        .to({}, { duration: 2.2 })
-        .to(ae, { yPercent: 110, duration: 0.9, ease: 'expo.inOut' })
-        .to(eil, { yPercent: 0, duration: 0.9, ease: 'expo.inOut' }, '<0.08')
-
-      gsap.from(q('.soleil__word > span'), { yPercent: 100, opacity: 0, duration: 1.4, stagger: 0.12, delay: enterDelay(), ease: 'expo.out' })
-      const sun = q('.soleil__sun')
-      gsap.fromTo(sun, { yPercent: 70 }, { yPercent: 8, duration: 2.2, delay: enterDelay() + 0.2, ease: 'power3.out' })
-      gsap.to(q('.soleil__sun .sun-g'), {
-        rotation: 160,
-        svgOrigin: SUN.origin,
-        ease: 'none',
-        scrollTrigger: { trigger: q('.soleil')[0], start: 'top top', end: 'bottom top', scrub: true },
-      })
-      gsap.to(sun, {
-        yPercent: -10,
-        ease: 'none',
-        scrollTrigger: { trigger: q('.soleil')[0], start: 'top top', end: 'bottom top', scrub: true },
-      })
-    },
-    { scope: ref, dependencies: [ready] },
-  )
-
   return (
     <div ref={ref}>
-      <section className="soleil">
-        <div className="soleil__word" role="img" aria-label="Soleil, which became Solae">
-          <span>Sol</span>
-          <span className="soleil__swap">
-            <span className="is-eil">eil</span>
-            <span className="is-ae">ae</span>
-          </span>
-        </div>
-        <div className="soleil__sunwrap" aria-hidden="true">
-          <Sun className="soleil__sun" />
-        </div>
-        <div className="wrap soleil__intro">
-          <h1 data-split>
-            From <em>soleil</em>, the French word for sun, comes Solae.
+      <section className="story-hero">
+        <div className="story-hero__copy">
+          <p className="label label--dash" data-reveal>
+            Our story
+          </p>
+          <h1 className="display" data-split>
+            Named for <em>the sun.</em>
           </h1>
-          <p data-reveal>
+          <p className="lede" data-reveal>
             Solae makes modest, modern swim sets for teen girls across Saudi Arabia and the Gulf. A one-piece and
             matching shorts, so nobody has to choose between coverage and style.
           </p>
         </div>
+        <figure className="story-hero__stage">
+          <div className="arch arch--frame story-hero__arch" data-arch>
+            <PalmLight tone="cream" seed={9} />
+            <span
+              className="story-hero__sketch"
+              style={{ maskImage: `url(${sketch})`, WebkitMaskImage: `url(${sketch})` } as CSSProperties}
+              role="img"
+              aria-label="A hand-drawn sun from the sketchbook"
+            />
+          </div>
+          <figcaption className="story-hero__cap" data-reveal>
+            From the sketchbook
+          </figcaption>
+        </figure>
       </section>
 
-      <Story />
+      <section className="wrap facts">
+        {FACTS.map((f) => (
+          <div key={f.title} data-reveal>
+            <p className="label">{f.label}</p>
+            <h2 className="h2">{f.title}</h2>
+            <p>{f.text}</p>
+          </div>
+        ))}
+      </section>
 
       <section className="vm">
-        <div className="wrap vm__grid">
-          <article className="vm__card vm__card--berry" data-reveal>
-            <p className="eyebrow">Our vision</p>
-            <blockquote>To become the Gulf’s most-loved swimwear brand for teen girls, where modesty and style go hand in hand.</blockquote>
-          </article>
-          <article className="vm__card vm__card--paper" data-reveal>
-            <p className="eyebrow">Our mission</p>
-            <blockquote>
-              Solae creates modest, modern swim sets for teen girls: designed for comfort, made for confidence, and true
-              to who they are.
-            </blockquote>
-          </article>
+        <div className="vm__dark on-dark">
+          <p className="label" data-reveal>
+            Our vision
+          </p>
+          <p className="vm__text" data-split>
+            To become the Gulf’s most-loved swimwear brand for teen girls, where modesty and style go hand in hand.
+          </p>
+        </div>
+        <div className="vm__light">
+          <p className="label" data-reveal>
+            Our mission
+          </p>
+          <p className="vm__text" data-split>
+            Solae creates modest, modern swim sets for teen girls: designed for comfort, made for confidence, and true to
+            who they are.
+          </p>
         </div>
       </section>
 
-      <section className="feels">
-        <div className="wrap">
-          <div className="section-head">
-            <div>
-              <p className="eyebrow" data-reveal>How Solae feels</p>
-              <h2 data-split>
-                Three little <em>words</em>
-              </h2>
-            </div>
-          </div>
-          <div className="feels__grid">
-            {FEELS.map((f) => (
-              <article key={f.word} className="feels__card" style={{ '--bg': f.bg } as CSSProperties} data-reveal>
-                <p className="feels__word">{f.word}</p>
-                <p>{f.text}</p>
-                <Icon name={f.motif} className="feels__motif" />
-              </article>
-            ))}
-          </div>
+      <section className="wrap feels">
+        <p className="label" data-reveal>
+          How Solae feels
+        </p>
+        <h2 className="h2 mt-5" data-split>
+          Three little <em>words.</em>
+        </h2>
+        <div className="feels__grid">
+          {FEELS.map((f) => (
+            <article key={f.word} className="feel" style={{ background: f.tint }} data-reveal>
+              <p className="feel__word">{f.word}</p>
+              <Icon name={f.motif} />
+              <p>{f.text}</p>
+            </article>
+          ))}
         </div>
       </section>
 
-      <TransitionLink to="/sets" label="Collection 01" className="next-set" style={{ '--next': COLORS.shell } as CSSProperties} data-cursor="Shop">
-        <div className="wrap next-set__row">
+      <section className="next-set">
+        <TransitionLink to="/sets" className="wrap">
           <div>
-            <p className="eyebrow mb-3">Collection 01 · April 2027</p>
-            <p className="next-set__title font-serif">
+            <p className="label">Collection 01 · April 2027</p>
+            <p className="display">
               Meet the <em>sets</em>
             </p>
           </div>
-          <span className="next-set__arrow" aria-hidden="true">→</span>
-        </div>
-      </TransitionLink>
+          <div className="tile arch" style={{ '--tint': COLORS.shell } as CSSProperties}>
+            <Sketch piece="set" color={COLORS.berry} print="pat-berry" ink={COLORS.berry} detail={COLORS.cream} weight={2.2} />
+          </div>
+        </TransitionLink>
+      </section>
     </div>
   )
 }
