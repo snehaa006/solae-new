@@ -3,7 +3,8 @@ import arch from '@/assets/photos/arch.webp'
 import poolside from '@/assets/photos/poolside.webp'
 import { TransitionLink } from '@/app/transition'
 import { Icon } from '@/components/brand/icon'
-import { Swoosh } from '@/components/brand/swoosh'
+import { Sun } from '@/components/brand/sun'
+import { ColourBlock } from '@/components/sections/colour-block'
 import { Button } from '@/components/ui/button'
 import { useDocumentTitle } from '@/hooks/use-document-title'
 import { useReveals } from '@/hooks/use-reveals'
@@ -29,29 +30,32 @@ export function StoryPage() {
   return (
     <div ref={ref}>
       <section className="wrap">
-        <div className="story-hero panel">
-          <div className="story-hero__copy">
+        <div className="sage">
+          <img
+            src={arch}
+            alt="A white arched wall in warm sun with palm shadows and a potted olive tree"
+            width={900}
+            height={900}
+            fetchPriority="high"
+            data-zoom
+          />
+          <p className="sage__giant" aria-hidden="true">
+            soleil
+          </p>
+        </div>
+        <div className="story-intro">
+          <div>
             <p className="eyebrow" data-reveal>
               our story
             </p>
             <h1 className="display" data-split>
-              named for the sun.
+              named for <em>the sun.</em>
             </h1>
-            <p className="story-hero__text" data-reveal>
-              Solae makes modest, modern swim sets for teen girls across Saudi Arabia and the Gulf. A one-piece and
-              matching shorts, so nobody has to choose between coverage and style.
-            </p>
           </div>
-          <figure className="story-hero__img">
-            <img
-              src={arch}
-              alt="A white arched wall in warm sun with palm shadows and a potted olive tree"
-              width={900}
-              height={900}
-              fetchPriority="high"
-              data-zoom
-            />
-          </figure>
+          <p className="story-intro__text" data-reveal>
+            Solae makes modest, modern swim sets for teen girls across Saudi Arabia and the Gulf. A one-piece and
+            matching shorts, so nobody has to choose between coverage and style.
+          </p>
         </div>
       </section>
 
@@ -85,7 +89,7 @@ export function StoryPage() {
         <div className="feels__head" data-reveal>
           <p className="eyebrow">how solae feels</p>
           <h2 className="h2">
-            three little words <Swoosh />
+            three little <em>words</em> <Sun className="extras__sun" />
           </h2>
         </div>
         <div className="feels__grid">
@@ -99,34 +103,23 @@ export function StoryPage() {
         </div>
       </section>
 
-      <section className="wrap">
-        <div className="about panel">
-          <div className="about__copy">
-            <p className="eyebrow" data-reveal>
-              collection 01 · april 2027
-            </p>
-            <h2 className="display about__title" data-split>
-              meet the sets
-            </h2>
-            <p className="about__text" data-reveal>
-              Four colourways to start. Each set is a modest one-piece with matching shorts that go over the top.
-            </p>
-            <Button asChild data-reveal>
-              <TransitionLink to="/sets">shop the sets</TransitionLink>
-            </Button>
-          </div>
-          <figure className="polaroid about__photo" data-reveal>
-            <img
-              src={poolside}
-              alt="A coral pink swim set folded on a white towel at the edge of a pool"
-              width={900}
-              height={1125}
-              loading="lazy"
-              decoding="async"
-            />
-          </figure>
-        </div>
-      </section>
+      <ColourBlock
+        tone="coral"
+        eyebrow="collection 01 · april 2027"
+        title={
+          <>
+            meet <em>the sets.</em>
+          </>
+        }
+        text="Four colourways to start. Each set is a modest one-piece with matching shorts that go over the top."
+        action={
+          <Button asChild>
+            <TransitionLink to="/sets">shop the sets</TransitionLink>
+          </Button>
+        }
+        image={poolside}
+        alt="A coral pink swim set folded on a white towel at the edge of a pool"
+      />
     </div>
   )
 }
