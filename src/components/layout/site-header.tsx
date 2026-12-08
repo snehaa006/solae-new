@@ -1,22 +1,33 @@
 import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router'
-import { Menu, ShoppingBag } from 'lucide-react'
+import { Menu } from 'lucide-react'
 import { TransitionLink } from '@/app/transition'
 import { useUI } from '@/app/ui'
-import { InstagramIcon, INSTAGRAM, Logo } from '@/components/brand/logo'
+import { Logo } from '@/components/brand/logo'
+import { Sun } from '@/components/brand/sun'
 
-/** Rounded announcement pill: scrolls away with the page */
+const TICKER = ['collection 01 arrives april 2027', 'join the waitlist', 'modest swim sets for teen girls', 'four colourways']
+
+/** Coral ticker along the top (after the Kava reference); opens the waitlist */
 export function Announcement() {
   const { openSheet } = useUI()
+  const run = (
+    <span className="ticker__run">
+      {[...TICKER, ...TICKER].map((t, i) => (
+        <span key={i}>
+          {t}
+          <Sun />
+        </span>
+      ))}
+    </span>
+  )
   return (
-    <div className="announce">
-      <p>
-        collection 01 arrives april 2027 <span aria-hidden="true">·</span>{' '}
-        <button type="button" onClick={() => openSheet('waitlist')}>
-          join the waitlist
-        </button>
-      </p>
-    </div>
+    <button type="button" className="ticker" onClick={() => openSheet('waitlist')} aria-label="Collection 01 arrives April 2027. Join the waitlist">
+      <span className="ticker__track" aria-hidden="true">
+        {run}
+        {run}
+      </span>
+    </button>
   )
 }
 
@@ -32,7 +43,7 @@ export function SiteHeader() {
       const y = window.scrollY
       const el = head.current
       if (!el) return
-      el.classList.toggle('is-stuck', y > 60)
+      el.classList.toggle('is-stuck', y > 40)
       if (y > last + 4 && y > 520) el.classList.add('is-hidden')
       if (y < last - 4 || y < 520) el.classList.remove('is-hidden')
       last = y
@@ -67,12 +78,11 @@ export function SiteHeader() {
       </nav>
       <Logo className="nav__logo" />
       <div className="nav__end">
-        <a href={INSTAGRAM.url} className="nav__icon nav__ig" target="_blank" rel="noopener" aria-label="Solae on Instagram">
-          <InstagramIcon />
-        </a>
-        <button type="button" className="nav__icon" onClick={() => openSheet('bag')} aria-label="Bag, 0 items">
-          <ShoppingBag strokeWidth={1.6} />
-          <span className="nav__count">0</span>
+        <button type="button" className="nav__text" onClick={() => openSheet('waitlist')}>
+          waitlist
+        </button>
+        <button type="button" className="nav__text nav__bag" onClick={() => openSheet('bag')} aria-label="Bag, 0 items">
+          bag (0)
         </button>
       </div>
     </header>

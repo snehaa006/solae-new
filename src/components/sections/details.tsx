@@ -2,7 +2,7 @@ import tissue from '@/assets/img/tissue.webp'
 import hangTag from '@/assets/img/hang-tag.webp'
 import wovenLabel from '@/assets/img/woven-label.webp'
 import swimPouch from '@/assets/img/swim-pouch.webp'
-import { Swoosh } from '@/components/brand/swoosh'
+import { Sun } from '@/components/brand/sun'
 import { COLORS } from '@/lib/brand'
 
 const ITEMS = [
@@ -19,7 +19,7 @@ export function Details() {
       <div className="extras__head" data-reveal>
         <p className="eyebrow">from the solae packaging</p>
         <h2 className="h2" id="extras-title">
-          the little details <Swoosh />
+          the little <em>details</em> <Sun className="extras__sun" />
         </h2>
       </div>
       <div className="extras__grid">

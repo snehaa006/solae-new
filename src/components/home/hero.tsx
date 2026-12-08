@@ -1,11 +1,16 @@
 import { useRef } from 'react'
-import heroImg from '@/assets/photos/hero.webp'
 import { useIntro } from '@/app/intro'
 import { TransitionLink } from '@/app/transition'
+import { Sun } from '@/components/brand/sun'
+import { WaveRibbon } from '@/components/brand/wave-ribbon'
 import { Button } from '@/components/ui/button'
-import { gsap, reduceMotion, SplitText, useGSAP } from '@/lib/gsap'
+import { getSet } from '@/data/sets'
+import { gsap, reduceMotion, useGSAP } from '@/lib/gsap'
 
-/** Rounded, inset photo with the line set over its quiet side (after K2O) */
+const berry = getSet('berry')!
+const seafoam = getSet('seafoam')!
+
+/** Three colour panels, one brand value each (after ma:nyo), with a ribbon of words across the foot (after Sumie) */
 export function Hero() {
   const ref = useRef<HTMLElement>(null)
   const { ready, enterDelay } = useIntro()
@@ -14,46 +19,46 @@ export function Hero() {
     () => {
       if (!ready || reduceMotion) return
       const q = gsap.utils.selector(ref)
-      const split = SplitText.create(q('.hero__title'), { type: 'lines', mask: 'lines', linesClass: 'line' })
       gsap.set(q('[data-hero]'), { opacity: 1 })
       gsap
         .timeline({ delay: enterDelay() })
-        .fromTo(q('.hero__img'), { scale: 1.08 }, { scale: 1, duration: 2.4, ease: 'expo.out' }, 0)
-        .from(split.lines, { yPercent: 105, duration: 1.3, stagger: 0.1 }, 0.15)
-        .from(q('.hero__copy .eyebrow, .hero__sub, .hero__cta'), { y: 16, opacity: 0, duration: 1.1, stagger: 0.08 }, 0.4)
-      return () => split.revert()
+        .from(q('.tri__panel'), { yPercent: 6, opacity: 0, duration: 1.4, stagger: 0.12 }, 0)
+        .from(q('.tri__panel img'), { scale: 1.08, duration: 2, ease: 'expo.out', clearProps: 'transform' }, 0.1)
+        .from(q('.tri__word'), { yPercent: 60, opacity: 0, duration: 1.2, stagger: 0.12 }, 0.3)
+        .from(q('.tri__mid > :not(.tri__word)'), { y: 14, opacity: 0, duration: 1, stagger: 0.08 }, 0.6)
+        .from(q('.tri__sun'), { rotate: -90, duration: 2.4, ease: 'expo.out' }, 0.6)
+        .from(q('.ribbon'), { opacity: 0, y: 30, duration: 1.4 }, 0.7)
     },
     { scope: ref, dependencies: [ready] },
   )
 
   return (
-    <section className="hero" ref={ref} data-manual>
-      <div className="hero__frame">
-        <div className="hero__media">
-          <img
-            className="hero__img"
-            src={heroImg}
-            alt="A berry Solae swim set laid flat on cream linen beside a straw hat and sunglasses, in palm shadow"
-            width={1536}
-            height={864}
-            fetchPriority="high"
-          />
-        </div>
-        <div className="hero__copy">
-          <p className="eyebrow" data-hero>
-            collection 01 · april 2027
-          </p>
-          <h1 className="display hero__title" data-hero>
-            coverage, comfort and confidence.
-          </h1>
-          <p className="hero__sub" data-hero>
-            Matching swim sets: a modest one-piece with shorts, made for girls who want both.
-          </p>
-          <Button asChild className="hero__cta" data-hero>
+    <section className="tri" ref={ref} data-manual>
+      <h1 className="sr-only">Coverage, comfort and confidence: modest swim sets for teen girls</h1>
+      <div className="tri__grid">
+        <TransitionLink to={`/sets/${berry.slug}`} className="tri__panel" style={{ background: berry.tint }} data-hero>
+          <p className="tri__word" aria-hidden="true">coverage</p>
+          <img src={berry.photo} alt="The berry set" width={900} height={1125} fetchPriority="high" />
+        </TransitionLink>
+        <div className="tri__panel tri__mid" data-hero>
+          <p className="tri__word" aria-hidden="true">comfort</p>
+          <Sun className="tri__sun" />
+          <div className="tri__copy">
+            <p className="eyebrow">collection 01 · april 2027</p>
+            <p className="tri__line">
+              Matching swim sets: a modest one-piece with shorts, made for girls who want both.
+            </p>
+          </div>
+          <Button asChild variant="cream">
             <TransitionLink to="/sets">shop the sets</TransitionLink>
           </Button>
         </div>
+        <TransitionLink to={`/sets/${seafoam.slug}`} className="tri__panel" style={{ background: seafoam.tint }} data-hero>
+          <p className="tri__word" aria-hidden="true">confidence</p>
+          <img src={seafoam.photo} alt="The seafoam set" width={900} height={1125} />
+        </TransitionLink>
       </div>
+      <WaveRibbon text="modest, modern swim sets  ·  designed for comfort  ·  made for confidence  ·  true to who you are  ·  " />
     </section>
   )
 }

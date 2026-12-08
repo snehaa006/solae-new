@@ -1,12 +1,11 @@
-import type { CSSProperties } from 'react'
 import { TransitionLink } from '@/app/transition'
 import type { SwimSet } from '@/data/sets'
 
-/** Product tile: photo on its own colour, centred name, type and launch line */
+/** Product tile: photo on its own colour, a swatch, the name and the launch line */
 export function ProductCard({ set, eager }: { set: SwimSet; eager?: boolean }) {
   return (
     <TransitionLink to={`/sets/${set.slug}`} className="pcard" data-reveal>
-      <div className="pcard__media" style={{ background: set.tint } as CSSProperties}>
+      <div className="pcard__media" style={{ background: set.tint }}>
         <img
           src={set.photo}
           alt={`${set.name} swim set: one-piece and matching printed shorts`}
@@ -15,11 +14,13 @@ export function ProductCard({ set, eager }: { set: SwimSet; eager?: boolean }) {
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"
         />
-        <span className="pcard__no">set {set.no}</span>
       </div>
-      <p className="pcard__name">{set.name.toLowerCase()}</p>
-      <p className="pcard__meta">one-piece + shorts</p>
-      <p className="pcard__when">arrives april 2027</p>
+      <p className="pcard__name">
+        <span className="pcard__dot" style={{ background: set.color }} aria-hidden="true" />
+        {set.name.toLowerCase()}
+        <span className="pcard__no">{set.no}</span>
+      </p>
+      <p className="pcard__meta">one-piece + shorts · april 2027</p>
     </TransitionLink>
   )
 }

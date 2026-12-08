@@ -1,22 +1,24 @@
-import { Fragment } from 'react'
-import { Swoosh } from '@/components/brand/swoosh'
+import { Icon } from '@/components/brand/icon'
+import { Sun } from '@/components/brand/sun'
+import type { MotifName } from '@/lib/brand'
 
-const PERKS = ['modest coverage', 'designed for comfort', 'made for confidence', 'four colourways']
+const PERKS: { label: string; motif: MotifName }[] = [
+  { label: 'modest coverage', motif: 'stingray' },
+  { label: 'designed for comfort', motif: 'palm' },
+  { label: 'made for confidence', motif: 'crab' },
+  { label: 'four colourways', motif: 'sun' },
+]
 
-/** Spaced capitals with the sun-swoosh between them (after K2O's benefit strip) */
-export function Perks({ items = PERKS }: { items?: string[] }) {
+/** Icon band (after the Kava reference) */
+export function Perks() {
   return (
-    <section className="perks wrap" aria-label="What a Solae set gives you">
-      <ul data-reveal>
-        {items.map((p, i) => (
-          <Fragment key={p}>
-            {i > 0 && (
-              <li className="perks__div" aria-hidden="true">
-                <Swoosh />
-              </li>
-            )}
-            <li>{p}</li>
-          </Fragment>
+    <section className="perks" aria-label="What a Solae set gives you">
+      <ul className="wrap">
+        {PERKS.map((p) => (
+          <li key={p.label} data-reveal>
+            <span className="perks__ring">{p.motif === 'sun' ? <Sun /> : <Icon name={p.motif} />}</span>
+            <span className="perks__label">{p.label}</span>
+          </li>
         ))}
       </ul>
     </section>

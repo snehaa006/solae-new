@@ -3,8 +3,8 @@ import { useLoaderData, useNavigate } from 'react-router'
 import { TransitionLink } from '@/app/transition'
 import { useUI } from '@/app/ui'
 import { Icon } from '@/components/brand/icon'
-import { ShopRow } from '@/components/home/shop-row'
 import { Details } from '@/components/sections/details'
+import { ProductGrid } from '@/components/sections/product-grid'
 import { WaitlistForm } from '@/components/sections/waitlist'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import {
@@ -203,7 +203,7 @@ export function SetPage() {
 
       <Details />
 
-      <ShopRow title="you may also like" sub="the rest of collection 01" sets={otherSets(set.slug)} />
+      <ProductGrid label="you may also like" sets={otherSets(set.slug)} className="pdp-more" />
     </div>
   )
 }
