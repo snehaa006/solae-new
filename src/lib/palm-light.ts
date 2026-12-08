@@ -45,14 +45,14 @@ export function createPalmLight(canvas: HTMLCanvasElement, options: PalmLightOpt
   function frondCanvas(len: number, blur: number, seed: number) {
     const r = mulberry(seed)
     const pad = blur * 3 + len * 0.42
-    const c = document.createElement('canvas')
-    c.width = Math.ceil(len + pad * 2)
-    c.height = Math.ceil(len * 0.9 + pad * 2)
-    const g = c.getContext('2d')!
+    // drawn sharp first, then blurred in a single pass (a per-stroke filter is very slow)
+    const raw = document.createElement('canvas')
+    raw.width = Math.ceil(len + pad * 2)
+    raw.height = Math.ceil(len * 0.9 + pad * 2)
+    const g = raw.getContext('2d')!
     const oy = pad + len * 0.18
     g.translate(pad, oy)
     g.fillStyle = g.strokeStyle = tone.shadow
-    g.filter = `blur(${blur}px)`
     g.lineCap = 'round'
     const curl = 0.22 + r() * 0.12
     const pt = (t: number) => [len * t, curl * len * t * t]
@@ -100,6 +100,12 @@ export function createPalmLight(canvas: HTMLCanvasElement, options: PalmLightOpt
         g.fill()
       }
     }
+    const c = document.createElement('canvas')
+    c.width = raw.width
+    c.height = raw.height
+    const b = c.getContext('2d')!
+    b.filter = `blur(${blur}px)`
+    b.drawImage(raw, 0, 0)
     return { c, ox: pad, oy }
   }
 
