@@ -6,7 +6,7 @@ type IconProps = SVGProps<SVGSVGElement> & { name: MotifName }
 /** Brand motif (crab, stingray, palm, sun) from the inline sprite */
 export function Icon({ name, ...rest }: IconProps) {
   return (
-    <svg viewBox={MOTIFS[name].viewBox} aria-hidden="true" {...rest}>
+    <svg viewBox={MOTIFS[name].viewBox} fill="currentColor" aria-hidden="true" {...rest}>
       <use href={`#i-${name}`} />
     </svg>
   )

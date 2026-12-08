@@ -2,9 +2,11 @@
 
 Website for **Solae**, modest swim sets for teen girls.
 
-The concept is *a day in the sun*. The page runs from sunrise (the hero, where the
-Solae mark rises out of the water) to sunset (the footer). The brand's spiral sun,
-coastal motifs and colours come straight from the brand kit.
+The layout follows a soft direct-to-consumer storefront: rounded, inset photo frames,
+a berry announcement pill, product tiles on pastel grounds, polaroids, white cards,
+pill buttons and a beige footer. The brand's spiral sun, coastal motifs, colours and
+fonts (Lora italic headings, Poppins body) come from the brand kit. A fine line that
+ends in the Solae sun is used as the divider and accent.
 
 ## Stack
 
@@ -12,16 +14,16 @@ coastal motifs and colours come straight from the brand kit.
 - React Router (data router, dynamic `/sets/:slug` route with a loader and a 404 boundary)
 - shadcn/ui on Radix, Tailwind CSS v4
 - GSAP (ScrollTrigger, SplitText, DrawSVG) and Lenis for motion and smooth scroll
-- Fonts: Lora (headings) and Poppins (body), from Google Fonts
+- Fonts: Lora (headings) and Poppins (body), self-hosted via Fontsource
 
 ## Routes
 
 | Path | Page |
 | --- | --- |
-| `/` | Home: hero, the set, collection, story, details, waitlist |
-| `/sets` | The launch collection |
-| `/sets/:slug` | One swim set (`berry`, `coral-pink`, `seafoam`, `apricot`). An unknown slug shows the 404 page |
-| `/story` | Our story: vision, mission, the name |
+| `/` | Home: hero, benefits strip, product row, feature band, about, photo row |
+| `/sets` | The launch collection: colourway names around the set, product grid, banner |
+| `/sets/:slug` | One swim set (`berry`, `coral-pink`, `seafoam`, `apricot`): gallery, colourways, notify form, FAQ, packaging details. An unknown slug shows the 404 page |
+| `/story` | Our story: the name, vision, mission, how Solae feels |
 | `*` | 404, "Lost at sea" |
 
 ## Scripts
@@ -54,10 +56,12 @@ The token needs the account's Workers Scripts edit permission. On Vercel,
 
 ## Placeholders to replace
 
-- **Product imagery:** the swim sets are fine-line SVG flats (`src/components/art/sketch.tsx`) until real product photos exist. The palm-shadow light in the arches is drawn live in code (`src/lib/palm-light.ts`), so it needs no photo.
+- **Photos:** everything in `src/assets/photos/` is an AI-generated stand-in (no people).
+  Swap in the real product and campaign photography, keeping the file names, or update
+  the imports. Product shots are 4:5; `hero.webp` and `pool.webp` are wide.
 - **Set names, colours and copy** in `src/data/sets.ts`.
-- **Launch date:** "April 2027" in the announcement bar, hero and waitlist.
-- **Instagram link** in `src/components/layout/site-footer.tsx`.
+- **Launch date:** "April 2027" in the announcement bar, hero, product tiles and waitlist.
+- **Instagram handle and link:** `INSTAGRAM` in `src/components/brand/logo.tsx`.
 - **Waitlist:** front-end only for now (saved to `localStorage`). Connect it to an email
   service in `joinWaitlist()` in `src/components/sections/waitlist.tsx`.
 - **Bag:** a placeholder until a store exists.
@@ -67,10 +71,10 @@ The token needs the account's Workers Scripts edit permission. On Vercel,
 
 - `src/lib/brand.ts`: brand colours and the sun, letter and motif artwork parsed from the sprite
 - `src/index.css`: Tailwind theme and shadcn tokens mapped to the brand palette
-- `src/styles/solae.css`: the design system ("Golden hour, framed") and section styles
-- `src/components/art/`: the palm-light canvas and the swim-set sketches
-- `src/hooks/use-reveals.ts`: scroll reveals (`data-split`, `data-reveal`, `data-arch`, `data-draw`)
+- `src/styles/solae.css`: the design system and section styles
+- `src/hooks/use-reveals.ts`: quiet scroll reveals (`data-split`, `data-reveal`, `data-zoom`)
 - `src/app/`: providers for the intro, smooth scroll, overlays and page transitions
-- `src/components/sections/`: home page sections
+- `src/components/home/`: home page sections
+- `src/components/sections/`: shared pieces (product card, waitlist, packaging details)
 - `src/pages/`: route pages
 - `design/traced/`: source SVGs traced from the brand kit

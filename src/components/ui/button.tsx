@@ -4,29 +4,22 @@ import { Slot } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 
-/**
- * Square, letter-spaced buttons, as in the brand kit. Filled variants
- * swipe a second colour up from below on hover (see `.btn-swipe`).
- */
+/** Soft pill buttons, lowercase copy. */
 const buttonVariants = cva(
-  "group/button relative inline-flex shrink-0 items-center justify-center gap-3 border border-transparent text-[12px] font-medium tracking-[0.18em] whitespace-nowrap uppercase transition-[color,border-color,background-color] duration-500 outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 items-center justify-center gap-2.5 rounded-full border border-transparent font-sans text-[14.5px] font-medium whitespace-nowrap transition-[color,border-color,background-color,transform] duration-300 outline-none select-none active:scale-[.98] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        /** berry, coral swipe */
-        default: "btn-swipe bg-berry text-cream [--swipe:var(--color-coral)] hover:text-berry focus-visible:text-berry",
-        /** coral, cream swipe (for berry grounds) */
-        coral: "btn-swipe bg-coral text-berry [--swipe:var(--color-cream)]",
-        /** cream, coral swipe (for berry grounds) */
-        cream: "btn-swipe bg-cream text-berry [--swipe:var(--color-coral)]",
-        outline: "btn-swipe border-berry/35 bg-transparent text-berry [--swipe:var(--color-berry)] hover:border-berry hover:text-cream focus-visible:text-cream",
-        ghost: "text-berry hover:bg-shell",
-        link: "h-auto px-0 tracking-[0.04em] normal-case text-[14px] font-normal underline underline-offset-[6px] decoration-1",
+        default: "bg-berry text-cream hover:bg-[#561538]",
+        outline: "border-berry/30 bg-transparent text-berry hover:border-berry hover:bg-berry hover:text-cream",
+        light: "bg-paper text-berry hover:bg-cream",
+        ghost: "text-berry hover:bg-berry/[.06]",
+        link: "h-auto rounded-none px-0 text-berry underline decoration-1 underline-offset-[5px] hover:decoration-2",
       },
       size: {
-        default: "h-[52px] px-8",
-        sm: "h-10 px-5 text-[11px]",
-        lg: "h-14 px-10",
+        default: "h-12 px-8",
+        sm: "h-10 px-6 text-[13.5px]",
+        lg: "h-14 px-10 text-[15px]",
         icon: "size-11",
         "icon-sm": "size-9",
       },

@@ -1,8 +1,9 @@
 import type { CSSProperties } from 'react'
+import { X } from 'lucide-react'
 import { TransitionLink } from '@/app/transition'
 import { useUI } from '@/app/ui'
-import { Wordmark } from '@/components/brand/icon'
-import { Sun } from '@/components/brand/sun'
+import { Logo } from '@/components/brand/logo'
+import { Swoosh } from '@/components/brand/swoosh'
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet'
 
 const i = (n: number) => ({ '--i': n }) as CSSProperties
@@ -16,33 +17,31 @@ export function MobileMenu() {
         side="top"
         showCloseButton={false}
         showOverlay={false}
-        className="menu on-dark z-[95] gap-0 border-0 bg-berry text-cream shadow-none data-[side=top]:h-svh data-[side=top]:border-0 data-open:animate-menu-in data-closed:animate-menu-out"
+        className="menu z-[95] gap-0 border-0 shadow-none data-[side=top]:h-svh data-[side=top]:border-0 data-open:animate-menu-in data-closed:animate-menu-out"
       >
         <SheetTitle className="sr-only">Menu</SheetTitle>
         <SheetDescription className="sr-only">Site navigation</SheetDescription>
         <div className="menu__bar">
-          <TransitionLink to="/" className="nav__logo" aria-label="Solae, home">
-            <Sun className="nav__sun" />
-            <Wordmark className="nav__word" />
-          </TransitionLink>
-          <SheetClose className="menu__close" aria-label="Close menu">
-            <i />
-            <i />
+          <SheetClose className="nav__icon" aria-label="Close menu">
+            <X strokeWidth={1.6} />
           </SheetClose>
+          <Logo />
+          <span className="w-11" />
         </div>
         <nav className="menu__nav" aria-label="Mobile">
-          <TransitionLink to="/" style={i(0)}>Home</TransitionLink>
-          <TransitionLink to="/sets" style={i(1)}><em>Shop</em> the sets</TransitionLink>
-          <TransitionLink to="/story" style={i(2)}>Our story</TransitionLink>
-          <TransitionLink to="/#details" className="menu__small first" style={i(3)}>The details</TransitionLink>
-          <button type="button" className="menu__small" style={i(4)} onClick={() => openSheet('size')}>
-            Size guide
-          </button>
-          <button type="button" className="menu__small" style={i(5)} onClick={() => openSheet('bag')}>
-            Bag (0)
-          </button>
+          <TransitionLink to="/" style={i(0)}>home</TransitionLink>
+          <TransitionLink to="/sets" style={i(1)}>shop the sets</TransitionLink>
+          <TransitionLink to="/story" style={i(2)}>our story</TransitionLink>
+          <div className="menu__small" style={i(3)}>
+            <button type="button" onClick={() => openSheet('size')}>size guide</button>
+            <button type="button" onClick={() => openSheet('bag')}>bag (0)</button>
+            <button type="button" onClick={() => openSheet('waitlist')}>join the waitlist</button>
+          </div>
         </nav>
-        <p className="menu__foot">Modest swim sets for teen girls · Collection 01 · April 2027</p>
+        <div className="menu__foot">
+          <Swoosh long />
+          <p>collection 01 · april 2027</p>
+        </div>
       </SheetContent>
     </Sheet>
   )

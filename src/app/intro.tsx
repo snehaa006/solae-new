@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from 'react'
 
 type IntroCtx = {
-  /** true once the loader has finished (first visit) */
+  /** true once the fonts are in (first visit) */
   ready: boolean
   markReady: () => void
   /** seconds a page should wait before its entrance (loader wipe / route transition) */
@@ -17,9 +17,9 @@ export function IntroProvider({ children }: { children: ReactNode }) {
 
   const markReady = useCallback(() => {
     document.body.classList.remove('is-loading')
-    delay.current = 0.5
+    delay.current = 0.05
     setReady(true)
-    window.setTimeout(() => (delay.current = 0), 1600)
+    window.setTimeout(() => (delay.current = 0), 800)
   }, [])
 
   const value = useMemo<IntroCtx>(

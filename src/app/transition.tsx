@@ -1,6 +1,6 @@
 /**
- * Route transitions: a cream panel rises over the page with a small sun,
- * the route changes underneath, then the panel lifts away.
+ * Route transitions: a quiet cream fade over the page,
+ * the route changes underneath, then the veil lifts.
  */
 import {
   createContext,
@@ -12,7 +12,6 @@ import {
   type ReactNode,
 } from 'react'
 import { Link, useLocation, useNavigate, type LinkProps } from 'react-router'
-import { Sun } from '@/components/brand/sun'
 import { gsap, ScrollTrigger, nextFrame, reduceMotion } from '@/lib/gsap'
 import { cn } from '@/lib/utils'
 import { useIntro } from './intro'
@@ -58,37 +57,32 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
 
       busy.current = true
       const el = panel.current
-      const sun = el.querySelector('.pt__sun')
       root.current.classList.add('is-active')
 
-      await gsap
-        .timeline()
-        .fromTo(el, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.75, ease: 'expo.inOut' })
-        .fromTo(sun, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6 }, 0.35)
-        .then()
+      await gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.32, ease: 'power2.out' }).then()
 
       lenis()?.scrollTo(0, { immediate: true, force: true })
       window.scrollTo(0, 0)
-      setEnterDelay(0.35)
+      setEnterDelay(0.12)
       navigate(path, { state: { section } })
 
       await nextFrame()
       await nextFrame()
-      await new Promise((r) => setTimeout(r, 90))
+      await new Promise((r) => setTimeout(r, 60))
       ScrollTrigger.refresh()
       if (section) scrollTo(section, { immediate: true })
 
-      gsap
-        .timeline({
-          onComplete: () => {
-            root.current?.classList.remove('is-active')
-            gsap.set(el, { clearProps: 'all' })
-            busy.current = false
-            window.setTimeout(() => setEnterDelay(0), 600)
-          },
-        })
-        .to(sun, { opacity: 0, y: -14, duration: 0.45, ease: 'power2.in' }, 0)
-        .to(el, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.85, ease: 'expo.inOut' }, 0.1)
+      gsap.to(el, {
+        opacity: 0,
+        duration: 0.5,
+        ease: 'power2.inOut',
+        onComplete: () => {
+          root.current?.classList.remove('is-active')
+          gsap.set(el, { clearProps: 'all' })
+          busy.current = false
+          window.setTimeout(() => setEnterDelay(0), 400)
+        },
+      })
     },
     [navigate, scrollTo, lenis, setEnterDelay, setMenuOpen, closeSheet],
   )
@@ -99,9 +93,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
     <Ctx.Provider value={value}>
       {children}
       <div className="pt" ref={root} aria-hidden="true">
-        <div className="pt__panel" ref={panel}>
-          <Sun className="pt__sun" />
-        </div>
+        <div className="pt__panel" ref={panel} />
       </div>
     </Ctx.Provider>
   )

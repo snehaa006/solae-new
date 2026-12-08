@@ -1,36 +1,47 @@
+import setBerry from '@/assets/photos/set-berry.webp'
+import setCoral from '@/assets/photos/set-coral.webp'
+import setSeafoam from '@/assets/photos/set-seafoam.webp'
+import setApricot from '@/assets/photos/set-apricot.webp'
+import hero from '@/assets/photos/hero.webp'
+import poolside from '@/assets/photos/poolside.webp'
+import tote from '@/assets/photos/tote.webp'
+import beach from '@/assets/photos/beach.webp'
 import { COLORS } from '@/lib/brand'
 
 export type SwimSet = {
   slug: string
   no: string
   name: string
-  /** one-piece colour */
+  /** one-piece colour, used for swatches */
   color: string
-  /** sketch line colour on top of `color` */
-  ink: string
-  /** field behind the sketch */
+  /** soft field behind the product photo */
   tint: string
-  /** sprite pattern id for the printed shorts */
-  print: string
-  /** print background + motif colours, for CSS swatches */
+  /** print background + motif colours, for the CSS print swatch */
   printBg: string
   printInk: string
+  /** product shot (placeholder) */
+  photo: string
+  /** lifestyle shot (placeholder) */
+  scene: string
+  sceneAlt: string
   lede: string
 }
 
-// NOTE: names, colourways and copy are placeholders until the final
-// Collection 01 line-up and photography are confirmed.
+// NOTE: names, colourways, copy and photos are placeholders (the photos are
+// AI-generated stand-ins) until the final Collection 01 line-up and
+// photography are confirmed.
 export const SETS: SwimSet[] = [
   {
     slug: 'berry',
     no: '01',
     name: 'Berry',
     color: COLORS.berry,
-    ink: COLORS.cream,
     tint: COLORS.shell,
-    print: 'pat-berry',
     printBg: COLORS.berry,
     printInk: COLORS.apricot,
+    photo: setBerry,
+    scene: hero,
+    sceneAlt: 'The berry set laid flat on cream linen beside a straw hat and sunglasses',
     lede: 'A deep berry one-piece, paired with matching shorts in our apricot crab, stingray and palm print.',
   },
   {
@@ -38,11 +49,12 @@ export const SETS: SwimSet[] = [
     no: '02',
     name: 'Coral Pink',
     color: COLORS.coral,
-    ink: COLORS.berry,
     tint: '#FCE6DD',
-    print: 'pat-coral',
     printBg: COLORS.coral,
     printInk: COLORS.berry,
+    photo: setCoral,
+    scene: poolside,
+    sceneAlt: 'The coral pink set folded on a white towel at the edge of a pool',
     lede: 'A warm coral one-piece, paired with matching shorts in our berry crab, stingray and palm print.',
   },
   {
@@ -50,11 +62,12 @@ export const SETS: SwimSet[] = [
     no: '03',
     name: 'Seafoam',
     color: COLORS.seafoam,
-    ink: COLORS.berry,
     tint: COLORS.seafoamLight,
-    print: 'pat-seafoam',
     printBg: COLORS.seafoam,
     printInk: COLORS.berry,
+    photo: setSeafoam,
+    scene: tote,
+    sceneAlt: 'Seafoam printed shorts tucked into a straw tote on the sand',
     lede: 'A cool seafoam one-piece, paired with matching shorts in our berry crab, stingray and palm print.',
   },
   {
@@ -62,18 +75,16 @@ export const SETS: SwimSet[] = [
     no: '04',
     name: 'Apricot',
     color: COLORS.apricot,
-    ink: COLORS.berry,
     tint: COLORS.creamDeep,
-    print: 'pat-apricot',
     printBg: COLORS.apricot,
     printInk: COLORS.berry,
+    photo: setApricot,
+    scene: beach,
+    sceneAlt: 'Palm trees over a quiet beach at golden hour',
     lede: 'A sunny apricot one-piece, paired with matching shorts in our berry crab, stingray and palm print.',
   },
 ]
 
 export const getSet = (slug?: string) => SETS.find((s) => s.slug === slug)
 
-export const getNextSet = (slug: string) => {
-  const i = SETS.findIndex((s) => s.slug === slug)
-  return SETS[(i + 1) % SETS.length]
-}
+export const otherSets = (slug: string) => SETS.filter((s) => s.slug !== slug)

@@ -1,6 +1,6 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react'
 
-export type SheetName = 'size' | 'bag'
+export type SheetName = 'size' | 'bag' | 'waitlist'
 
 type UICtx = {
   sheet: SheetName | null

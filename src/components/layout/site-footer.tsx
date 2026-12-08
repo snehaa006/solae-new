@@ -1,54 +1,51 @@
 import { TransitionLink } from '@/app/transition'
 import { useUI } from '@/app/ui'
-import { Wordmark } from '@/components/brand/icon'
-import { Sun } from '@/components/brand/sun'
+import { InstagramIcon, INSTAGRAM, Logo } from '@/components/brand/logo'
+import { Swoosh } from '@/components/brand/swoosh'
+import { WaitlistForm } from '@/components/sections/waitlist'
 import { SETS } from '@/data/sets'
 
 export function SiteFooter() {
   const { openSheet } = useUI()
   return (
-    <footer className="footer">
-      <div className="wrap footer__top">
-        <div className="footer__brand">
-          <TransitionLink to="/" className="footer__logo" aria-label="Solae, home">
-            <Sun className="nav__sun" />
-            <Wordmark className="nav__word" />
-          </TransitionLink>
-          <p>Modest, modern swim sets for teen girls across Saudi Arabia and the Gulf.</p>
-        </div>
-        <div>
-          <h4>Shop</h4>
+    <footer className="footer-wrap" id="footer">
+      <div className="footer">
+        <div className="footer__cols">
           <ul>
-            <li><TransitionLink to="/sets" className="u-link">All sets</TransitionLink></li>
+            <li><TransitionLink to="/sets">shop</TransitionLink></li>
+            <li><TransitionLink to="/story">our story</TransitionLink></li>
+            <li><button type="button" onClick={() => openSheet('size')}>size guide</button></li>
+            <li><button type="button" onClick={() => openSheet('bag')}>bag</button></li>
+          </ul>
+          <ul>
             {SETS.map((s) => (
               <li key={s.slug}>
-                <TransitionLink to={`/sets/${s.slug}`} className="u-link">{s.name}</TransitionLink>
+                <TransitionLink to={`/sets/${s.slug}`}>{s.name.toLowerCase()}</TransitionLink>
               </li>
             ))}
           </ul>
+          <div className="footer__signup">
+            <p className="footer__title">first to know</p>
+            <p className="footer__text">Join the waitlist for launch news and first pick of Collection 01.</p>
+            <WaitlistForm id="ft-email" idle="No spam, just the sun." />
+          </div>
         </div>
-        <div>
-          <h4>Solae</h4>
-          <ul>
-            <li><TransitionLink to="/story" className="u-link">Our story</TransitionLink></li>
-            <li><TransitionLink to="/#details" className="u-link">The details</TransitionLink></li>
-            <li><button type="button" className="u-link" onClick={() => openSheet('size')}>Size guide</button></li>
-          </ul>
+        <div className="footer__base">
+          <div className="footer__meta">
+            <Logo className="footer__logo" />
+            <a href={INSTAGRAM.url} className="footer__ig" target="_blank" rel="noopener" aria-label="Solae on Instagram">
+              <InstagramIcon />
+            </a>
+            <p className="footer__legal">
+              <span>© {new Date().getFullYear()} solae</span>
+              <span>modest swim sets for teen girls</span>
+              <button type="button" onClick={() => window.dispatchEvent(new Event('solae:top'))}>
+                back to top
+              </button>
+            </p>
+          </div>
+          <Swoosh long className="footer__mark" />
         </div>
-        <div>
-          <h4>Follow</h4>
-          <ul>
-            {/* TODO: swap in the real Instagram handle */}
-            <li><a href="https://www.instagram.com/" className="u-link" rel="noopener" target="_blank">Instagram</a></li>
-            <li><TransitionLink to="/#waitlist" className="u-link">Waitlist</TransitionLink></li>
-          </ul>
-        </div>
-      </div>
-      <div className="wrap footer__bottom">
-        <p>© {new Date().getFullYear()} Solae. Collection 01 · April 2027</p>
-        <button type="button" className="u-link" onClick={() => window.dispatchEvent(new Event('solae:top'))}>
-          Back to top
-        </button>
       </div>
     </footer>
   )
