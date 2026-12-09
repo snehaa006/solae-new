@@ -1,26 +1,106 @@
 import { useRef } from 'react'
 import courtyard from '@/assets/photos/courtyard.webp'
+import hatWall from '@/assets/photos/hat-wall.webp'
+import pool from '@/assets/photos/pool.webp'
 import shore from '@/assets/photos/shore.webp'
-import row from '@/assets/photos/sets-row.webp'
+import sketches from '@/assets/photos/sketches.webp'
+import umbrella from '@/assets/photos/umbrella.webp'
 import { useIntro } from '@/app/intro'
 import { TransitionLink } from '@/app/transition'
+import { LogoBand, Notify } from '@/components/sections/closing'
+import { SETS } from '@/data/sets'
 import { useDocumentTitle } from '@/hooks/use-document-title'
 import { useReveals } from '@/hooks/use-reveals'
 import { gsap, reduceMotion, useGSAP } from '@/lib/gsap'
 
-const FACTS = [
-  { label: 'The name', title: 'Soleil', text: 'From soleil, the French word for sun, comes Solae.' },
-  { label: 'Made for', title: 'Teen girls', text: 'Across Saudi Arabia and the Gulf, who want coverage and style in one.' },
-  { label: 'What we make', title: 'Swim sets', text: 'A modest one-piece paired with matching shorts that go over the top.' },
+const coral = SETS[1]
+
+type Chapter = { title: string; img: { src: string; alt: string }; body: React.ReactNode }
+
+const CHAPTERS: Chapter[] = [
+  {
+    title: 'Solae',
+    img: { src: hatWall, alt: 'A straw sun hat on a peg against a sunlit plaster wall, palm shadows across it' },
+    body: (
+      <>
+        <p>From soleil, the French word for sun, comes Solae.</p>
+        <p>
+          It is a swim label made for the days spent in the sun: at the pool, at the beach, on holiday with family and
+          friends. Sunny colours, a little sparkle, and a print of tiny crabs, stingrays and palms.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: 'Who it is for',
+    img: coral.scene,
+    body: (
+      <>
+        <p>Teen girls across Saudi Arabia and the Gulf, who want coverage and style in one.</p>
+        <p>
+          Too often the choice has been between swimwear that feels like you and swimwear that covers you. Solae is
+          here so nobody has to choose.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: 'What we make',
+    img: { src: sketches, alt: 'Pencil sketches of modest swim sets on an oak table, with fabric swatches, scissors and a tape measure' },
+    body: (
+      <>
+        <p>
+          Swim sets: a modest one-piece with short sleeves and a longer line, paired with matching shorts that go over
+          the top.
+        </p>
+        <p>
+          Collection 01 arrives in April 2027 in four colours to start: berry, coral pink, seafoam and apricot. Every
+          set arrives folded in its own Solae swim pouch.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: 'Our vision',
+    img: { src: shore, alt: 'Clear turquoise water lapping a pale shore, a striped towel and straw hat on the sand' },
+    body: (
+      <p>
+        To become the Gulf’s most-loved swimwear brand for teen girls, where <em>modesty and style</em> go hand in hand.
+      </p>
+    ),
+  },
+  {
+    title: 'Our mission',
+    img: SETS[2].scene,
+    body: (
+      <p>
+        Modest, modern swim sets: designed for comfort, made for confidence, and <em>true to who they are.</em>
+      </p>
+    ),
+  },
+  {
+    title: 'How Solae feels',
+    img: { src: umbrella, alt: 'Looking up into an apricot and cream striped beach umbrella against a clear sky and palms' },
+    body: (
+      <>
+        <p>
+          <b>Bright.</b> Sunny colours and a little sparkle, like the first swim of summer.
+        </p>
+        <p>
+          <b>Free.</b> Made to move in, so you can jump in and stay out all day.
+        </p>
+        <p>
+          <b>Your own.</b> Modest and stylish, on your terms. No one else gets to decide.
+        </p>
+        <TransitionLink to="/sets" className="pill">
+          Meet the sets
+        </TransitionLink>
+      </>
+    ),
+  },
 ]
 
-const FEELS = [
-  { word: 'Bright', text: 'Sunny colours and a little sparkle, like the first swim of summer.' },
-  { word: 'Free', text: 'Made to move in, so you can jump in and stay out all day.' },
-  { word: 'Your own', text: 'Modest and stylish, on your terms. No one else gets to decide.' },
-]
-
-/** The story, told quietly (after Almada's about page): one big picture, a few lines, two pictures more */
+/** Our story, laid out after AOI's About page: a centred note, a wide film-like picture, then chapters */
 export function StoryPage() {
   const ref = useRef<HTMLDivElement>(null)
   const { ready, enterDelay } = useIntro()
@@ -33,119 +113,58 @@ export function StoryPage() {
       const q = gsap.utils.selector(ref)
       gsap
         .timeline({ delay: enterDelay() })
-        .from(q('.sage img'), { scale: 1.12, duration: 2.4, ease: 'expo.out' }, 0)
-        .from(q('.sage__giant span'), { yPercent: 100, opacity: 0, duration: 1.6, stagger: 0.06 }, 0.2)
-      gsap.to(q('.sage__media'), {
-        yPercent: 10,
-        ease: 'none',
-        scrollTrigger: { trigger: q('.sage')[0], start: 'top top', end: 'bottom top', scrub: true },
-      })
+        .from(q('.about-intro > *'), { y: 24, opacity: 0, duration: 1.2, stagger: 0.1 }, 0)
+        .from(q('.film__media'), { clipPath: 'inset(12% 8% 0% 8%)', duration: 1.8, ease: 'expo.out' }, 0.2)
+      gsap.fromTo(
+        q('.film__media img'),
+        { scale: 1.18 },
+        { scale: 1, ease: 'none', scrollTrigger: { trigger: q('.film')[0], start: 'top bottom', end: 'bottom top', scrub: true } },
+      )
     },
     { scope: ref, dependencies: [ready] },
   )
 
   return (
     <div ref={ref}>
-      <section className="sage" data-manual>
-        <div className="sage__media">
+      <section className="about-intro wrap" data-manual>
+        <h1 className="caps-h">Our story</h1>
+        <p className="copy">
+          Solae makes modest, modern swim sets for teen girls across Saudi Arabia and the Gulf. A one-piece and
+          matching shorts that go over the top, so nobody has to choose between coverage and style. The name comes
+          from soleil, the French word for sun: bright, free, and entirely your own.
+        </p>
+      </section>
+
+      <section className="film" data-manual aria-label="A courtyard in the sun">
+        <div className="film__media">
           <img
             src={courtyard}
             alt="A whitewashed courtyard of arches in late sun, with an olive tree in a terracotta pot"
             fetchPriority="high"
           />
         </div>
-        <p className="sage__giant" aria-hidden="true">
-          {'soleil'.split('').map((c, i) => (
-            <span key={i} className="inline-block">
-              {c}
-            </span>
-          ))}
-        </p>
       </section>
 
-      <section className="intro-line wrap">
-        <p className="eyebrow" data-reveal>
-          Our story
-        </p>
-        <h1 className="intro-line__text" data-split>
-          Named for <em>the sun.</em>
-        </h1>
-        <p className="lede max-w-[52ch]" data-reveal>
-          Solae makes modest, modern swim sets for teen girls across Saudi Arabia and the Gulf. A one-piece and
-          matching shorts, so nobody has to choose between coverage and style.
-        </p>
-      </section>
-
-      <section className="wrap facts">
-        {FACTS.map((f) => (
-          <div key={f.title} data-reveal>
-            <p className="eyebrow">{f.label}</p>
-            <h2 className="h3">{f.title}</h2>
-            <p>{f.text}</p>
-          </div>
-        ))}
-      </section>
-
-      <section className="wrap vm">
-        <figure className="vm__media" data-reveal>
-          <img
-            src={shore}
-            alt="Clear turquoise water lapping a pale shore, a striped towel and straw hat on the sand"
-            loading="lazy"
-            decoding="async"
-            data-zoom
-          />
-        </figure>
-        <div className="vm__copy">
-          <div data-reveal>
-            <p className="eyebrow">Our vision</p>
-            <p className="vm__text">
-              To become the Gulf’s most-loved swimwear brand for teen girls, where <em>modesty and style</em> go hand
-              in hand.
-            </p>
-          </div>
-          <div data-reveal>
-            <p className="eyebrow">Our mission</p>
-            <p className="vm__text">
-              Modest, modern swim sets: designed for comfort, made for confidence, and <em>true to who they are.</em>
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="wrap feels">
-        <p className="eyebrow" data-reveal>
-          How Solae feels
-        </p>
-        <div className="feels__grid">
-          {FEELS.map((f) => (
-            <div key={f.word} className="feel" data-reveal>
-              <p className="feel__word">{f.word}</p>
-              <p>{f.text}</p>
+      <div className="chapters wrap">
+        {CHAPTERS.map((c) => (
+          <section className="chapter" key={c.title} aria-labelledby={`ch-${c.title}`}>
+            <div className="chapter__side">
+              <figure className="chapter__pic" data-reveal>
+                <img src={c.img.src} alt={c.img.alt} loading="lazy" decoding="async" />
+              </figure>
             </div>
-          ))}
-        </div>
-      </section>
+            <div className="chapter__text" data-reveal>
+              <h2 className="caps-h" id={`ch-${c.title}`}>
+                {c.title}
+              </h2>
+              {c.body}
+            </div>
+          </section>
+        ))}
+      </div>
 
-      <section className="wrap closing">
-        <p className="eyebrow" data-reveal>
-          Collection 01 · April 2027
-        </p>
-        <h2 className="h2" data-split>
-          Meet <em>the sets.</em>
-        </h2>
-        <TransitionLink to="/sets" className="closing__media" data-reveal>
-          <img
-            src={row}
-            alt="The four sets folded in a row on linen: berry, coral pink, seafoam and apricot"
-            loading="lazy"
-            decoding="async"
-          />
-        </TransitionLink>
-        <TransitionLink to="/sets" className="link" data-reveal>
-          Shop the sets
-        </TransitionLink>
-      </section>
+      <LogoBand src={pool} alt="The edge of a pool in sun: clear water, palm shadows, folded towels and a straw hat" pos="50% 60%" />
+      <Notify />
     </div>
   )
 }

@@ -1,10 +1,6 @@
-import { Minus, Plus } from 'lucide-react'
-import { useBag } from '@/app/bag'
-import { TransitionLink } from '@/app/transition'
 import { useUI } from '@/app/ui'
-import { Button } from '@/components/ui/button'
+import { BagView } from '@/components/sections/bag-view'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
-import { formatPrice, SETS } from '@/data/sets'
 
 const panel =
   'w-full gap-0 bg-[var(--bg)] p-0 text-berry shadow-[-40px_0_80px_-40px_rgba(107,31,74,.25)] data-[side=right]:w-full data-[side=right]:border-l-0 data-[side=right]:sm:max-w-[460px] data-open:animate-sheet-in data-closed:animate-sheet-out'
@@ -37,78 +33,18 @@ export function SizeGuideSheet() {
   )
 }
 
+const bagPanel =
+  'w-full gap-0 bg-[var(--bg)] p-0 text-berry shadow-[-40px_0_80px_-40px_rgba(107,31,74,.25)] data-[side=right]:w-full data-[side=right]:border-l-0 data-[side=right]:sm:max-w-[min(880px,94vw)] data-open:animate-sheet-in data-closed:animate-sheet-out'
+
+/** The bag drawer: wide, after Acme Cups' cart. Opens whenever a set is added. */
 export function BagSheet() {
-  const { sheet, closeSheet, openSheet } = useUI()
-  const { items, count, subtotal, setQty, remove } = useBag()
+  const { sheet, closeSheet } = useUI()
   return (
     <Sheet open={sheet === 'bag'} onOpenChange={(o) => !o && closeSheet()}>
-      <SheetContent className={panel} data-lenis-prevent>
-        <SheetHeader className="px-8 pt-9 pb-4">
-          <p className="eyebrow">Bag ({count})</p>
-          <SheetTitle className="h2 mt-2">Your bag</SheetTitle>
-          <SheetDescription className="sr-only">Sets in your bag</SheetDescription>
-        </SheetHeader>
-
-        {items.length === 0 ? (
-          <div className="flex flex-1 flex-col justify-center gap-5 px-8 py-6 text-[15px]">
-            <div className="relative aspect-[4/3] overflow-hidden">
-              <img src={SETS[1].scene.src} alt="" className="absolute inset-0 h-full w-full object-cover" />
-            </div>
-            <p className="font-serif text-[24px] leading-snug">Your bag is empty, for now.</p>
-            <p className="text-berry/75">Four colourways, one feeling. Find the set that is yours.</p>
-            <Button asChild className="self-start">
-              <TransitionLink to="/sets">
-                Shop the sets
-              </TransitionLink>
-            </Button>
-          </div>
-        ) : (
-          <>
-            <div className="flex-1 overflow-auto px-8">
-              {items.map((it) => (
-                <div className="bagline" key={it.slug + it.size}>
-                  <div className="bagline__img">
-                    <img src={it.set.photo.src} alt="" />
-                  </div>
-                  <div>
-                    <p className="bagline__name">The {it.set.name} set</p>
-                    <p className="bagline__meta">One-piece and shorts · Size {it.size}</p>
-                    <div className="qty">
-                      <button type="button" aria-label="One less" onClick={() => setQty(it.slug, it.size, it.qty - 1)}>
-                        <Minus />
-                      </button>
-                      <span aria-live="polite">{it.qty}</span>
-                      <button type="button" aria-label="One more" onClick={() => setQty(it.slug, it.size, it.qty + 1)}>
-                        <Plus />
-                      </button>
-                    </div>
-                  </div>
-                  <div className="bagline__end">
-                    <span>{formatPrice(it.qty * it.set.price)}</span>
-                    <button type="button" onClick={() => remove(it.slug, it.size)}>
-                      Remove
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="grid gap-4 border-t border-[var(--line)] px-8 pt-6 pb-8">
-              <div className="flex items-baseline justify-between">
-                <span className="text-[14px]">Subtotal</span>
-                <span className="text-[15px]">{formatPrice(subtotal)}</span>
-              </div>
-              <p className="text-[13px] text-berry/65">
-                Checkout opens with Collection 01 in April 2027. Join the waitlist and we will save your bag.
-              </p>
-              <Button onClick={() => openSheet('waitlist')}>
-                Join the waitlist
-              </Button>
-              <Button disabled variant="outline">
-                Checkout opens April 2027
-              </Button>
-            </div>
-          </>
-        )}
+      <SheetContent className={bagPanel} showCloseButton={false}>
+        <SheetTitle className="sr-only">Your bag</SheetTitle>
+        <SheetDescription className="sr-only">Sets in your bag, the subtotal and checkout</SheetDescription>
+        <BagView />
       </SheetContent>
     </Sheet>
   )

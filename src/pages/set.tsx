@@ -1,16 +1,15 @@
 import { useRef, useState } from 'react'
 import { useLoaderData } from 'react-router'
-import pouch from '@/assets/photos/pouch.webp'
+import gift from '@/assets/photos/gift.webp'
 import { TransitionLink } from '@/app/transition'
 import { useUI } from '@/app/ui'
-import { ShopRow } from '@/components/home/shop-row'
-import { Details } from '@/components/sections/details'
-import { useAddToBag } from '@/components/sections/product-card'
+import { QtyBox } from '@/components/sections/bag-view'
+import { Cells, useAddToBag } from '@/components/sections/product-card'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
-import { Button } from '@/components/ui/button'
 import { formatPrice, getSet, otherSets, SETS, SIZES, type Size, type SwimSet } from '@/data/sets'
 import { useDocumentTitle } from '@/hooks/use-document-title'
 import { useReveals } from '@/hooks/use-reveals'
+import { cn } from '@/lib/utils'
 
 /** Route loader for /sets/:slug — unknown slugs fall through to the 404 boundary */
 export function setLoader({ params }: { params: { slug?: string } }) {
@@ -18,6 +17,8 @@ export function setLoader({ params }: { params: { slug?: string } }) {
   if (!set) throw new Response('Set not found', { status: 404, statusText: 'Not Found' })
   return set
 }
+
+const GOOD_FOR = ['Pool days', 'The beach', 'Holidays']
 
 const MORE = [
   {
@@ -36,27 +37,89 @@ const MORE = [
   },
 ]
 
-/** Four pictures, two by two (after John Hardy): the set on linen, out in the sun, its print up close, the pouch */
-function Gallery({ set }: { set: SwimSet }) {
+/** Colour pairs (after Acme's "Colour pairs we love"): each set's one-piece beside its print colour */
+function ColourPairs({ current }: { current: string }) {
   return (
-    <div className="pdp__gallery">
-      <figure className="pdp__shot">
-        <img src={set.photo.src} alt={set.photo.alt} fetchPriority="high" decoding="async" />
-      </figure>
-      <figure className="pdp__shot">
-        <img src={set.scene.src} alt={set.scene.alt} decoding="async" />
-      </figure>
-      <figure className="pdp__shot pdp__shot--print">
-        <img src={set.photo.src} alt={`Close up of the ${set.name} shorts and their crab, stingray and palm print`} loading="lazy" decoding="async" />
-      </figure>
-      <figure className="pdp__shot">
-        <img
-          src={pouch}
-          alt="A berry drawstring swim pouch on sunlit stone by the pool, with sunglasses, a towel and sunscreen"
-          loading="lazy"
-          decoding="async"
-        />
-      </figure>
+    <section className="pairs" aria-labelledby="pairs-title">
+      <div className="pairs__intro" data-reveal>
+        <h2 className="pairs__title" id="pairs-title">
+          Colour pairs
+        </h2>
+        <p className="copy">
+          Every set pairs two colours: the one-piece, and the crab, stingray and palm print on its shorts. Here are all
+          four, side by side.
+        </p>
+      </div>
+      {SETS.map((s) => (
+        <TransitionLink
+          key={s.slug}
+          to={`/sets/${s.slug}`}
+          className={cn('pairs__cell', s.slug === current && 'is-on')}
+          data-reveal
+        >
+          <span className="pairs__chips">
+            <span>{s.name}</span>
+            <span aria-hidden="true">+</span>
+            <span>{s.inkName}</span>
+          </span>
+          <span
+            className="pairs__dot"
+            style={{ background: `linear-gradient(90deg, ${s.color} 50%, ${s.ink} 50%)` }}
+            aria-hidden="true"
+          />
+        </TransitionLink>
+      ))}
+    </section>
+  )
+}
+
+/** Fixed bar along the foot of the page (after Acme Cups): name, colour, size, quantity, add */
+function AddBar({ set }: { set: SwimSet }) {
+  const addToBag = useAddToBag()
+  const [size, setSize] = useState<Size | null>(null)
+  const [qty, setQty] = useState(1)
+  const [nudge, setNudge] = useState(0)
+
+  const add = () => {
+    if (!size) return setNudge((n) => n + 1)
+    addToBag(set, size, qty)
+    setQty(1)
+  }
+
+  return (
+    <div className="atc" role="region" aria-label="Add to bag">
+      <p className="atc__name">The {set.name} set</p>
+      <div className="atc__colour">
+        <span className="atc__label">{set.name}</span>
+        <div className="atc__sw" role="group" aria-label="Colourway">
+          {SETS.map((s) => (
+            <TransitionLink
+              key={s.slug}
+              to={`/sets/${s.slug}`}
+              style={{ background: s.color }}
+              aria-label={s.name}
+              aria-current={s.slug === set.slug ? 'true' : undefined}
+            />
+          ))}
+        </div>
+      </div>
+      <div className="atc__size">
+        <span className="atc__label" aria-live="polite">
+          {nudge && !size ? 'Choose a size' : size ? `Size ${size}` : 'Size'}
+        </span>
+        <div key={nudge} className={cn('atc__sizes', nudge > 0 && !size && 'is-nudge')} role="group" aria-label="Size">
+          {SIZES.map((s) => (
+            <button key={s} type="button" aria-pressed={size === s} onClick={() => setSize(s)}>
+              {s}
+            </button>
+          ))}
+        </div>
+      </div>
+      <QtyBox value={qty} onChange={(n) => setQty(Math.max(1, Math.min(9, n)))} label="Quantity" />
+      <button type="button" className="atc__add" onClick={add}>
+        <span>Add to bag</span>
+        <span>{formatPrice(set.price * qty)}</span>
+      </button>
     </div>
   )
 }
@@ -64,24 +127,14 @@ function Gallery({ set }: { set: SwimSet }) {
 export function SetPage() {
   const set = useLoaderData() as SwimSet
   const { openSheet } = useUI()
-  const addToBag = useAddToBag()
   const ref = useRef<HTMLDivElement>(null)
-  const [size, setSize] = useState<Size | null>(null)
-  const [nudge, setNudge] = useState(false)
   useDocumentTitle(`The ${set.name} set`)
   useReveals(ref, [set.slug])
 
-  const add = () => {
-    if (!size) return setNudge(true)
-    addToBag(set, size)
-  }
-
   return (
-    <div ref={ref} className="page" key={set.slug}>
-      <section className="wrap pdp">
-        <Gallery set={set} />
-
-        <div className="pdp__info">
+    <div ref={ref} className="page page--pdp" key={set.slug}>
+      <section className="pdp">
+        <aside className="pdp__info" data-lenis-prevent>
           <nav className="crumbs" aria-label="Breadcrumb">
             <TransitionLink to="/">Home</TransitionLink>
             <span aria-hidden="true">/</span>
@@ -89,95 +142,47 @@ export function SetPage() {
             <span aria-hidden="true">/</span>
             <span aria-current="page">{set.name}</span>
           </nav>
-          <p className="pdp__kicker">New · Arrives April 2027</p>
           <h1 className="pdp__title">The {set.name} set</h1>
           <p className="pdp__price">
-            {formatPrice(set.price)} <small>One-piece and shorts</small>
+            {formatPrice(set.price)}
+            <small>One-piece and matching shorts · Arrives April 2027</small>
           </p>
-          <p className="lede">{set.lede}</p>
+          <p className="pdp__lede">
+            {set.lede} Modest by design, with short sleeves and a longer line, {set.mood}.
+          </p>
 
-          <div className="pdp__block">
-            <div className="pdp__row">
-              <p className="pdp__label">
-                Colour: <b>{set.name}</b>
-              </p>
-            </div>
-            <div className="swatches" role="group" aria-label="Choose a colourway">
-              {SETS.map((s) => (
-                <TransitionLink
-                  key={s.slug}
-                  to={`/sets/${s.slug}`}
-                  style={{ background: s.color }}
-                  aria-label={s.name}
-                  aria-current={s.slug === set.slug ? 'true' : undefined}
-                />
+          <div className="pdp__good">
+            <p className="pdp__label">Good for</p>
+            <ul>
+              {GOOD_FOR.map((g) => (
+                <li key={g}>{g}</li>
               ))}
-            </div>
+            </ul>
           </div>
 
-          <div className="pdp__block">
-            <div className="pdp__row">
-              <p className="pdp__label">
-                Size: <b>{size ?? 'Choose one'}</b>
-              </p>
-              <button type="button" className="size-link" onClick={() => openSheet('size')}>
-                Size guide
-              </button>
-            </div>
-            <div className="sizes" role="group" aria-label="Choose a size">
-              {SIZES.map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  aria-pressed={size === s}
-                  onClick={() => {
-                    setSize(s)
-                    setNudge(false)
-                  }}
-                >
-                  {s}
-                </button>
-              ))}
-            </div>
-            <p className="text-[12.5px] text-berry/55" aria-live="polite">
-              {nudge ? 'Pick a size first, then add it to your bag.' : 'Sizes are a guide until the chart arrives at launch.'}
-            </p>
-          </div>
-
-          <div className="pdp__actions">
-            <Button size="lg" onClick={add}>
-              {size ? `Add to bag · ${formatPrice(set.price)}` : 'Add to bag'}
-            </Button>
-            <Button size="lg" variant="outline" onClick={() => openSheet('waitlist')}>
-              Notify me at launch
-            </Button>
-          </div>
-          <p className="pdp__note">Every set arrives folded in its own Solae swim pouch.</p>
-
-          <div className="pdp__block">
+          <div className="pdp__good">
             <p className="pdp__label">In the set</p>
             <ul className="pdp__pieces">
               <li>
-                <b>The one-piece</b>
-                Modest by design, with the coverage you want.
+                <b>The one-piece</b> Modest by design, with the coverage you want.
               </li>
               <li>
-                <b>Matching shorts</b>
-                They go over the top, printed to match.
+                <b>Matching shorts</b> They go over the top, printed to match.
+              </li>
+              <li>
+                <b>A swim pouch</b> Every set arrives folded in its own.
               </li>
             </ul>
           </div>
 
-          <Accordion type="single" collapsible className="border-t border-[var(--line)]">
+          <Accordion type="single" collapsible className="pdp__more">
             {MORE.map((f) => (
-              <AccordionItem key={f.q} value={f.q} className="border-b border-[var(--line)]">
-                <AccordionTrigger className="py-5 text-[14px] font-normal tracking-[-.005em] text-berry hover:no-underline">
-                  {f.q}
-                </AccordionTrigger>
-                <AccordionContent className="pb-5 text-[14.5px] text-berry/75">
+              <AccordionItem key={f.q} value={f.q} className="pdp__row">
+                <AccordionTrigger className="pdp__q">{f.q}</AccordionTrigger>
+                <AccordionContent className="pdp__a">
                   {f.a}{' '}
                   {f.size && (
-                    <button type="button" className="font-medium underline underline-offset-4" onClick={() => openSheet('size')}>
+                    <button type="button" className="underline underline-offset-4" onClick={() => openSheet('size')}>
                       Open the size guide
                     </button>
                   )}
@@ -185,20 +190,50 @@ export function SetPage() {
               </AccordionItem>
             ))}
           </Accordion>
+          <button type="button" className="pdp__guide" onClick={() => openSheet('size')}>
+            Size guide [+]
+          </button>
+        </aside>
+
+        <div className="pdp__media">
+          <figure className="pdp__panel">
+            <img src={set.photo.src} alt={set.photo.alt} fetchPriority="high" decoding="async" />
+            <figcaption>The {set.name} set, laid flat</figcaption>
+          </figure>
+          <figure className="pdp__full">
+            <img src={set.scene.src} alt={set.scene.alt} decoding="async" />
+          </figure>
+          <div className="pdp__two">
+            <figure className={cn('pdp__shot', !set.detail && 'pdp__shot--zoom')}>
+              <img
+                src={set.detail?.src ?? set.photo.src}
+                alt={set.detail?.alt ?? `Close up of the ${set.name} shorts and their crab, stingray and palm print`}
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <figure className="pdp__shot">
+              <img
+                src={gift}
+                alt="An apricot set folded on blush tissue in a cream box, with a kraft hang tag and a berry swim pouch"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </div>
         </div>
       </section>
 
-      <Details />
+      <ColourPairs current={set.slug} />
 
-      <ShopRow
-        eyebrow="Complete the collection"
-        title={
-          <>
-            You may <em>also like</em>
-          </>
-        }
-        sets={otherSets(set.slug)}
-      />
+      <section className="wrap more-sets">
+        <h2 className="more-sets__title" data-reveal>
+          You may also like
+        </h2>
+        <Cells sets={otherSets(set.slug)} cols={3} />
+      </section>
+
+      <AddBar set={set} key={set.slug} />
     </div>
   )
 }

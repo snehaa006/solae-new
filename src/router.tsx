@@ -1,5 +1,6 @@
 import { createBrowserRouter, createHashRouter, type RouteObject } from 'react-router'
 import { RootLayout } from '@/components/layout/root-layout'
+import { BagPage } from '@/pages/bag'
 import { CollectionPage } from '@/pages/collection'
 import { HomePage } from '@/pages/home'
 import { NotFoundPage, RouteError } from '@/pages/not-found'
@@ -19,6 +20,7 @@ export const routes: RouteObject[] = [
           // dynamic route: /sets/berry, /sets/coral-pink, …
           { path: 'sets/:slug', element: <SetPage />, loader: setLoader },
           { path: 'story', element: <StoryPage /> },
+          { path: 'bag', element: <BagPage /> },
           { path: '*', element: <NotFoundPage /> },
         ],
       },

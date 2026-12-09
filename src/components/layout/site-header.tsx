@@ -5,9 +5,11 @@ import { TransitionLink } from '@/app/transition'
 import { useUI } from '@/app/ui'
 import { Logo } from '@/components/brand/logo'
 
-/** Thin berry line of news: scrolls away with the page */
+/** Thin berry line of news above the header; the home page opens full screen without it */
 export function Announcement() {
   const { openSheet } = useUI()
+  const { pathname } = useLocation()
+  if (pathname === '/') return null
   return (
     <div className="announce">
       <p>
@@ -28,10 +30,8 @@ function BurgerIcon() {
   )
 }
 
-/** pages that open on a full-width picture: the header sits over it in light type */
-const OVER = new Set(['/', '/sets', '/story'])
-
-/** Flat bar (after John Hardy / Almada): links left, logo centred, size guide and bag right */
+/** Header after AOI: spaced capitals across the full width, logo in the middle.
+ *  Over a page's opening picture (marked `data-nav-over`) it stays clear, in light type. */
 export function SiteHeader() {
   const head = useRef<HTMLElement>(null)
   const count = useRef<HTMLSpanElement>(null)
@@ -39,26 +39,27 @@ export function SiteHeader() {
   const { count: n } = useBag()
   const { pathname } = useLocation()
 
-  // tucks away while reading down, returns as soon as you scroll up;
-  // over a page's opening picture it turns light, like Almada's
   useEffect(() => {
-    let last = window.scrollY
+    let over: HTMLElement | null = null
     const onScroll = () => {
-      const y = window.scrollY
       const el = head.current
       if (!el) return
-      el.classList.toggle('is-stuck', y > 80)
-      el.classList.toggle('is-over', OVER.has(pathname) && y <= 80)
-      if (y > last + 4 && y > 640) el.classList.add('is-hidden')
-      if (y < last - 4 || y < 640) el.classList.remove('is-hidden')
-      last = y
+      if (!over || !over.isConnected) over = document.querySelector<HTMLElement>('[data-nav-over]')
+      const y = window.scrollY
+      const isOver = !!over && y < over.offsetTop + over.offsetHeight - el.offsetHeight
+      el.classList.toggle('is-over', isOver)
+      el.classList.toggle('is-stuck', !isOver && y > 4)
     }
     onScroll()
+    const id = requestAnimationFrame(onScroll) // the page may render its opening picture a frame later
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(id)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
   }, [pathname])
-
-  useEffect(() => head.current?.classList.remove('is-hidden'), [pathname])
 
   // a little bump when something lands in the bag
   const first = useRef(true)
@@ -69,12 +70,13 @@ export function SiteHeader() {
     el.classList.remove('is-bump')
     void el.offsetWidth
     el.classList.add('is-bump')
-    head.current?.classList.remove('is-hidden')
   }, [n])
+
+  const here = (p: string) => (pathname === p ? 'page' : undefined)
 
   return (
     <header className="nav" ref={head}>
-      <div className="flex items-center">
+      <nav className="nav__side" aria-label="Main">
         <button
           className="nav__burger"
           type="button"
@@ -85,31 +87,30 @@ export function SiteHeader() {
           <BurgerIcon />
           <span className="sr-only">Open menu</span>
         </button>
-        <nav className="nav__links" aria-label="Main">
-          <TransitionLink to="/sets" aria-current={pathname === '/sets' ? 'page' : undefined}>
-            Shop
-          </TransitionLink>
-          <TransitionLink to="/sets#colourways">
-            Colourways
-          </TransitionLink>
-          <TransitionLink to="/story">
-            Our story
-          </TransitionLink>
-        </nav>
-      </div>
+        <TransitionLink to="/sets" className="nav__a" aria-current={here('/sets')}>
+          Shop
+        </TransitionLink>
+        <TransitionLink to="/sets#colourways" className="nav__a">
+          Colourways
+        </TransitionLink>
+        <TransitionLink to="/story" className="nav__a" aria-current={here('/story')}>
+          Our story
+        </TransitionLink>
+      </nav>
       <Logo className="nav__logo" />
-      <div className="nav__end">
-        <div className="nav__links">
-          <button type="button" className="nav__size" onClick={() => openSheet('size')}>
-            Size guide
-          </button>
-          <button type="button" className="nav__bag" onClick={() => openSheet('bag')} aria-label={`Bag, ${n} items`}>
-            <span>Bag</span>
-            <span className="nav__count" ref={count}>
-              {n}
-            </span>
-          </button>
-        </div>
+      <div className="nav__side nav__side--end">
+        <button type="button" className="nav__a" onClick={() => openSheet('size')}>
+          Size guide
+        </button>
+        <button type="button" className="nav__a" onClick={() => openSheet('waitlist')}>
+          Waitlist
+        </button>
+        <button type="button" className="nav__a nav__bag" onClick={() => openSheet('bag')} aria-label={`Bag, ${n} items`}>
+          Bag
+          <span className="nav__count" ref={count}>
+            [ {n} ]
+          </span>
+        </button>
       </div>
     </header>
   )

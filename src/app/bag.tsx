@@ -8,12 +8,17 @@ type BagCtx = {
   items: BagItem[]
   count: number
   subtotal: number
-  add: (slug: string, size: Size) => void
+  add: (slug: string, size: Size, qty?: number) => void
   setQty: (slug: string, size: Size, qty: number) => void
   remove: (slug: string, size: Size) => void
+  /** the size most recently added, to suggest for the next set */
+  lastSize: Size | null
+  note: string
+  setNote: (note: string) => void
 }
 
 const KEY = 'solae-bag'
+const NOTE_KEY = 'solae-bag-note'
 const Ctx = createContext<BagCtx | null>(null)
 
 function load(): BagLine[] {
@@ -28,20 +33,30 @@ function load(): BagLine[] {
 /** A front-end bag. TODO: hand it to the real checkout (e.g. Shopify) at launch. */
 export function BagProvider({ children }: { children: ReactNode }) {
   const [lines, setLines] = useState<BagLine[]>(load)
+  const [lastSize, setLastSize] = useState<Size | null>(() => load().at(-1)?.size ?? null)
+  const [note, setNote] = useState<string>(() => {
+    try {
+      return localStorage.getItem(NOTE_KEY) ?? ''
+    } catch {
+      return ''
+    }
+  })
 
   useEffect(() => {
     try {
       localStorage.setItem(KEY, JSON.stringify(lines))
+      localStorage.setItem(NOTE_KEY, note)
     } catch {
       /* storage unavailable */
     }
-  }, [lines])
+  }, [lines, note])
 
-  const add = useCallback((slug: string, size: Size) => {
+  const add = useCallback((slug: string, size: Size, qty = 1) => {
+    setLastSize(size)
     setLines((ls) => {
       const hit = ls.find((l) => l.slug === slug && l.size === size)
-      if (hit) return ls.map((l) => (l === hit ? { ...l, qty: Math.min(9, l.qty + 1) } : l))
-      return [...ls, { slug, size, qty: 1 }]
+      if (hit) return ls.map((l) => (l === hit ? { ...l, qty: Math.min(9, l.qty + qty) } : l))
+      return [...ls, { slug, size, qty: Math.min(9, qty) }]
     })
   }, [])
 
@@ -66,8 +81,11 @@ export function BagProvider({ children }: { children: ReactNode }) {
       add,
       setQty,
       remove,
+      lastSize,
+      note,
+      setNote,
     }
-  }, [lines, add, setQty, remove])
+  }, [lines, add, setQty, remove, lastSize, note])
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }

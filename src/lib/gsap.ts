@@ -10,7 +10,7 @@ CustomEase.create('sol', '0.16, 1, 0.3, 1')
 gsap.defaults({ ease: 'sol' })
 ScrollTrigger.config({ ignoreMobileResize: true })
 
-export { gsap, ScrollTrigger, SplitText, useGSAP }
+export { CustomEase, gsap, ScrollTrigger, SplitText, useGSAP }
 
 const mq = (q: string) => typeof window !== 'undefined' && window.matchMedia(q).matches
 export const reduceMotion = mq('(prefers-reduced-motion: reduce)')

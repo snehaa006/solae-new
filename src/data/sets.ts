@@ -6,6 +6,7 @@ import sceneBerry from '@/assets/photos/scene-berry.webp'
 import sceneCoral from '@/assets/photos/scene-coral-pink.webp'
 import sceneSeafoam from '@/assets/photos/scene-seafoam.webp'
 import sceneApricot from '@/assets/photos/scene-apricot.webp'
+import printBerry from '@/assets/photos/print.webp'
 import { COLORS } from '@/lib/brand'
 
 /** A product picture and the words that describe it */
@@ -21,6 +22,12 @@ export type SwimSet = {
   photo: Photo
   /** the set out in the sun: the second picture */
   scene: Photo
+  /** a close-up of the shorts' print, where one has been shot */
+  detail?: Photo
+  /** colour of the crab, stingray and palm print on the shorts */
+  ink: string
+  /** that print colour's name */
+  inkName: string
   price: number
   lede: string
   mood: string
@@ -36,6 +43,9 @@ export const SETS: SwimSet[] = [
     color: COLORS.berry,
     photo: { src: flatBerry, alt: 'The berry set laid flat on linen: a plum one-piece over matching shorts printed with tiny apricot crabs, stingrays and palms' },
     scene: { src: sceneBerry, alt: 'The berry set hanging from a wooden peg on a sunlit plaster wall, a straw tote below' },
+    detail: { src: printBerry, alt: 'Close up of the berry shorts and their tiny apricot crab, stingray and palm print' },
+    ink: COLORS.apricot,
+    inkName: 'Apricot',
     price: 289,
     lede: 'A deep berry one-piece, paired with matching shorts in our apricot crab, stingray and palm print.',
     mood: 'for golden evenings',
@@ -47,6 +57,8 @@ export const SETS: SwimSet[] = [
     color: COLORS.coral,
     photo: { src: flatCoral, alt: 'The coral pink set laid flat on linen: a coral one-piece over matching shorts printed with tiny berry crabs, stingrays and palms' },
     scene: { src: sceneCoral, alt: 'The coral pink set on a towel on a teak lounger by the pool, a straw hat beside it' },
+    ink: COLORS.berry,
+    inkName: 'Berry',
     price: 289,
     lede: 'A warm coral one-piece, paired with matching shorts in our berry crab, stingray and palm print.',
     mood: 'for the first swim',
@@ -58,6 +70,8 @@ export const SETS: SwimSet[] = [
     color: COLORS.seafoam,
     photo: { src: flatSeafoam, alt: 'The seafoam set laid flat on linen: a mint one-piece over matching shorts printed with tiny berry crabs, stingrays and palms' },
     scene: { src: sceneSeafoam, alt: 'The seafoam set tucked into a straw beach bag on the sand, the sea behind' },
+    ink: COLORS.berry,
+    inkName: 'Berry',
     price: 289,
     lede: 'A cool seafoam one-piece, paired with matching shorts in our berry crab, stingray and palm print.',
     mood: 'for clear water',
@@ -69,6 +83,8 @@ export const SETS: SwimSet[] = [
     color: COLORS.apricot,
     photo: { src: flatApricot, alt: 'The apricot set laid flat on linen: an apricot one-piece over matching shorts printed with tiny berry crabs, stingrays and palms' },
     scene: { src: sceneApricot, alt: 'The apricot set and sunglasses on the stone steps of a pool' },
+    ink: COLORS.berry,
+    inkName: 'Berry',
     price: 289,
     lede: 'A sunny apricot one-piece, paired with matching shorts in our berry crab, stingray and palm print.',
     mood: 'for long afternoons',
