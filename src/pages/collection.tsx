@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronDownIcon, ChevronRightIcon } from 'lucide-react'
 import { useSearchParams } from 'react-router'
 import { ShopGrid } from '@/components/sections/shop-card'
-import { ALL_SETS, SETS, type SwimSet } from '@/data/sets'
+import { ALL_SETS, type SwimSet } from '@/data/sets'
 import { useDocumentTitle } from '@/hooks/use-document-title'
 import { cn } from '@/lib/utils'
 
@@ -17,7 +17,7 @@ type Cols = 3 | 4 | 6
 const VIEWS: Cols[] = [3, 4, 6]
 
 const ALL_TEXT =
-  'Collection 01: a modest one-piece and matching shorts that go over the top, in four colours to start. Every set arrives folded in its own Solae swim pouch, ready for the beach bag.'
+  'Collection 01: a modest one-piece and matching shorts that go over the top, in a run of sunny colours. Every set arrives folded in its own Solae swim pouch, ready for the beach bag.'
 const blurb = (s: SwimSet) => `${s.lede} Modest by design, with short sleeves and a longer line, ${s.mood}.`
 
 const toggleIn = (list: string[], v: string) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v])
@@ -32,7 +32,7 @@ const toggleIn = (list: string[], v: string) => (list.includes(v) ? list.filter(
 export function CollectionPage() {
   const [params, setParams] = useSearchParams()
   const colours = useMemo(
-    () => (params.get('colour') ?? '').split(',').filter((c) => SETS.some((s) => s.slug === c)),
+    () => (params.get('colour') ?? '').split(',').filter((c) => ALL_SETS.some((s) => s.slug === c)),
     [params],
   )
   const [prints, setPrints] = useState<string[]>([])
@@ -42,8 +42,8 @@ export function CollectionPage() {
   const setColours = (next: string[]) =>
     setParams(next.length ? { colour: next.join(',') } : {}, { replace: true, state: { keepScroll: true } })
 
-  const one = colours.length === 1 ? SETS.find((s) => s.slug === colours[0]) : undefined
-  const title = one ? one.name : colours.length > 1 ? colours.map((c) => SETS.find((s) => s.slug === c)!.name).join(' + ') : 'All'
+  const one = colours.length === 1 ? ALL_SETS.find((s) => s.slug === colours[0]) : undefined
+  const title = one ? one.name : colours.length > 1 ? colours.map((c) => ALL_SETS.find((s) => s.slug === c)!.name).join(' + ') : 'All'
   useDocumentTitle(one ? `The ${one.name} set · Shop` : 'Shop · Collection 01')
 
   const shown = useMemo(() => {
@@ -122,7 +122,7 @@ function Strip({ active, onPick }: { active: string[]; onPick: (slug: string) =>
   return (
     <div className="cat-strip">
       <div className="cat-strip__track" ref={track}>
-        {SETS.map((s) => {
+        {ALL_SETS.map((s) => {
           const on = active.length === 1 && active[0] === s.slug
           return (
             <button
@@ -209,7 +209,7 @@ function Bar({ colours, setColours, prints, setPrints, sort, setSort, title, col
           <button type="button" aria-pressed={!colours.length} onClick={() => setColours([])}>
             All
           </button>
-          {SETS.map((s) => (
+          {ALL_SETS.map((s) => (
             <button key={s.slug} type="button" aria-pressed={tab === s.slug} onClick={() => setColours([s.slug])}>
               {s.name}
             </button>
@@ -223,7 +223,7 @@ function Bar({ colours, setColours, prints, setPrints, sort, setSort, title, col
           </span>
           <select value={tab} onChange={(e) => setColours(e.target.value ? [e.target.value] : [])}>
             <option value="">All</option>
-            {SETS.map((s) => (
+            {ALL_SETS.map((s) => (
               <option key={s.slug} value={s.slug}>
                 {s.name}
               </option>
@@ -266,7 +266,7 @@ function Bar({ colours, setColours, prints, setPrints, sort, setSort, title, col
               Colour
             </p>
             <div className="cat-group__list">
-              {SETS.map((s) => (
+              {ALL_SETS.map((s) => (
                 <label key={s.slug} className="cat-opt">
                   <input
                     type="checkbox"
