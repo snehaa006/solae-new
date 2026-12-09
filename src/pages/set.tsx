@@ -106,7 +106,7 @@ export function SetPage() {
             the <em>{set.name.toLowerCase()}</em> set
           </h1>
           <p className="pdp__price">
-            {formatPrice(set.price)} <small>one-piece + shorts</small>
+            {formatPrice(set.price)} <small>One-piece and shorts</small>
           </p>
           <p className="lede">{set.lede}</p>
 
@@ -135,7 +135,7 @@ export function SetPage() {
                 size: <b>{size ?? 'choose one'}</b>
               </p>
               <button type="button" className="size-link" onClick={() => openSheet('size')}>
-                size guide
+                Size guide
               </button>
             </div>
             <div className="sizes" role="group" aria-label="Choose a size">
@@ -160,14 +160,14 @@ export function SetPage() {
 
           <div className="pdp__actions">
             <Button size="lg" onClick={add}>
-              <Roll>{size ? `add to bag · ${formatPrice(set.price)}` : 'add to bag'}</Roll>
+              <Roll>{size ? `Add to bag · ${formatPrice(set.price)}` : 'Add to bag'}</Roll>
             </Button>
             <Button size="lg" variant="outline" onClick={() => openSheet('waitlist')}>
-              <Roll>notify me at launch</Roll>
+              <Roll>Notify me at launch</Roll>
             </Button>
           </div>
           <p className="pdp__note">
-            <Sun /> every set arrives folded in its own solae swim pouch.
+            <Sun /> Every set arrives folded in its own Solae swim pouch.
           </p>
 
           <div className="pdp__block">
@@ -213,7 +213,7 @@ export function SetPage() {
       <Details />
 
       <ShopRow
-        eyebrow="complete the collection"
+        eyebrow="Complete the collection"
         title={
           <>
             you may <em>also like</em>

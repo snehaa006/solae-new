@@ -4,19 +4,16 @@ import { useBag } from '@/app/bag'
 import { TransitionLink } from '@/app/transition'
 import { useUI } from '@/app/ui'
 import { Logo } from '@/components/brand/logo'
-import { Sun } from '@/components/brand/sun'
-import { Roll } from '@/components/ui/button'
 
-/** Thin berry bar: scrolls away with the page */
+/** Thin berry line of news: scrolls away with the page */
 export function Announcement() {
   const { openSheet } = useUI()
   return (
     <div className="announce">
-      <Sun />
       <p>
-        collection 01 arrives april 2027 ·{' '}
+        Collection 01 arrives April 2027 ·{' '}
         <button type="button" onClick={() => openSheet('waitlist')}>
-          join the waitlist
+          Join the waitlist
         </button>
       </p>
     </div>
@@ -31,7 +28,7 @@ function BurgerIcon() {
   )
 }
 
-/** Floating glass pill (after the Sage reference): links, logo, bag */
+/** Flat bar (after John Hardy / Almada): links left, logo centred, size guide and bag right */
 export function SiteHeader() {
   const head = useRef<HTMLElement>(null)
   const count = useRef<HTMLSpanElement>(null)
@@ -39,7 +36,8 @@ export function SiteHeader() {
   const { count: n } = useBag()
   const { pathname } = useLocation()
 
-  // tucks away while reading down, returns as soon as you scroll up
+  // tucks away while reading down, returns as soon as you scroll up;
+  // over the home pictures it turns light, like Almada's
   useEffect(() => {
     let last = window.scrollY
     const onScroll = () => {
@@ -47,6 +45,7 @@ export function SiteHeader() {
       const el = head.current
       if (!el) return
       el.classList.toggle('is-stuck', y > 80)
+      el.classList.toggle('is-over', pathname === '/' && y <= 80)
       if (y > last + 4 && y > 640) el.classList.add('is-hidden')
       if (y < last - 4 || y < 640) el.classList.remove('is-hidden')
       last = y
@@ -54,7 +53,7 @@ export function SiteHeader() {
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  }, [pathname])
 
   useEffect(() => head.current?.classList.remove('is-hidden'), [pathname])
 
@@ -85,13 +84,13 @@ export function SiteHeader() {
         </button>
         <nav className="nav__links" aria-label="Main">
           <TransitionLink to="/sets" aria-current={pathname === '/sets' ? 'page' : undefined}>
-            <Roll>shop</Roll>
+            Shop
           </TransitionLink>
           <TransitionLink to="/sets#colourways">
-            <Roll>colourways</Roll>
+            Colourways
           </TransitionLink>
           <TransitionLink to="/story">
-            <Roll>our story</Roll>
+            Our story
           </TransitionLink>
         </nav>
       </div>
@@ -99,10 +98,10 @@ export function SiteHeader() {
       <div className="nav__end">
         <div className="nav__links">
           <button type="button" className="nav__size" onClick={() => openSheet('size')}>
-            <Roll>size guide</Roll>
+            Size guide
           </button>
           <button type="button" className="nav__bag" onClick={() => openSheet('bag')} aria-label={`Bag, ${n} items`}>
-            <Roll>bag</Roll>
+            <span>Bag</span>
             <span className="nav__count" ref={count}>
               {n}
             </span>

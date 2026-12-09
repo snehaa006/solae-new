@@ -2,11 +2,17 @@
 
 Website for **Solae**, modest swim sets for teen girls.
 
-The layout follows a soft direct-to-consumer storefront: rounded, inset photo frames,
-a berry announcement pill, product tiles on pastel grounds, polaroids, white cards,
-pill buttons and a beige footer. The brand's spiral sun, coastal motifs, colours and
-fonts (Lora italic headings, Poppins body) come from the brand kit. A fine line that
-ends in the Solae sun is used as the divider and accent.
+The site is a quiet, photo-led storefront in the spirit of Almada and John Hardy:
+lots of porcelain white space, small sans text, Lora serif only for headings and italic
+accents, square image frames and Apple-style pill buttons in sentence case.
+The home page opens on two pictures side by side, then one calm line, the four sets edge
+to edge on flat tiles of their own colour, two small navigation tiles, an offset photo
+pair, a centred quote and a light footer with the mailing list. Colour comes from the
+sets themselves (berry, coral pink, seafoam, apricot), with berry ink for type.
+
+Motion stays soft: a first-visit intro where the sun draws itself, a sun page transition,
+the hero pictures settling in, text and pictures fading up on scroll, and a quick-add bar
+on product tiles.
 
 ## Stack
 
@@ -59,12 +65,18 @@ The token needs the account's Workers Scripts edit permission. On Vercel,
 - **Photos:** everything in `src/assets/photos/` is an AI-generated stand-in (no people).
   Swap in the real product and campaign photography, keeping the file names, or update
   the imports. Product shots are 4:5; `hero.webp` and `pool.webp` are wide.
+- **Studio sets:** product tiles and the product page show cut-outs of the sets
+  (`src/assets/cut/`) on a soft set built in CSS (`src/components/brand/stage.tsx`), with a
+  palm-shadow texture (`src/assets/shade.webp`). Replace the cut-outs with real product
+  shots on transparent backgrounds, or swap the `Stage` for photos.
+- **Prices and sizes:** SAR 289 per set and sizes XS to XL in `src/data/sets.ts` are
+  placeholders until they are confirmed.
 - **Set names, colours and copy** in `src/data/sets.ts`.
 - **Launch date:** "April 2027" in the announcement bar, hero, product tiles and waitlist.
 - **Instagram handle and link:** `INSTAGRAM` in `src/components/brand/logo.tsx`.
 - **Waitlist:** front-end only for now (saved to `localStorage`). Connect it to an email
   service in `joinWaitlist()` in `src/components/sections/waitlist.tsx`.
-- **Bag:** a placeholder until a store exists.
+- **Bag:** works in the browser only (saved to `localStorage`); checkout is disabled until a store exists.
 - **Size guide:** no measurements yet, by design. Add them once they're confirmed.
 
 ## Where things live

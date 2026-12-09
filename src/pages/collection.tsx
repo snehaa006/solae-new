@@ -60,7 +60,7 @@ function Explorer() {
           </p>
         </div>
         <TransitionLink to={`/sets/${set.slug}`} className="link">
-          view the set 
+          View the set 
         </TransitionLink>
       </div>
     </section>
@@ -103,7 +103,7 @@ export function CollectionPage() {
         <div className="filters" data-reveal>
           <div className="filters__chips" role="group" aria-label="Filter by colourway">
             <button type="button" className="chip-f" aria-pressed={filter === null} onClick={() => setFilter(null)}>
-              all sets
+              All sets
             </button>
             {SETS.map((s) => (
               <button
@@ -114,12 +114,12 @@ export function CollectionPage() {
                 onClick={() => setFilter(filter === s.slug ? null : s.slug)}
               >
                 <i style={{ background: s.color }} />
-                {s.name.toLowerCase()}
+                {s.name}
               </button>
             ))}
           </div>
           <p className="eyebrow">
-            showing {shown.length} of {SETS.length}
+            Showing {shown.length} of {SETS.length}
           </p>
         </div>
 
@@ -134,13 +134,13 @@ export function CollectionPage() {
             <img src={pool} alt="Clear pool water under palm shadows" loading="lazy" decoding="async" data-zoom />
           </div>
           <div className="banner__copy" data-reveal>
-            <p className="eyebrow">every set, two pieces</p>
+            <p className="eyebrow">Every set, two pieces</p>
             <h2 className="h2">
               modest, stylish and <em>completely your own.</em>
             </h2>
             <p className="lede">Wear them together and you are set, or mix colours across the collection.</p>
             <Button onClick={() => openSheet('waitlist')}>
-              <Roll>join the waitlist</Roll>
+              <Roll>Join the waitlist</Roll>
             </Button>
           </div>
         </section>

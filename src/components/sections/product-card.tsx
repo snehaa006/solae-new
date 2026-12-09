@@ -14,16 +14,16 @@ export function useAddToBag() {
   const { openSheet } = useUI()
   return (set: SwimSet, size: Size) => {
     add(set.slug, size)
-    toast(`the ${set.name.toLowerCase()} set, size ${size}`, {
-      description: 'added to your bag',
-      action: { label: 'view bag', onClick: () => openSheet('bag') },
+    toast(`The ${set.name} set, size ${size}`, {
+      description: 'Added to your bag',
+      action: { label: 'View bag', onClick: () => openSheet('bag') },
     })
   }
 }
 
 /**
- * Product tile: the set on its own studio set; on hover a close crop of the
- * print fades in and a quick-add bar of sizes slides up.
+ * Product tile, kept quiet (after John Hardy): the set on a flat wall of its own
+ * colour, name and price beneath, and a quick-add row of sizes on hover.
  */
 export function ProductCard({ set, eager }: { set: SwimSet; eager?: boolean }) {
   const addToBag = useAddToBag()
@@ -34,14 +34,11 @@ export function ProductCard({ set, eager }: { set: SwimSet; eager?: boolean }) {
     <article className={cn('pcard', quick && 'is-quick')} data-reveal onMouseLeave={() => setQuick(false)}>
       <div className="pcard__media">
         <TransitionLink to={href} className="absolute inset-0" aria-label={`The ${set.name} set`}>
-          <Stage set={set} eager={eager} />
-          <div className="pcard__detail" aria-hidden="true">
-            <Stage set={set} crop="shorts" bare alt="" />
-          </div>
+          <Stage set={set} eager={eager} quiet />
         </TransitionLink>
-        <span className="pcard__tag">new</span>
+        <span className="pcard__tag">New</span>
         <div className="pcard__quick" role="group" aria-label={`Quick add the ${set.name} set`}>
-          <span>quick add</span>
+          <span>Quick add</span>
           {SIZES.map((sz) => (
             <button
               key={sz}
@@ -68,10 +65,10 @@ export function ProductCard({ set, eager }: { set: SwimSet; eager?: boolean }) {
       </div>
       <div className="pcard__info">
         <TransitionLink to={href} className="pcard__name">
-          the <em>{set.name.toLowerCase()}</em> set
+          The {set.name} set
         </TransitionLink>
         <span className="pcard__price">{formatPrice(set.price)}</span>
-        <p className="pcard__meta">one-piece + matching shorts</p>
+        <p className="pcard__meta">One-piece and matching shorts</p>
         <div className="dots" aria-label="Colourways">
           {SETS.map((s) => (
             <TransitionLink

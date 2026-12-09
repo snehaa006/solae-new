@@ -74,7 +74,7 @@ export function WaitlistForm({
         <Input
           id={id}
           type="email"
-          placeholder="enter your email"
+          placeholder="Email address"
           autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -138,7 +138,7 @@ export function WaitlistDialog() {
           <Sun />
         </span>
         <span>
-          <span className="float-cta__long">join the </span>waitlist
+          <span className="float-cta__long">Join the w</span><span className="float-cta__short">W</span>aitlist
         </span>
       </button>
       <Dialog open={open} onOpenChange={(o) => !o && closeSheet()}>
@@ -154,7 +154,7 @@ export function WaitlistDialog() {
           <DialogDescription className="max-w-[34ch] text-[15px] text-berry/75">
             Join the waitlist for launch news and first pick of Collection 01.
           </DialogDescription>
-          <WaitlistForm id="dlg-email" cta="join" className="mt-2 w-full" />
+          <WaitlistForm id="dlg-email" cta="Join" className="mt-2 w-full" />
         </DialogContent>
       </Dialog>
     </>

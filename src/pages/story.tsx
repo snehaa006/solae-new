@@ -108,7 +108,7 @@ export function StoryPage() {
             how solae feels
           </p>
           <h2 className="h2" data-split>
-            three little <em>words</em> <Sun className="statement__sun sun-spin" />
+            three little <em>words</em> <Sun className="feels__sun sun-spin" />
           </h2>
         </div>
         <div className="feels__grid">
@@ -134,7 +134,7 @@ export function StoryPage() {
         action={
           <Button asChild>
             <TransitionLink to="/sets">
-              <Roll>shop the sets</Roll>
+              <Roll>Shop the sets</Roll>
             </TransitionLink>
           </Button>
         }

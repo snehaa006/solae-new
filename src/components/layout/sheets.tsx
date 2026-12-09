@@ -59,7 +59,7 @@ export function BagSheet() {
             <p className="text-berry/75">Four colourways, one feeling. Find the set that is yours.</p>
             <Button asChild className="self-start">
               <TransitionLink to="/sets">
-                <Roll>shop the sets</Roll>
+                <Roll>Shop the sets</Roll>
               </TransitionLink>
             </Button>
           </div>
@@ -102,10 +102,10 @@ export function BagSheet() {
                 Checkout opens with Collection 01 in April 2027. Join the waitlist and we will save your bag.
               </p>
               <Button onClick={() => openSheet('waitlist')}>
-                <Roll>join the waitlist</Roll>
+                <Roll>Join the waitlist</Roll>
               </Button>
               <Button disabled variant="outline">
-                checkout opens april 2027
+                Checkout opens April 2027
               </Button>
             </div>
           </>

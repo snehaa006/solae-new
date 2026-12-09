@@ -31,7 +31,7 @@ export function NotFoundPage() {
       label="error 404"
       title="lost at sea."
       text="This page drifted off with the tide. Let us get you back to the beach."
-      cta="back to the shore"
+      cta="Back to the shore"
     />
   )
 }
@@ -45,7 +45,7 @@ export function RouteError() {
       label="something went wrong"
       title="a passing cloud."
       text="Something did not load as it should. Try again in a moment."
-      cta="back home"
+      cta="Back home"
     />
   )
 }
