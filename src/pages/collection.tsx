@@ -16,7 +16,7 @@ const PRINTS = [...new Set(SETS.map((s) => s.inkName))]
 
 const ALL_TEXT =
   'Collection 01: a modest one-piece and matching shorts that go over the top, in four colours to start. Every set arrives folded in its own Solae swim pouch, ready for the beach bag.'
-const blurb = (s: SwimSet) => `${s.lede} Made to swim in, ${s.mood}.`
+const blurb = (s: SwimSet) => `${s.lede} Modest by design, with short sleeves and a longer line, ${s.mood}.`
 
 const toggleIn = (list: string[], v: string) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v])
 

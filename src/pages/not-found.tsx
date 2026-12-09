@@ -8,7 +8,7 @@ function Lost({ label, title, text, cta }: { label: string; title: string; text:
   return (
     <section className="wrap lost page">
       <figure className="lost__photo">
-        <img src={pool} alt="The edge of a pool in sun, with folded towels and a straw hat" width={1080} height={1360} />
+        <img src={pool} alt="The coral pink set on a towel on a teak lounger by the pool" width={1080} height={1360} />
       </figure>
       <div className="lost__copy">
         <p className="eyebrow">{label}</p>

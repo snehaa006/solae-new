@@ -23,7 +23,7 @@ const GOOD_FOR = ['Pool days', 'The beach', 'Holidays']
 const MORE = [
   {
     q: 'Details',
-    a: 'A sleeveless one-piece swimsuit with a sporty scoop neck and wide straps, paired with matching swim shorts that go over the top. The shorts carry our crab, stingray and palm print.',
+    a: 'A modest one-piece with short sleeves and a longer line, paired with matching shorts that go over the top. The shorts carry our crab, stingray and palm print.',
   },
   {
     q: 'Fit',
@@ -148,7 +148,7 @@ export function SetPage() {
             <small>One-piece and matching shorts · Arrives April 2027</small>
           </p>
           <p className="pdp__lede">
-            {set.lede} Made to swim in, {set.mood}.
+            {set.lede} Modest by design, with short sleeves and a longer line, {set.mood}.
           </p>
 
           <div className="pdp__good">
@@ -198,7 +198,7 @@ export function SetPage() {
         <div className="pdp__media">
           <figure className="pdp__panel">
             <img src={set.photo.src} alt={set.photo.alt} fetchPriority="high" decoding="async" />
-            <figcaption>The {set.name} set</figcaption>
+            <figcaption>The {set.name} set, laid flat</figcaption>
           </figure>
           <figure className="pdp__full">
             <img src={set.scene.src} alt={set.scene.alt} decoding="async" />
@@ -215,7 +215,7 @@ export function SetPage() {
             <figure className="pdp__shot">
               <img
                 src={gift}
-                alt="An apricot swimsuit and its printed swim shorts folded on blush tissue in a cream box, with a berry swim pouch, goggles and a kraft hang tag"
+                alt="An apricot set folded on blush tissue in a cream box, with a kraft hang tag and a berry swim pouch"
                 loading="lazy"
                 decoding="async"
               />

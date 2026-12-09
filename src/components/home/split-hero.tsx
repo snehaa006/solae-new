@@ -10,7 +10,7 @@ import { CustomEase, gsap, reduceMotion, ScrollTrigger, useGSAP } from '@/lib/gs
 
 type Pair = { a: Photo; b: Photo }
 
-/** Each pair: a set out by the pool beside the same set in the studio, then one pair of summer things */
+/** Each pair: a set out in the sun beside the same set on linen, then one pair of summer things */
 const PAIRS: Pair[] = [
   ...[1, 2, 3, 0].map((i) => ({ a: SETS[i].scene, b: SETS[i].photo })),
   {

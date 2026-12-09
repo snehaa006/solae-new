@@ -46,12 +46,12 @@ const CHAPTERS: Chapter[] = [
   },
   {
     title: 'What we make',
-    img: { src: sketches, alt: 'Pencil sketches of a one-piece swimsuit and swim shorts, with fabric swatches, scissors and a tape measure' },
+    img: { src: sketches, alt: 'Pencil sketches of modest swim sets on an oak table, with fabric swatches, scissors and a tape measure' },
     body: (
       <>
         <p>
-          Swim sets: a one-piece swimsuit with a sporty scoop neck and wide straps, paired with matching swim shorts that
-          go over the top.
+          Swim sets: a modest one-piece with short sleeves and a longer line, paired with matching shorts that go over
+          the top.
         </p>
         <p>
           Collection 01 arrives in April 2027 in four colours to start: berry, coral pink, seafoam and apricot. Every

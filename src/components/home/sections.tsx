@@ -93,7 +93,7 @@ export function Feature() {
               The berry set
             </h2>
             <p className="copy">
-              A deep berry one-piece swimsuit, paired with matching swim shorts in our apricot
+              A deep berry one-piece with short sleeves and a longer line, paired with matching shorts in our apricot
               crab, stingray and palm print. For golden evenings by the water.
             </p>
             <TransitionLink to="/sets/berry" className="pill pill--light">
@@ -134,7 +134,7 @@ export function Editorial() {
         </div>
         <figure className="edit__wide" data-reveal>
           <TransitionLink to="/sets" className="edit__img" tabIndex={-1}>
-            <img src={row} alt="The four sets hanging in a row by the pool: berry, coral pink, seafoam and apricot swimsuits, each with its printed swim shorts" loading="lazy" decoding="async" data-zoom />
+            <img src={row} alt="The four sets folded in a row on linen: berry, coral pink, seafoam and apricot" loading="lazy" decoding="async" data-zoom />
           </TransitionLink>
           <Caption name="Collection 01, in four colourways" note={`Berry, coral pink, seafoam, apricot · ${formatPrice(berry.price)}`} />
         </figure>
@@ -276,7 +276,7 @@ export function DetailsRow() {
 }
 
 const ATELIER = [
-  { src: sketches, alt: 'Pencil sketches of a one-piece swimsuit and swim shorts, with swatches in the four colours, scissors and a tape measure' },
+  { src: sketches, alt: 'Pencil sketches of modest swim sets on an oak table, with swatches in the four colours, scissors and a tape measure' },
   { src: swatches, alt: 'Swim fabric swatches fanned out on linen: berry, coral pink, seafoam, apricot and the crab print' },
   { src: sewing, alt: 'A sewing machine stitching a seam in coral pink swim fabric' },
   { src: towel, alt: 'A striped towel, leather slides and a glass of water on the stone edge of a pool' },
@@ -306,8 +306,8 @@ export function Atelier() {
           From sketch to sea
         </h2>
         <p className="copy">
-          Every Solae set starts as a sketch, drawn with the girls who will wear it in mind: a one-piece that stays put
-          and swim shorts that go over the top. Then come the colours, the print and the fabric, one swatch at a time.
+          Every Solae set starts as a sketch, drawn with the girls who will wear it in mind: short sleeves, a longer
+          line, and shorts that go over the top. Then come the colours, the print and the fabric, one swatch at a time.
         </p>
         <TransitionLink to="/story" className="pill pill--light">
           Read our story
@@ -389,7 +389,7 @@ export function Pouch() {
       <figure className="gifting__media" data-reveal>
         <img
           src={gift}
-          alt="An apricot swimsuit and its printed swim shorts folded on blush tissue in a cream box, with a berry swim pouch, goggles and a kraft hang tag"
+          alt="An apricot set folded on blush tissue in a cream box, with a kraft hang tag and a berry swim pouch"
           loading="lazy"
           decoding="async"
           data-zoom
