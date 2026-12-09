@@ -18,7 +18,7 @@ export type SwimSet = {
   name: string
   /** one-piece colour, used for swatches */
   color: string
-  /** the set laid flat on linen: the product picture */
+  /** the set in the studio: the product picture */
   photo: Photo
   /** the set out in the sun: the second picture */
   scene: Photo
@@ -41,13 +41,13 @@ export const SETS: SwimSet[] = [
     no: '01',
     name: 'Berry',
     color: COLORS.berry,
-    photo: { src: flatBerry, alt: 'The berry set laid flat on linen: a plum one-piece over matching shorts printed with tiny apricot crabs, stingrays and palms' },
-    scene: { src: sceneBerry, alt: 'The berry set hanging from a wooden peg on a sunlit plaster wall, a straw tote below' },
+    photo: { src: flatBerry, alt: 'The berry set: a sleeveless plum one-piece swimsuit with matching swim shorts printed with tiny apricot crabs, stingrays and palms' },
+    scene: { src: sceneBerry, alt: 'The berry swimsuit and shorts hanging wet beside an outdoor pool shower, goggles on the peg and a straw tote below' },
     detail: { src: printBerry, alt: 'Close up of the berry shorts and their tiny apricot crab, stingray and palm print' },
     ink: COLORS.apricot,
     inkName: 'Apricot',
     price: 289,
-    lede: 'A deep berry one-piece, paired with matching shorts in our apricot crab, stingray and palm print.',
+    lede: 'A deep berry one-piece swimsuit, paired with matching swim shorts in our apricot crab, stingray and palm print.',
     mood: 'for golden evenings',
   },
   {
@@ -55,12 +55,12 @@ export const SETS: SwimSet[] = [
     no: '02',
     name: 'Coral Pink',
     color: COLORS.coral,
-    photo: { src: flatCoral, alt: 'The coral pink set laid flat on linen: a coral one-piece over matching shorts printed with tiny berry crabs, stingrays and palms' },
-    scene: { src: sceneCoral, alt: 'The coral pink set on a towel on a teak lounger by the pool, a straw hat beside it' },
+    photo: { src: flatCoral, alt: 'The coral pink set: a sleeveless coral one-piece swimsuit with matching swim shorts printed with tiny berry crabs, stingrays and palms' },
+    scene: { src: sceneCoral, alt: 'The coral pink swimsuit and shorts on a towel on a teak lounger by the pool, with goggles and a swim cap' },
     ink: COLORS.berry,
     inkName: 'Berry',
     price: 289,
-    lede: 'A warm coral one-piece, paired with matching shorts in our berry crab, stingray and palm print.',
+    lede: 'A warm coral one-piece swimsuit, paired with matching swim shorts in our berry crab, stingray and palm print.',
     mood: 'for the first swim',
   },
   {
@@ -68,12 +68,12 @@ export const SETS: SwimSet[] = [
     no: '03',
     name: 'Seafoam',
     color: COLORS.seafoam,
-    photo: { src: flatSeafoam, alt: 'The seafoam set laid flat on linen: a mint one-piece over matching shorts printed with tiny berry crabs, stingrays and palms' },
-    scene: { src: sceneSeafoam, alt: 'The seafoam set tucked into a straw beach bag on the sand, the sea behind' },
+    photo: { src: flatSeafoam, alt: 'The seafoam set: a sleeveless mint one-piece swimsuit with matching swim shorts printed with tiny berry crabs, stingrays and palms' },
+    scene: { src: sceneSeafoam, alt: 'The seafoam swimsuit and shorts draped wet over the handrail of a pool ladder' },
     ink: COLORS.berry,
     inkName: 'Berry',
     price: 289,
-    lede: 'A cool seafoam one-piece, paired with matching shorts in our berry crab, stingray and palm print.',
+    lede: 'A cool seafoam one-piece swimsuit, paired with matching swim shorts in our berry crab, stingray and palm print.',
     mood: 'for clear water',
   },
   {
@@ -81,12 +81,12 @@ export const SETS: SwimSet[] = [
     no: '04',
     name: 'Apricot',
     color: COLORS.apricot,
-    photo: { src: flatApricot, alt: 'The apricot set laid flat on linen: an apricot one-piece over matching shorts printed with tiny berry crabs, stingrays and palms' },
-    scene: { src: sceneApricot, alt: 'The apricot set and sunglasses on the stone steps of a pool' },
+    photo: { src: flatApricot, alt: 'The apricot set: a sleeveless apricot one-piece swimsuit with matching swim shorts printed with tiny berry crabs, stingrays and palms' },
+    scene: { src: sceneApricot, alt: 'The apricot swimsuit and shorts on wet stone at the edge of the pool, with goggles and leather slides' },
     ink: COLORS.berry,
     inkName: 'Berry',
     price: 289,
-    lede: 'A sunny apricot one-piece, paired with matching shorts in our berry crab, stingray and palm print.',
+    lede: 'A sunny apricot one-piece swimsuit, paired with matching swim shorts in our berry crab, stingray and palm print.',
     mood: 'for long afternoons',
   },
 ]
