@@ -1,145 +1,151 @@
 import { useRef } from 'react'
-import arch from '@/assets/photos/arch.webp'
+import courtyard from '@/assets/photos/courtyard.webp'
+import shore from '@/assets/photos/shore.webp'
+import row from '@/assets/photos/sets-row.webp'
+import { useIntro } from '@/app/intro'
 import { TransitionLink } from '@/app/transition'
-import { Icon } from '@/components/brand/icon'
-import { Sun } from '@/components/brand/sun'
-import { ColourBlock } from '@/components/sections/colour-block'
-import { Button, Roll } from '@/components/ui/button'
-import { SETS } from '@/data/sets'
 import { useDocumentTitle } from '@/hooks/use-document-title'
 import { useReveals } from '@/hooks/use-reveals'
-import type { MotifName } from '@/lib/brand'
 import { gsap, reduceMotion, useGSAP } from '@/lib/gsap'
 
 const FACTS = [
-  { label: 'the name', title: 'soleil', text: 'From soleil, the French word for sun, comes Solae.' },
-  { label: 'made for', title: 'teen girls', text: 'Across Saudi Arabia and the Gulf, who want coverage and style in one.' },
-  { label: 'what we make', title: 'swim sets', text: 'A modest one-piece paired with matching shorts that go over the top.' },
+  { label: 'The name', title: 'Soleil', text: 'From soleil, the French word for sun, comes Solae.' },
+  { label: 'Made for', title: 'Teen girls', text: 'Across Saudi Arabia and the Gulf, who want coverage and style in one.' },
+  { label: 'What we make', title: 'Swim sets', text: 'A modest one-piece paired with matching shorts that go over the top.' },
 ]
 
-const FEELS: { word: string; tint: string; motif: MotifName; text: string }[] = [
-  { word: 'bright', tint: SETS[3].tint, motif: 'palm', text: 'Sunny colours and a little sparkle, like the first swim of summer.' },
-  { word: 'free', tint: SETS[2].tint, motif: 'stingray', text: 'Made to move in, so you can jump in and stay out all day.' },
-  { word: 'your own', tint: SETS[0].tint, motif: 'crab', text: 'Modest and stylish, on your terms. No one else gets to decide.' },
+const FEELS = [
+  { word: 'Bright', text: 'Sunny colours and a little sparkle, like the first swim of summer.' },
+  { word: 'Free', text: 'Made to move in, so you can jump in and stay out all day.' },
+  { word: 'Your own', text: 'Modest and stylish, on your terms. No one else gets to decide.' },
 ]
 
+/** The story, told quietly (after Almada's about page): one big picture, a few lines, two pictures more */
 export function StoryPage() {
   const ref = useRef<HTMLDivElement>(null)
+  const { ready, enterDelay } = useIntro()
   useDocumentTitle('Our story')
   useReveals(ref)
 
   useGSAP(
     () => {
-      if (reduceMotion) return
+      if (!ready || reduceMotion) return
       const q = gsap.utils.selector(ref)
-      gsap.from(q('.sage__giant span'), { yPercent: 100, opacity: 0, duration: 1.6, stagger: 0.06, delay: 0.2 })
-      gsap.to(q('.sage > img'), {
-        yPercent: 12,
-        scale: 1.08,
+      gsap
+        .timeline({ delay: enterDelay() })
+        .from(q('.sage img'), { scale: 1.12, duration: 2.4, ease: 'expo.out' }, 0)
+        .from(q('.sage__giant span'), { yPercent: 100, opacity: 0, duration: 1.6, stagger: 0.06 }, 0.2)
+      gsap.to(q('.sage__media'), {
+        yPercent: 10,
         ease: 'none',
         scrollTrigger: { trigger: q('.sage')[0], start: 'top top', end: 'bottom top', scrub: true },
       })
     },
-    { scope: ref },
+    { scope: ref, dependencies: [ready] },
   )
 
   return (
-    <div ref={ref} className="page">
-      <section className="wrap">
-        <div className="sage">
-          <img src={arch} alt="A white arched wall in warm sun with palm shadows and a potted olive tree" fetchPriority="high" />
-          <p className="sage__giant" aria-hidden="true">
-            {'soleil'.split('').map((c, i) => (
-              <span key={i} className="inline-block">
-                {c}
-              </span>
-            ))}
-          </p>
+    <div ref={ref}>
+      <section className="sage" data-manual>
+        <div className="sage__media">
+          <img
+            src={courtyard}
+            alt="A whitewashed courtyard of arches in late sun, with an olive tree in a terracotta pot"
+            fetchPriority="high"
+          />
         </div>
-        <div className="story-intro">
-          <div>
-            <p className="eyebrow" data-reveal>
-              our story
-            </p>
-            <h1 className="display" data-split>
-              named for <em>the sun.</em>
-            </h1>
-          </div>
-          <p className="lede max-w-[46ch]" data-reveal>
-            Solae makes modest, modern swim sets for teen girls across Saudi Arabia and the Gulf. A one-piece and
-            matching shorts, so nobody has to choose between coverage and style.
-          </p>
-        </div>
+        <p className="sage__giant" aria-hidden="true">
+          {'soleil'.split('').map((c, i) => (
+            <span key={i} className="inline-block">
+              {c}
+            </span>
+          ))}
+        </p>
+      </section>
+
+      <section className="intro-line wrap">
+        <p className="eyebrow" data-reveal>
+          Our story
+        </p>
+        <h1 className="intro-line__text" data-split>
+          Named for <em>the sun.</em>
+        </h1>
+        <p className="lede max-w-[52ch]" data-reveal>
+          Solae makes modest, modern swim sets for teen girls across Saudi Arabia and the Gulf. A one-piece and
+          matching shorts, so nobody has to choose between coverage and style.
+        </p>
       </section>
 
       <section className="wrap facts">
         {FACTS.map((f) => (
           <div key={f.title} data-reveal>
             <p className="eyebrow">{f.label}</p>
-            <h2 className="h2 !text-[clamp(34px,3.4vw,56px)]">
-              <em>{f.title}</em>
-            </h2>
+            <h2 className="h3">{f.title}</h2>
             <p>{f.text}</p>
           </div>
         ))}
       </section>
 
       <section className="wrap vm">
-        <div className="vm__card vm__card--berry" data-reveal>
-          <span className="stage__shade" aria-hidden="true" />
-          <p className="eyebrow">our vision</p>
-          <p className="vm__text">
-            To become the Gulf’s most-loved swimwear brand for teen girls, where <em>modesty and style</em> go hand in
-            hand.
-          </p>
-        </div>
-        <div className="vm__card" data-reveal>
-          <span className="stage__shade" aria-hidden="true" />
-          <p className="eyebrow">our mission</p>
-          <p className="vm__text">
-            Modest, modern swim sets: designed for comfort, made for confidence, and <em>true to who they are.</em>
-          </p>
+        <figure className="vm__media" data-reveal>
+          <img
+            src={shore}
+            alt="Clear turquoise water lapping a pale shore, a striped towel and straw hat on the sand"
+            loading="lazy"
+            decoding="async"
+            data-zoom
+          />
+        </figure>
+        <div className="vm__copy">
+          <div data-reveal>
+            <p className="eyebrow">Our vision</p>
+            <p className="vm__text">
+              To become the Gulf’s most-loved swimwear brand for teen girls, where <em>modesty and style</em> go hand
+              in hand.
+            </p>
+          </div>
+          <div data-reveal>
+            <p className="eyebrow">Our mission</p>
+            <p className="vm__text">
+              Modest, modern swim sets: designed for comfort, made for confidence, and <em>true to who they are.</em>
+            </p>
+          </div>
         </div>
       </section>
 
       <section className="wrap feels">
-        <div className="feels__head">
-          <p className="eyebrow" data-reveal>
-            how solae feels
-          </p>
-          <h2 className="h2" data-split>
-            three little <em>words</em> <Sun className="feels__sun sun-spin" />
-          </h2>
-        </div>
+        <p className="eyebrow" data-reveal>
+          How Solae feels
+        </p>
         <div className="feels__grid">
           {FEELS.map((f) => (
-            <article key={f.word} className="feel" style={{ background: f.tint }} data-reveal>
-              <span className="stage__shade" aria-hidden="true" />
-              <Icon name={f.motif} className="feel__icon" />
+            <div key={f.word} className="feel" data-reveal>
               <p className="feel__word">{f.word}</p>
               <p>{f.text}</p>
-            </article>
+            </div>
           ))}
         </div>
       </section>
 
-      <ColourBlock
-        eyebrow="collection 01 · april 2027"
-        title={
-          <>
-            meet <em>the sets.</em>
-          </>
-        }
-        text="Four colourways to start. Each set is a modest one-piece with matching shorts that go over the top."
-        action={
-          <Button asChild>
-            <TransitionLink to="/sets">
-              <Roll>Shop the sets</Roll>
-            </TransitionLink>
-          </Button>
-        }
-        set={SETS[1]}
-      />
+      <section className="wrap closing">
+        <p className="eyebrow" data-reveal>
+          Collection 01 · April 2027
+        </p>
+        <h2 className="h2" data-split>
+          Meet <em>the sets.</em>
+        </h2>
+        <TransitionLink to="/sets" className="closing__media" data-reveal>
+          <img
+            src={row}
+            alt="The four sets folded in a row on linen: berry, coral pink, seafoam and apricot"
+            loading="lazy"
+            decoding="async"
+          />
+        </TransitionLink>
+        <TransitionLink to="/sets" className="link" data-reveal>
+          Shop the sets
+        </TransitionLink>
+      </section>
     </div>
   )
 }

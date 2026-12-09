@@ -55,9 +55,4 @@ function Button({
   )
 }
 
-/** Button label (kept as a component so labels stay consistent everywhere) */
-function Roll({ children }: { children: string }) {
-  return <span>{children}</span>
-}
-
-export { Button, Roll, buttonVariants }
+export { Button, buttonVariants }

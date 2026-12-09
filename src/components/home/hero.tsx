@@ -1,6 +1,6 @@
 import { useRef, type ReactNode } from 'react'
-import poolside from '@/assets/photos/poolside.webp'
-import studio from '@/assets/photos/set-berry.webp'
+import poolside from '@/assets/photos/scene-coral-pink.webp'
+import wall from '@/assets/photos/scene-berry.webp'
 import { useIntro } from '@/app/intro'
 import { TransitionLink } from '@/app/transition'
 import { gsap, reduceMotion, useGSAP } from '@/lib/gsap'
@@ -10,7 +10,7 @@ type Panel = { img: string; alt: string; title: ReactNode; cta: string; to: stri
 const PANELS: Panel[] = [
   {
     img: poolside,
-    alt: 'The coral pink set laid out on a white towel at the edge of the pool, beside a straw hat',
+    alt: 'The coral pink set on a white towel on a teak lounger by the pool, a straw hat beside it',
     title: (
       <>
         Collection <em>01</em>
@@ -18,11 +18,11 @@ const PANELS: Panel[] = [
     ),
     cta: 'Shop now',
     to: '/sets',
-    pos: '50% 60%',
+    pos: '50% 55%',
   },
   {
-    img: studio,
-    alt: 'The berry set on a soft pink studio wall: a modest one-piece over matching printed shorts',
+    img: wall,
+    alt: 'The berry set hanging from a wooden peg on a sunlit plaster wall, a straw tote below',
     title: (
       <>
         The <em>berry</em> set
@@ -30,7 +30,7 @@ const PANELS: Panel[] = [
     ),
     cta: 'Shop the set',
     to: '/sets/berry',
-    pos: '50% 40%',
+    pos: '50% 45%',
   },
 ]
 
@@ -63,7 +63,7 @@ export function Hero() {
   )
 
   return (
-    <section className="split" ref={ref} data-manual data-float-hide>
+    <section className="split" ref={ref} data-manual>
       <h1 className="sr-only">Solae: modest swim sets for teen girls, made for sun-filled days</h1>
       {PANELS.map((p, i) => (
         <TransitionLink key={p.to} to={p.to} className="split__panel">

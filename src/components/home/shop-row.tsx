@@ -10,7 +10,7 @@ export function ShopRow({
   eyebrow = 'Collection 01',
   title = (
     <>
-      the launch <em>sets</em>
+      The launch <em>sets</em>
     </>
   ),
   sets = SETS,

@@ -4,7 +4,6 @@ import { toast } from 'sonner'
 import { useBag } from '@/app/bag'
 import { TransitionLink } from '@/app/transition'
 import { useUI } from '@/app/ui'
-import { Stage } from '@/components/brand/stage'
 import { formatPrice, SETS, SIZES, type Size, type SwimSet } from '@/data/sets'
 import { cn } from '@/lib/utils'
 
@@ -22,8 +21,8 @@ export function useAddToBag() {
 }
 
 /**
- * Product tile, kept quiet (after John Hardy): the set on a flat wall of its own
- * colour, name and price beneath, and a quick-add row of sizes on hover.
+ * Product tile, kept quiet (after John Hardy): the set laid flat on linen, the
+ * same set out in the sun on hover, name and price beneath, quick-add sizes.
  */
 export function ProductCard({ set, eager }: { set: SwimSet; eager?: boolean }) {
   const addToBag = useAddToBag()
@@ -34,7 +33,14 @@ export function ProductCard({ set, eager }: { set: SwimSet; eager?: boolean }) {
     <article className={cn('pcard', quick && 'is-quick')} data-reveal onMouseLeave={() => setQuick(false)}>
       <div className="pcard__media">
         <TransitionLink to={href} className="absolute inset-0" aria-label={`The ${set.name} set`}>
-          <Stage set={set} eager={eager} quiet />
+          <img
+            className="pcard__img"
+            src={set.photo.src}
+            alt={set.photo.alt}
+            loading={eager ? 'eager' : 'lazy'}
+            decoding="async"
+          />
+          <img className="pcard__img pcard__img--alt" src={set.scene.src} alt="" loading="lazy" decoding="async" />
         </TransitionLink>
         <span className="pcard__tag">New</span>
         <div className="pcard__quick" role="group" aria-label={`Quick add the ${set.name} set`}>

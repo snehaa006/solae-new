@@ -1,11 +1,15 @@
-import cutBerry from '@/assets/cut/set-berry.webp'
-import cutCoral from '@/assets/cut/set-coral.webp'
-import cutSeafoam from '@/assets/cut/set-seafoam.webp'
-import cutApricot from '@/assets/cut/set-apricot.webp'
+import flatBerry from '@/assets/photos/flat-berry.webp'
+import flatCoral from '@/assets/photos/flat-coral-pink.webp'
+import flatSeafoam from '@/assets/photos/flat-seafoam.webp'
+import flatApricot from '@/assets/photos/flat-apricot.webp'
+import sceneBerry from '@/assets/photos/scene-berry.webp'
+import sceneCoral from '@/assets/photos/scene-coral-pink.webp'
+import sceneSeafoam from '@/assets/photos/scene-seafoam.webp'
+import sceneApricot from '@/assets/photos/scene-apricot.webp'
 import { COLORS } from '@/lib/brand'
 
-/** The soft studio set a swim set is shown on: seamless wall, floor and arch */
-export type Stage = { wall: string; floor: string; arch: string; deep: string }
+/** A product picture and the words that describe it */
+export type Photo = { src: string; alt: string }
 
 export type SwimSet = {
   slug: string
@@ -13,14 +17,10 @@ export type SwimSet = {
   name: string
   /** one-piece colour, used for swatches */
   color: string
-  /** soft field behind the product, also the page wash for this colourway */
-  tint: string
-  stage: Stage
-  /** print background + motif colours, for the CSS print swatch */
-  printBg: string
-  printInk: string
-  /** the set, cut out on a transparent background */
-  cutout: string
+  /** the set laid flat on linen: the product picture */
+  photo: Photo
+  /** the set out in the sun: the second picture */
+  scene: Photo
   price: number
   lede: string
   mood: string
@@ -34,11 +34,8 @@ export const SETS: SwimSet[] = [
     no: '01',
     name: 'Berry',
     color: COLORS.berry,
-    tint: '#F6DED6',
-    stage: { wall: '#F4D8CE', floor: '#EDC8BB', arch: '#F9E6DF', deep: '#E7B9AA' },
-    printBg: COLORS.berry,
-    printInk: COLORS.apricot,
-    cutout: cutBerry,
+    photo: { src: flatBerry, alt: 'The berry set laid flat on linen: a plum one-piece over matching shorts printed with tiny apricot crabs, stingrays and palms' },
+    scene: { src: sceneBerry, alt: 'The berry set hanging from a wooden peg on a sunlit plaster wall, a straw tote below' },
     price: 289,
     lede: 'A deep berry one-piece, paired with matching shorts in our apricot crab, stingray and palm print.',
     mood: 'for golden evenings',
@@ -48,11 +45,8 @@ export const SETS: SwimSet[] = [
     no: '02',
     name: 'Coral Pink',
     color: COLORS.coral,
-    tint: '#FBE6DA',
-    stage: { wall: '#FADFCF', floor: '#F3CDB8', arch: '#FDEDE3', deep: '#EDB89E' },
-    printBg: COLORS.coral,
-    printInk: COLORS.berry,
-    cutout: cutCoral,
+    photo: { src: flatCoral, alt: 'The coral pink set laid flat on linen: a coral one-piece over matching shorts printed with tiny berry crabs, stingrays and palms' },
+    scene: { src: sceneCoral, alt: 'The coral pink set on a towel on a teak lounger by the pool, a straw hat beside it' },
     price: 289,
     lede: 'A warm coral one-piece, paired with matching shorts in our berry crab, stingray and palm print.',
     mood: 'for the first swim',
@@ -62,11 +56,8 @@ export const SETS: SwimSet[] = [
     no: '03',
     name: 'Seafoam',
     color: COLORS.seafoam,
-    tint: '#E1F1E9',
-    stage: { wall: '#D9EEE4', floor: '#C7E3D5', arch: '#E9F6F0', deep: '#AED3C2' },
-    printBg: COLORS.seafoam,
-    printInk: COLORS.berry,
-    cutout: cutSeafoam,
+    photo: { src: flatSeafoam, alt: 'The seafoam set laid flat on linen: a mint one-piece over matching shorts printed with tiny berry crabs, stingrays and palms' },
+    scene: { src: sceneSeafoam, alt: 'The seafoam set tucked into a straw beach bag on the sand, the sea behind' },
     price: 289,
     lede: 'A cool seafoam one-piece, paired with matching shorts in our berry crab, stingray and palm print.',
     mood: 'for clear water',
@@ -76,11 +67,8 @@ export const SETS: SwimSet[] = [
     no: '04',
     name: 'Apricot',
     color: COLORS.apricot,
-    tint: '#FAE9D2',
-    stage: { wall: '#F8E2C4', floor: '#F0D0A6', arch: '#FCEFDC', deep: '#E8BC85' },
-    printBg: COLORS.apricot,
-    printInk: COLORS.berry,
-    cutout: cutApricot,
+    photo: { src: flatApricot, alt: 'The apricot set laid flat on linen: an apricot one-piece over matching shorts printed with tiny berry crabs, stingrays and palms' },
+    scene: { src: sceneApricot, alt: 'The apricot set and sunglasses on the stone steps of a pool' },
     price: 289,
     lede: 'A sunny apricot one-piece, paired with matching shorts in our berry crab, stingray and palm print.',
     mood: 'for long afternoons',

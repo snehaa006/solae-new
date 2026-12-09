@@ -1,10 +1,8 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { toast } from 'sonner'
-import { useLocation } from 'react-router'
 import { useUI } from '@/app/ui'
-import { Sun } from '@/components/brand/sun'
-import { Button, Roll } from '@/components/ui/button'
+import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -87,7 +85,7 @@ export function WaitlistForm({
         />
         {cta ? (
           <Button type="submit" size="sm" className="h-11 shrink-0 px-6">
-            <Roll>{cta}</Roll>
+            {cta}
           </Button>
         ) : (
           <Button type="submit" size="icon" variant="outline" className="shrink-0 border-berry/25" aria-label="Join the waitlist">
@@ -102,54 +100,20 @@ export function WaitlistForm({
   )
 }
 
-/** Floating "join the waitlist" pill + its dialog (after K2O's rewards button) */
+/** The waitlist dialog, opened from the announcement bar, the footer, the bag and the set pages */
 export function WaitlistDialog() {
-  const { sheet, openSheet, closeSheet, menuOpen } = useUI()
+  const { sheet, closeSheet } = useUI()
   const open = sheet === 'waitlist'
-  const [covered, setCovered] = useState(false)
-  const { pathname } = useLocation()
-
-  // step aside while the hero, a sign-up panel or the footer is on screen
-  useEffect(() => {
-    const els = [...document.querySelectorAll('[data-float-hide]')]
-    if (!els.length) return
-    const seen = new Set<Element>()
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)))
-        setCovered(seen.size > 0)
-      },
-      { rootMargin: '0px 0px -12% 0px' },
-    )
-    els.forEach((el) => io.observe(el))
-    return () => {
-      io.disconnect()
-      setCovered(false)
-    }
-  }, [pathname])
   return (
     <>
-      <button
-        type="button"
-        className={cn('float-cta', (menuOpen || open || covered) && 'is-hidden')}
-        onClick={() => openSheet('waitlist')}
-      >
-        <span className="float-cta__sun" aria-hidden="true">
-          <Sun />
-        </span>
-        <span>
-          <span className="float-cta__long">Join the w</span><span className="float-cta__short">W</span>aitlist
-        </span>
-      </button>
       <Dialog open={open} onOpenChange={(o) => !o && closeSheet()}>
         <DialogContent
-          className="justify-items-center gap-3 rounded-[16px] bg-[var(--bg)] p-8 pt-10 text-center text-berry shadow-[0_40px_90px_-40px_rgba(70,20,45,.5)] ring-0 sm:max-w-[480px] sm:p-12"
+          className="justify-items-center gap-3 rounded-none bg-[var(--bg)] p-8 pt-10 text-center text-berry shadow-[0_40px_90px_-40px_rgba(70,20,45,.45)] ring-0 sm:max-w-[460px] sm:p-12"
           data-lenis-prevent
         >
-          <Sun className="waitlist-dialog__sun" />
-          <p className="eyebrow">collection 01 · april 2027</p>
-          <DialogTitle className="font-serif text-[clamp(34px,4.4vw,46px)] leading-[1] font-normal tracking-[-.03em]">
-            be first <em>in the water</em>
+          <p className="eyebrow">Collection 01 · April 2027</p>
+          <DialogTitle className="h2">
+            Be first <em>in the water</em>
           </DialogTitle>
           <DialogDescription className="max-w-[34ch] text-[15px] text-berry/75">
             Join the waitlist for launch news and first pick of Collection 01.

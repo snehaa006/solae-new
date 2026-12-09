@@ -28,6 +28,9 @@ function BurgerIcon() {
   )
 }
 
+/** pages that open on a full-width picture: the header sits over it in light type */
+const OVER = new Set(['/', '/sets', '/story'])
+
 /** Flat bar (after John Hardy / Almada): links left, logo centred, size guide and bag right */
 export function SiteHeader() {
   const head = useRef<HTMLElement>(null)
@@ -37,7 +40,7 @@ export function SiteHeader() {
   const { pathname } = useLocation()
 
   // tucks away while reading down, returns as soon as you scroll up;
-  // over the home pictures it turns light, like Almada's
+  // over a page's opening picture it turns light, like Almada's
   useEffect(() => {
     let last = window.scrollY
     const onScroll = () => {
@@ -45,7 +48,7 @@ export function SiteHeader() {
       const el = head.current
       if (!el) return
       el.classList.toggle('is-stuck', y > 80)
-      el.classList.toggle('is-over', pathname === '/' && y <= 80)
+      el.classList.toggle('is-over', OVER.has(pathname) && y <= 80)
       if (y > last + 4 && y > 640) el.classList.add('is-hidden')
       if (y < last - 4 || y < 640) el.classList.remove('is-hidden')
       last = y

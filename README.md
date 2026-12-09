@@ -5,14 +5,14 @@ Website for **Solae**, modest swim sets for teen girls.
 The site is a quiet, photo-led storefront in the spirit of Almada and John Hardy:
 lots of porcelain white space, small sans text, Lora serif only for headings and italic
 accents, square image frames and Apple-style pill buttons in sentence case.
-The home page opens on two pictures side by side, then one calm line, the four sets edge
-to edge on flat tiles of their own colour, two small navigation tiles, an offset photo
-pair, a centred quote and a light footer with the mailing list. Colour comes from the
-sets themselves (berry, coral pink, seafoam, apricot), with berry ink for type.
+Pictures do the work. Every set has a product shot (laid flat on linen) and a
+campaign shot (out in the sun), and product tiles swap to the second on hover.
+The home page opens on two pictures side by side; the shop and story pages each open
+on one full-width picture with a small caption, and the header turns light over them.
 
 Motion stays soft: a first-visit intro where the sun draws itself, a sun page transition,
-the hero pictures settling in, text and pictures fading up on scroll, and a quick-add bar
-on product tiles.
+the opening pictures settling in, text and pictures fading up on scroll, and a quick-add
+bar on product tiles. Nothing spins or floats.
 
 ## Stack
 
@@ -26,10 +26,10 @@ on product tiles.
 
 | Path | Page |
 | --- | --- |
-| `/` | Home: hero, benefits strip, product row, feature band, about, photo row |
-| `/sets` | The launch collection: colourway names around the set, product grid, banner |
-| `/sets/:slug` | One swim set (`berry`, `coral-pink`, `seafoam`, `apricot`): gallery, colourways, notify form, FAQ, packaging details. An unknown slug shows the 404 page |
-| `/story` | Our story: the name, vision, mission, how Solae feels |
+| `/` | Home: two-picture hero, one line, the four sets, two tiles, a photo pair, a quote |
+| `/sets` | The shop: full-width picture, the four sets with one large photo among them |
+| `/sets/:slug` | One swim set (`berry`, `coral-pink`, `seafoam`, `apricot`): four-photo gallery, colourways, sizes, details, packaging. An unknown slug shows the 404 page |
+| `/story` | Our story: "soleil" over the courtyard, the name, vision and mission, how Solae feels |
 | `*` | 404, "Lost at sea" |
 
 ## Scripts
@@ -62,13 +62,14 @@ The token needs the account's Workers Scripts edit permission. On Vercel,
 
 ## Placeholders to replace
 
-- **Photos:** everything in `src/assets/photos/` is an AI-generated stand-in (no people).
-  Swap in the real product and campaign photography, keeping the file names, or update
-  the imports. Product shots are 4:5; `hero.webp` and `pool.webp` are wide.
-- **Studio sets:** product tiles and the product page show cut-outs of the sets
-  (`src/assets/cut/`) on a soft set built in CSS (`src/components/brand/stage.tsx`), with a
-  palm-shadow texture (`src/assets/shade.webp`). Replace the cut-outs with real product
-  shots on transparent backgrounds, or swap the `Stage` for photos.
+- **Photos:** everything in `src/assets/photos/` is an AI-generated stand-in (no people),
+  drawn from the set designs. Swap in the real photography, keeping the file names, or
+  update the imports:
+  - `flat-<set>.webp`: the product shot for each set, 4:5, used on tiles, the bag and the
+    first gallery image. The gallery's print close-up is a zoom of the same file.
+  - `scene-<set>.webp`: the same set out in the sun, 4:5, shown on hover and in the gallery.
+  - `pool.webp` (shop cover) and `courtyard.webp` (story cover) are wide;
+    `sets-row.webp`, `shore.webp` and `pouch.webp` fill the rest.
 - **Prices and sizes:** SAR 289 per set and sizes XS to XL in `src/data/sets.ts` are
   placeholders until they are confirmed.
 - **Set names, colours and copy** in `src/data/sets.ts`.

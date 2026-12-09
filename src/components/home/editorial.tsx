@@ -1,7 +1,7 @@
-import arch from '@/assets/photos/arch.webp'
-import beach from '@/assets/photos/beach.webp'
-import ladder from '@/assets/photos/ladder.webp'
-import tote from '@/assets/photos/tote.webp'
+import courtyard from '@/assets/photos/courtyard.webp'
+import shore from '@/assets/photos/shore.webp'
+import row from '@/assets/photos/sets-row.webp'
+import tote from '@/assets/photos/scene-seafoam.webp'
 import { TransitionLink } from '@/app/transition'
 
 /** One calm line under the hero (after John Hardy's centred statements) */
@@ -24,8 +24,8 @@ export function IntroLine() {
 /** Two small framed pictures with an underlined caption each (after Almada's category tiles) */
 export function Tiles() {
   const tiles = [
-    { img: arch, alt: 'A white plaster arch in warm sun, with palm shadows and a potted olive tree', label: 'Colourways', to: '/sets#colourways' },
-    { img: beach, alt: 'Two palms leaning over a calm sea at sunset', label: 'Our story', to: '/story' },
+    { img: row, alt: 'The four sets folded in a row on linen: berry, coral pink, seafoam and apricot', label: 'Colourways', to: '/sets#colourways' },
+    { img: courtyard, alt: 'A whitewashed courtyard of arches in late sun, with an olive tree in a terracotta pot', label: 'Our story', to: '/story' },
   ]
   return (
     <section className="tiles wrap">
@@ -46,14 +46,20 @@ export function Pair() {
   return (
     <section className="pair wrap">
       <figure className="pair__a" data-reveal>
-        <img src={ladder} alt="A pool ladder leading into clear mint water" loading="lazy" decoding="async" data-zoom />
+        <img
+          src={shore}
+          alt="Clear turquoise water lapping a pale shore, a striped towel and straw hat on the sand"
+          loading="lazy"
+          decoding="async"
+          data-zoom
+        />
       </figure>
       <div className="pair__copy">
         <p className="eyebrow" data-reveal>
           The set
         </p>
         <h2 className="h2" data-split>
-          two pieces, <em>one set.</em>
+          Two pieces, <em>one set.</em>
         </h2>
         <p className="lede" data-reveal>
           A modest one-piece and matching shorts that go over the top. Made to be worn together, from the first swim to
@@ -66,7 +72,7 @@ export function Pair() {
       <figure className="pair__b" data-reveal>
         <img
           src={tote}
-          alt="A straw beach bag on the sand, packed with the seafoam shorts, a towel and a water bottle"
+          alt="The seafoam set tucked into a straw beach bag on the sand, the sea behind"
           loading="lazy"
           decoding="async"
           data-zoom

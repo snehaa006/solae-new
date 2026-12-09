@@ -2,8 +2,7 @@ import { Minus, Plus } from 'lucide-react'
 import { useBag } from '@/app/bag'
 import { TransitionLink } from '@/app/transition'
 import { useUI } from '@/app/ui'
-import { Stage } from '@/components/brand/stage'
-import { Button, Roll } from '@/components/ui/button'
+import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { formatPrice, SETS } from '@/data/sets'
 
@@ -16,20 +15,20 @@ export function SizeGuideSheet() {
     <Sheet open={sheet === 'size'} onOpenChange={(o) => !o && closeSheet()}>
       <SheetContent className={panel} data-lenis-prevent>
         <SheetHeader className="px-8 pt-9 pb-2">
-          <p className="eyebrow">fit</p>
-          <SheetTitle className="h2 mt-2 !text-[40px]">size guide</SheetTitle>
+          <p className="eyebrow">Fit</p>
+          <SheetTitle className="h2 mt-2">Size guide</SheetTitle>
           <SheetDescription className="sr-only">How to measure before Collection 01 launches</SheetDescription>
         </SheetHeader>
         <div className="flex flex-col gap-5 overflow-auto px-8 py-6 text-[15px]">
-          <p className="rounded-[var(--r)] bg-[var(--sand)] p-5 font-serif text-[20px] leading-snug italic">
+          <p className="bg-[var(--sand)] p-5 font-serif text-[19px] leading-snug italic">
             The full size chart arrives with Collection 01.
           </p>
           <p>Until then, here is how to measure, so you are ready on launch day.</p>
           <ol className="measure">
-            <li><span>bust</span>Around the fullest part, keeping the tape level.</li>
-            <li><span>waist</span>Around the narrowest part of your middle.</li>
-            <li><span>hips</span>Around the widest part, feet together.</li>
-            <li><span>torso</span>From the top of one shoulder, between your legs and back up to the same shoulder.</li>
+            <li><span>Bust</span>Around the fullest part, keeping the tape level.</li>
+            <li><span>Waist</span>Around the narrowest part of your middle.</li>
+            <li><span>Hips</span>Around the widest part, feet together.</li>
+            <li><span>Torso</span>From the top of one shoulder, between your legs and back up to the same shoulder.</li>
           </ol>
           <p className="text-[13.5px] text-berry/60">Between sizes? We will share fit notes for every set at launch.</p>
         </div>
@@ -45,21 +44,21 @@ export function BagSheet() {
     <Sheet open={sheet === 'bag'} onOpenChange={(o) => !o && closeSheet()}>
       <SheetContent className={panel} data-lenis-prevent>
         <SheetHeader className="px-8 pt-9 pb-4">
-          <p className="eyebrow">bag ({count})</p>
-          <SheetTitle className="h2 mt-2 !text-[40px]">your bag</SheetTitle>
+          <p className="eyebrow">Bag ({count})</p>
+          <SheetTitle className="h2 mt-2">Your bag</SheetTitle>
           <SheetDescription className="sr-only">Sets in your bag</SheetDescription>
         </SheetHeader>
 
         {items.length === 0 ? (
           <div className="flex flex-1 flex-col justify-center gap-5 px-8 py-6 text-[15px]">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--r)]">
-              <Stage set={SETS[0]} alt="" className="absolute inset-0" />
+            <div className="relative aspect-[4/3] overflow-hidden">
+              <img src={SETS[1].scene.src} alt="" className="absolute inset-0 h-full w-full object-cover" />
             </div>
-            <p className="font-serif text-[26px] leading-snug italic">your bag is empty, for now.</p>
+            <p className="font-serif text-[24px] leading-snug">Your bag is empty, for now.</p>
             <p className="text-berry/75">Four colourways, one feeling. Find the set that is yours.</p>
             <Button asChild className="self-start">
               <TransitionLink to="/sets">
-                <Roll>Shop the sets</Roll>
+                Shop the sets
               </TransitionLink>
             </Button>
           </div>
@@ -69,11 +68,11 @@ export function BagSheet() {
               {items.map((it) => (
                 <div className="bagline" key={it.slug + it.size}>
                   <div className="bagline__img">
-                    <Stage set={it.set} alt="" bare />
+                    <img src={it.set.photo.src} alt="" />
                   </div>
                   <div>
-                    <p className="bagline__name">the {it.set.name.toLowerCase()} set</p>
-                    <p className="bagline__meta">one-piece + shorts · size {it.size}</p>
+                    <p className="bagline__name">The {it.set.name} set</p>
+                    <p className="bagline__meta">One-piece and shorts · Size {it.size}</p>
                     <div className="qty">
                       <button type="button" aria-label="One less" onClick={() => setQty(it.slug, it.size, it.qty - 1)}>
                         <Minus />
@@ -87,7 +86,7 @@ export function BagSheet() {
                   <div className="bagline__end">
                     <span>{formatPrice(it.qty * it.set.price)}</span>
                     <button type="button" onClick={() => remove(it.slug, it.size)}>
-                      remove
+                      Remove
                     </button>
                   </div>
                 </div>
@@ -95,14 +94,14 @@ export function BagSheet() {
             </div>
             <div className="grid gap-4 border-t border-[var(--line)] px-8 pt-6 pb-8">
               <div className="flex items-baseline justify-between">
-                <span className="eyebrow eyebrow--ink">subtotal</span>
-                <span className="font-serif text-[24px]">{formatPrice(subtotal)}</span>
+                <span className="text-[14px]">Subtotal</span>
+                <span className="text-[15px]">{formatPrice(subtotal)}</span>
               </div>
               <p className="text-[13px] text-berry/65">
                 Checkout opens with Collection 01 in April 2027. Join the waitlist and we will save your bag.
               </p>
               <Button onClick={() => openSheet('waitlist')}>
-                <Roll>Join the waitlist</Roll>
+                Join the waitlist
               </Button>
               <Button disabled variant="outline">
                 Checkout opens April 2027

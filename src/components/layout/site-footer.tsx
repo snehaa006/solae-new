@@ -27,7 +27,7 @@ export function SiteFooter() {
   )
 
   return (
-    <footer className="footer" id="footer" ref={ref} data-float-hide>
+    <footer className="footer" id="footer" ref={ref}>
       <div className="footer__cols wrap">
         <div className="footer__news">
           <p className="footer__lead">

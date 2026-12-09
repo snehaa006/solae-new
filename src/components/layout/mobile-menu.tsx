@@ -4,9 +4,7 @@ import { useBag } from '@/app/bag'
 import { TransitionLink } from '@/app/transition'
 import { useUI } from '@/app/ui'
 import { Logo } from '@/components/brand/logo'
-import { Stage } from '@/components/brand/stage'
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet'
-import { SETS } from '@/data/sets'
 
 const i = (n: number) => ({ '--i': n }) as CSSProperties
 
@@ -33,26 +31,23 @@ export function MobileMenu() {
         </div>
         <nav className="menu__nav" aria-label="Mobile">
           <TransitionLink to="/" style={i(0)}>
-            home <span className="num">01</span>
+            Home
           </TransitionLink>
           <TransitionLink to="/sets" style={i(1)}>
-            shop the sets <span className="num">02</span>
+            Shop
           </TransitionLink>
           <TransitionLink to="/sets#colourways" style={i(2)}>
-            colourways <span className="num">03</span>
+            Colourways
           </TransitionLink>
           <TransitionLink to="/story" style={i(3)}>
-            our story <span className="num">04</span>
+            Our story
           </TransitionLink>
           <div className="menu__small" style={i(4)}>
-            <button type="button" onClick={() => openSheet('size')}>size guide</button>
-            <button type="button" onClick={() => openSheet('bag')}>bag ({count})</button>
-            <button type="button" onClick={() => openSheet('waitlist')}>join the waitlist</button>
+            <button type="button" onClick={() => openSheet('size')}>Size guide</button>
+            <button type="button" onClick={() => openSheet('bag')}>Bag ({count})</button>
+            <button type="button" onClick={() => openSheet('waitlist')}>Join the waitlist</button>
           </div>
         </nav>
-        <div className="menu__foot" aria-hidden="true">
-          <Stage set={SETS[2]} alt="" />
-        </div>
       </SheetContent>
     </Sheet>
   )
