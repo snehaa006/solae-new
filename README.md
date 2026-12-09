@@ -26,8 +26,8 @@ bar on product tiles. Nothing spins or floats.
 
 | Path | Page |
 | --- | --- |
-| `/` | Home: two-picture hero, one line, the four sets, two tiles, a photo pair, a quote |
-| `/sets` | The shop: full-width picture, the four sets with one large photo among them |
+| `/` | Home: two-picture hero, the four sets, a word that writes itself across a picture, and her story as a timeline that slides sideways while the page holds |
+| `/sets` | The shop: colourway strip, then the sets in an Almada-style grid (3, 4 or 6 across) with a quick view drawer. Four extra placeholder colourways (rose, sky, lemon, navy) fill the grid until the real line-up is set |
 | `/sets/:slug` | One swim set (`berry`, `coral-pink`, `seafoam`, `apricot`): four-photo gallery, colourways, sizes, details, packaging. An unknown slug shows the 404 page |
 | `/story` | Our story: "soleil" over the courtyard, the name, vision and mission, how Solae feels |
 | `*` | 404, "Lost at sea" |

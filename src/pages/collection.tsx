@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronDownIcon, ChevronRightIcon } from 'lucide-react'
 import { useSearchParams } from 'react-router'
-import { TransitionLink } from '@/app/transition'
-import { formatPrice, SETS, type SwimSet } from '@/data/sets'
+import { ShopGrid } from '@/components/sections/shop-card'
+import { ALL_SETS, SETS, type SwimSet } from '@/data/sets'
 import { useDocumentTitle } from '@/hooks/use-document-title'
 import { cn } from '@/lib/utils'
 
@@ -12,7 +12,9 @@ const SORTS: { id: Sort; label: string }[] = [
   { id: 'az', label: 'Name: A to Z' },
   { id: 'za', label: 'Name: Z to A' },
 ]
-const PRINTS = [...new Set(SETS.map((s) => s.inkName))]
+const PRINTS = [...new Set(ALL_SETS.map((s) => s.inkName))]
+type Cols = 3 | 4 | 6
+const VIEWS: Cols[] = [3, 4, 6]
 
 const ALL_TEXT =
   'Collection 01: a modest one-piece and matching shorts that go over the top, in four colours to start. Every set arrives folded in its own Solae swim pouch, ready for the beach bag.'
@@ -35,6 +37,7 @@ export function CollectionPage() {
   )
   const [prints, setPrints] = useState<string[]>([])
   const [sort, setSort] = useState<Sort>('featured')
+  const [cols, setCols] = useState<Cols>(4)
 
   const setColours = (next: string[]) =>
     setParams(next.length ? { colour: next.join(',') } : {}, { replace: true, state: { keepScroll: true } })
@@ -44,7 +47,7 @@ export function CollectionPage() {
   useDocumentTitle(one ? `The ${one.name} set · Shop` : 'Shop · Collection 01')
 
   const shown = useMemo(() => {
-    const list = SETS.filter(
+    const list = ALL_SETS.filter(
       (s) => (!colours.length || colours.includes(s.slug)) && (!prints.length || prints.includes(s.inkName)),
     )
     if (sort === 'az') return [...list].sort((a, b) => a.name.localeCompare(b.name))
@@ -78,15 +81,13 @@ export function CollectionPage() {
         sort={sort}
         setSort={setSort}
         title={title}
+        cols={cols}
+        setCols={setCols}
       />
 
       <section className="cat-body" aria-label="Swim sets">
         {shown.length ? (
-          <ul className="cat-grid">
-            {shown.map((s, i) => (
-              <CatCard key={s.slug} set={s} eager={i < 3} />
-            ))}
-          </ul>
+          <ShopGrid sets={shown} cols={cols} eager />
         ) : (
           <div className="cat-empty">
             <p className="copy">No sets match those filters.</p>
@@ -159,10 +160,12 @@ type BarProps = {
   sort: Sort
   setSort: (s: Sort) => void
   title: string
+  cols: Cols
+  setCols: (c: Cols) => void
 }
 
 /** Filters on the left, colourway tabs in the middle (a menu on a phone), sorting on the right */
-function Bar({ colours, setColours, prints, setPrints, sort, setSort, title }: BarProps) {
+function Bar({ colours, setColours, prints, setPrints, sort, setSort, title, cols, setCols }: BarProps) {
   const ref = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState<'filters' | 'sort' | null>(null)
   const [draft, setDraft] = useState<Sort>(sort)
@@ -234,16 +237,26 @@ function Bar({ colours, setColours, prints, setPrints, sort, setSort, title }: B
           <ChevronDownIcon aria-hidden="true" />
         </label>
 
-        <button
-          type="button"
-          className="cat-bar__btn cat-bar__btn--sort"
-          aria-expanded={open === 'sort'}
-          aria-controls="cat-sort"
-          onClick={() => toggle('sort')}
-        >
-          <ChevronDownIcon aria-hidden="true" />
-          Sort by
-        </button>
+        <div className="cat-bar__end">
+          <div className="cat-view" role="group" aria-label="Pictures per row">
+            <span aria-hidden="true">View</span>
+            {VIEWS.map((n) => (
+              <button key={n} type="button" aria-pressed={cols === n} aria-label={`${n} per row`} onClick={() => setCols(n)}>
+                {n}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            className="cat-bar__btn cat-bar__btn--sort"
+            aria-expanded={open === 'sort'}
+            aria-controls="cat-sort"
+            onClick={() => toggle('sort')}
+          >
+            <ChevronDownIcon aria-hidden="true" />
+            Sort by
+          </button>
+        </div>
       </div>
 
       {open === 'filters' && (
@@ -328,41 +341,5 @@ function Bar({ colours, setColours, prints, setPrints, sort, setSort, title }: B
         </div>
       )}
     </div>
-  )
-}
-
-/**
- * A set as AOI shows a piece: a large picture that changes to the next on
- * hover (on a phone, swipe through them), its name and a line in italics,
- * and the price on the right.
- */
-function CatCard({ set, eager }: { set: SwimSet; eager: boolean }) {
-  const pics = [set.photo, set.scene, ...(set.detail ? [set.detail] : [])]
-  return (
-    <li className="pcard">
-      <TransitionLink to={`/sets/${set.slug}`} className="pcard__link">
-        <div className="pcard__media">
-          {pics.map((p, i) => (
-            <img
-              key={p.src}
-              className={cn('pcard__img', i === 1 && 'pcard__img--alt', i > 1 && 'pcard__img--more')}
-              src={p.src}
-              alt={i === 0 ? p.alt : ''}
-              loading={eager && i === 0 ? 'eager' : 'lazy'}
-              decoding="async"
-            />
-          ))}
-        </div>
-        <div className="pcard__cap">
-          <div className="pcard__words">
-            <h2 className="pcard__name">The {set.name} set</h2>
-            <p className="pcard__sub">
-              {set.name}, with {set.inkName.toLowerCase()} print
-            </p>
-          </div>
-          <p className="pcard__price">{formatPrice(set.price)}</p>
-        </div>
-      </TransitionLink>
-    </li>
   )
 }

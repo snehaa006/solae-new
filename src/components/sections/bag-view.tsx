@@ -32,7 +32,8 @@ export function BagView({ page }: { page?: boolean }) {
   const { closeSheet, openSheet } = useUI()
   const { items, count, subtotal, setQty, remove, add, lastSize, note, setNote } = useBag()
   const [noteOpen, setNoteOpen] = useState(!!note)
-  const colourways = new Set(items.map((i) => i.slug)).size
+  // only Collection 01 counts toward the whole collection, not the placeholder colourways
+  const colourways = new Set(items.map((i) => i.slug).filter((slug) => SETS.some((s) => s.slug === slug))).size
   const size: Size = lastSize ?? 'M'
   const recs = SETS.filter((s) => !items.some((i) => i.slug === s.slug)).slice(0, items.length ? 2 : 4)
 

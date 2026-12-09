@@ -3,10 +3,6 @@ import courtyard from '@/assets/photos/courtyard.webp'
 import gift from '@/assets/photos/gift.webp'
 import pouch from '@/assets/photos/pouch.webp'
 import row from '@/assets/photos/sets-row.webp'
-import sewing from '@/assets/photos/sewing.webp'
-import sketches from '@/assets/photos/sketches.webp'
-import swatches from '@/assets/photos/swatches.webp'
-import towel from '@/assets/photos/towel.webp'
 import water from '@/assets/photos/water.webp'
 import hangTag from '@/assets/img/hang-tag.webp'
 import swimPouch from '@/assets/img/swim-pouch.webp'
@@ -14,7 +10,7 @@ import tissue from '@/assets/img/tissue.webp'
 import wovenLabel from '@/assets/img/woven-label.webp'
 import { TransitionLink } from '@/app/transition'
 import { Lockup } from '@/components/sections/closing'
-import { Cells } from '@/components/sections/product-card'
+import { ShopGrid } from '@/components/sections/shop-card'
 import { formatPrice, getSet, SETS } from '@/data/sets'
 import { gsap, reduceMotion, useGSAP } from '@/lib/gsap'
 import { cn } from '@/lib/utils'
@@ -43,7 +39,7 @@ export function CollectionRow() {
           ))}
         </div>
       </div>
-      <Cells sets={SETS} dim={(s) => !!colour && s.slug !== colour} />
+      <ShopGrid sets={SETS} cols={4} dim={(s) => !!colour && s.slug !== colour} />
     </section>
   )
 }
@@ -268,55 +264,6 @@ export function DetailsRow() {
               <img src={d.src} alt={`Solae ${d.name.toLowerCase()}`} width={d.w} height={d.h} loading="lazy" decoding="async" />
             </div>
             <figcaption>{d.name}</figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  )
-}
-
-const ATELIER = [
-  { src: sketches, alt: 'Pencil sketches of modest swim sets on an oak table, with swatches in the four colours, scissors and a tape measure' },
-  { src: swatches, alt: 'Swim fabric swatches fanned out on linen: berry, coral pink, seafoam, apricot and the crab print' },
-  { src: sewing, alt: 'A sewing machine stitching a seam in coral pink swim fabric' },
-  { src: towel, alt: 'A striped towel, leather slides and a glass of water on the stone edge of a pool' },
-]
-
-/** After AOI's "Commission a collectible": on berry, the words hold still while a column of pictures passes */
-export function Atelier() {
-  const ref = useRef<HTMLElement>(null)
-  useGSAP(
-    () => {
-      if (reduceMotion) return
-      const q = gsap.utils.selector(ref)
-      q('.atelier__col figure').forEach((fig) =>
-        gsap.fromTo(
-          fig.querySelector('img'),
-          { yPercent: -10, scale: 1.12 },
-          { yPercent: 10, scale: 1.12, ease: 'none', scrollTrigger: { trigger: fig, start: 'top bottom', end: 'bottom top', scrub: true } },
-        ),
-      )
-    },
-    { scope: ref },
-  )
-  return (
-    <section className="atelier" ref={ref} aria-labelledby="atelier-title">
-      <div className="atelier__copy">
-        <h2 className="caps-h" id="atelier-title">
-          From sketch to sea
-        </h2>
-        <p className="copy">
-          Every Solae set starts as a sketch, drawn with the girls who will wear it in mind: short sleeves, a longer
-          line, and shorts that go over the top. Then come the colours, the print and the fabric, one swatch at a time.
-        </p>
-        <TransitionLink to="/story" className="pill pill--light">
-          Read our story
-        </TransitionLink>
-      </div>
-      <div className="atelier__col">
-        {ATELIER.map((a) => (
-          <figure key={a.src}>
-            <img src={a.src} alt={a.alt} loading="lazy" decoding="async" />
           </figure>
         ))}
       </div>

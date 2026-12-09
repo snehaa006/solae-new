@@ -27,7 +27,7 @@ const MOVE = 1.5 // seconds the next pair takes to open
  * wordmark over the seam. Every few seconds a new pair opens out from the
  * middle, the left picture sweeping out to the left and the right one to the
  * right, pushing the old pair away. On a phone the halves stack, so the pair
- * opens up and down instead. Scrolling on dims it and brings in a few lines.
+ * opens up and down instead.
  */
 export function SplitHero() {
   const ref = useRef<HTMLElement>(null)
@@ -130,17 +130,6 @@ export function SplitHero() {
         }
       })
 
-      // scrolling on: the picture dims, the lockup lifts away and the lines arrive
-      gsap
-        .timeline({
-          scrollTrigger: { trigger: root, start: 'top top', end: 'bottom bottom', scrub: 0.6 },
-          defaults: { ease: 'none' },
-        })
-        .to(q('.sh__shade'), { opacity: 1, duration: 0.5 }, 0)
-        .to(q('.sh__mark'), { opacity: 0, y: -60, duration: 0.4 }, 0)
-        .to(q('.sh__ui'), { opacity: 0, duration: 0.25 }, 0)
-        .fromTo(q('.sh__lines > *'), { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.07 }, 0.3)
-
       return () => mm.revert()
     },
     { scope: ref, dependencies: [ready] },
@@ -165,7 +154,6 @@ export function SplitHero() {
             ))}
           </div>
         ))}
-        <div className="sh__shade" aria-hidden="true" />
         <Lockup className="sh__mark lockup" />
 
         <div className="sh__ui">
@@ -183,16 +171,6 @@ export function SplitHero() {
           </TransitionLink>
         </div>
       </div>
-      <div className="sh__lines">
-        <p>
-          <em>For girls who love the water.</em>
-        </p>
-        <p>Solae makes modest, modern swim sets for teen girls across Saudi Arabia and the Gulf.</p>
-        <p>A one-piece and matching shorts that go over the top, so nobody has to choose between coverage and style.</p>
-        <p>Sunny colours, a print of tiny crabs, stingrays and palms, and room to move.</p>
-        <p>Named for the sun, made for the days spent in it.</p>
-      </div>
-
     </section>
   )
 }

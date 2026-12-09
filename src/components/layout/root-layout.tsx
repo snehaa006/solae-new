@@ -11,7 +11,7 @@ import { TooltipProvider } from '@/components/ui/tooltip'
 import { Intro } from './intro'
 import { MobileMenu } from './mobile-menu'
 import { ScrollManager } from './scroll-manager'
-import { BagSheet, SizeGuideSheet } from './sheets'
+import { BagSheet, QuickViewSheet, SizeGuideSheet } from './sheets'
 import { SiteFooter } from './site-footer'
 import { Announcement, SiteHeader } from './site-header'
 
@@ -45,6 +45,7 @@ export function RootLayout() {
               <SiteFooter />
               <SizeGuideSheet />
               <BagSheet />
+              <QuickViewSheet />
               <WaitlistDialog />
               <Toaster />
             </TooltipProvider>
