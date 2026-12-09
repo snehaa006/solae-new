@@ -1,10 +1,11 @@
 import { useRef } from 'react'
 import { About } from '@/components/home/about'
-import { Feature } from '@/components/home/feature'
+import { Duo } from '@/components/home/duo'
 import { Hero } from '@/components/home/hero'
-import { Perks } from '@/components/home/perks'
+import { Ribbon } from '@/components/home/ribbon'
 import { ShopRow } from '@/components/home/shop-row'
-import { Social } from '@/components/home/social'
+import { Signup } from '@/components/home/signup'
+import { Statement } from '@/components/home/statement'
 import { useDocumentTitle } from '@/hooks/use-document-title'
 import { useReveals } from '@/hooks/use-reveals'
 
@@ -15,11 +16,12 @@ export function HomePage() {
   return (
     <div ref={ref}>
       <Hero />
-      <Perks />
+      <Statement />
       <ShopRow />
-      <Feature />
+      <Ribbon />
+      <Duo />
       <About />
-      <Social />
+      <Signup />
     </div>
   )
 }

@@ -70,17 +70,17 @@
 }
 
 :root {
-  --background: #FFFAF2;          /* page cream */
+  --background: #FCF8F2;          /* porcelain */
   --foreground: #6B1F4A;          /* berry */
   --card: #FFFCF6;                /* paper */
   --card-foreground: #6B1F4A;
-  --popover: #FFFAF2;
+  --popover: #FCF8F2;
   --popover-foreground: #6B1F4A;
   --primary: #6B1F4A;             /* berry */
   --primary-foreground: #FAF2E3;
   --secondary: #F9DCD5;           /* shell */
   --secondary-foreground: #6B1F4A;
-  --muted: #F6EAD5;
+  --muted: #F6EDE2;
   --muted-foreground: #85496A;    /* berry soft */
   --accent: #F2A65A;              /* apricot */
   --accent-foreground: #6B1F4A;
@@ -88,12 +88,12 @@
   --border: #E6D5CE;              /* line */
   --input: #E6D5CE;
   --ring: #6B1F4A;
-  --radius: 1rem;
+  --radius: .5rem;
 }
 
 @layer base {
   * { @apply border-border outline-ring/50; }
-  html { @apply font-sans; background: #FFFAF2; }
+  html { @apply font-sans; background: #FCF8F2; }
   body { @apply bg-background text-foreground; }
   button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
 }

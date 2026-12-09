@@ -2,25 +2,26 @@ import tissue from '@/assets/img/tissue.webp'
 import hangTag from '@/assets/img/hang-tag.webp'
 import wovenLabel from '@/assets/img/woven-label.webp'
 import swimPouch from '@/assets/img/swim-pouch.webp'
-import { Swoosh } from '@/components/brand/swoosh'
 import { COLORS } from '@/lib/brand'
 
 const ITEMS = [
+  { src: swimPouch, name: 'the swim pouch', tint: '#E3F1EA', w: 694, h: 577 },
+  { src: hangTag, name: 'hang tags', tint: '#F6EDE2', w: 1044, h: 954 },
   { src: tissue, name: 'printed tissue', tint: COLORS.shell, w: 1078, h: 798 },
-  { src: hangTag, name: 'hang tags', tint: COLORS.creamDeep, w: 1044, h: 954 },
   { src: wovenLabel, name: 'woven label', tint: '#F3E9DC', w: 739, h: 282 },
-  { src: swimPouch, name: 'swim pouch', tint: COLORS.seafoamLight, w: 694, h: 577 },
 ]
 
 /** The little things from the brand kit, on soft tiles */
 export function Details() {
   return (
     <section className="wrap extras" aria-labelledby="extras-title">
-      <div className="extras__head" data-reveal>
-        <p className="eyebrow">from the solae packaging</p>
-        <h2 className="h2" id="extras-title">
-          the little details <Swoosh />
-        </h2>
+      <div className="shop__head" data-reveal>
+        <div>
+          <p className="eyebrow">in the box</p>
+          <h2 className="h2" id="extras-title">
+            the little <em>details</em>
+          </h2>
+        </div>
       </div>
       <div className="extras__grid">
         {ITEMS.map((it) => (

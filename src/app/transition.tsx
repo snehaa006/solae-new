@@ -1,6 +1,6 @@
 /**
- * Route transitions: a quiet cream fade over the page,
- * the route changes underneath, then the veil lifts.
+ * Route transitions: a porcelain veil fades over the page with the Solae sun
+ * turning at its centre, the route changes underneath, then the veil lifts.
  */
 import {
   createContext,
@@ -14,6 +14,7 @@ import {
 import { Link, useLocation, useNavigate, type LinkProps } from 'react-router'
 import { gsap, ScrollTrigger, nextFrame, reduceMotion } from '@/lib/gsap'
 import { cn } from '@/lib/utils'
+import { Sun } from '@/components/brand/sun'
 import { useIntro } from './intro'
 import { useSmoothScroll } from './smooth-scroll'
 import { useUI } from './ui'
@@ -35,6 +36,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
   const { setMenuOpen, closeSheet } = useUI()
   const root = useRef<HTMLDivElement>(null)
   const panel = useRef<HTMLDivElement>(null)
+  const sun = useRef<SVGSVGElement>(null)
   const busy = useRef(false)
   const pathRef = useRef(location.pathname)
   pathRef.current = location.pathname
@@ -59,7 +61,8 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
       const el = panel.current
       root.current.classList.add('is-active')
 
-      await gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.32, ease: 'power2.out' }).then()
+      gsap.fromTo(sun.current, { opacity: 0, scale: 0.6, rotate: -60 }, { opacity: 1, scale: 1, rotate: 0, duration: 0.6 })
+      await gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.36, ease: 'power2.out' }).then()
 
       lenis()?.scrollTo(0, { immediate: true, force: true })
       window.scrollTo(0, 0)
@@ -72,13 +75,15 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
       ScrollTrigger.refresh()
       if (section) scrollTo(section, { immediate: true })
 
+      gsap.to(sun.current, { opacity: 0, scale: 0.8, rotate: 60, duration: 0.45, ease: 'power2.in' })
       gsap.to(el, {
         opacity: 0,
+        delay: 0.1,
         duration: 0.5,
         ease: 'power2.inOut',
         onComplete: () => {
           root.current?.classList.remove('is-active')
-          gsap.set(el, { clearProps: 'all' })
+          gsap.set([el, sun.current], { clearProps: 'all' })
           busy.current = false
           window.setTimeout(() => setEnterDelay(0), 400)
         },
@@ -94,6 +99,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
       {children}
       <div className="pt" ref={root} aria-hidden="true">
         <div className="pt__panel" ref={panel} />
+        <Sun className="pt__sun" ref={sun} />
       </div>
     </Ctx.Provider>
   )

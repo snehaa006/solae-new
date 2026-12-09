@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { useId, type Ref, type SVGProps } from 'react'
 import { SUN } from '@/lib/brand'
 
 /** Ghalia's sun as live paths. With `draw`, the spiral can be drawn on via `.sun-guide`. */
@@ -27,14 +27,15 @@ export function SunPaths({ draw = false }: { draw?: boolean }) {
   )
 }
 
-type SunProps = Omit<SVGProps<SVGSVGElement>, 'mask'> & {
+type SunProps = Omit<SVGProps<SVGSVGElement>, 'mask' | 'ref'> & {
   /** enables the spiral draw-on mask (animate `.sun-guide` with DrawSVG) */
   draw?: boolean
+  ref?: Ref<SVGSVGElement>
 }
 
-export function Sun({ draw, ...rest }: SunProps) {
+export function Sun({ draw, ref, ...rest }: SunProps) {
   return (
-    <svg viewBox={SUN.viewBox} fill="currentColor" aria-hidden="true" {...rest}>
+    <svg ref={ref} viewBox={SUN.viewBox} fill="currentColor" aria-hidden="true" {...rest}>
       <g className="sun-g">
         <SunPaths draw={draw} />
       </g>

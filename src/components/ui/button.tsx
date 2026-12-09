@@ -4,22 +4,23 @@ import { Slot } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 
-/** Soft pill buttons, lowercase copy. */
+/** Apple-style pills: sentence case, soft weight, colour shifts on hover. */
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2.5 rounded-full border border-transparent font-sans text-[14.5px] font-medium whitespace-nowrap transition-[color,border-color,background-color,transform] duration-300 outline-none select-none active:scale-[.98] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-transparent font-sans text-[15px] font-normal tracking-[-.01em] whitespace-nowrap transition-[color,border-color,background-color,box-shadow] duration-200 outline-none select-none focus-visible:ring-[3px] focus-visible:ring-berry/25 disabled:pointer-events-none disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default: "bg-berry text-cream hover:bg-[#561538]",
-        outline: "border-berry/30 bg-transparent text-berry hover:border-berry hover:bg-berry hover:text-cream",
-        light: "bg-paper text-berry hover:bg-cream",
+        default: "bg-berry text-cream hover:bg-[#7E2C5B]",
+        outline: "border-berry text-berry hover:bg-berry hover:text-cream",
+        secondary: "bg-berry/[.07] text-berry hover:bg-berry/[.12]",
+        light: "bg-[#FFFCF7] text-berry hover:bg-white",
         ghost: "text-berry hover:bg-berry/[.06]",
-        link: "h-auto rounded-none px-0 text-berry underline decoration-1 underline-offset-[5px] hover:decoration-2",
+        link: "h-auto rounded-none px-0 text-berry hover:underline hover:underline-offset-4",
       },
       size: {
-        default: "h-12 px-8",
-        sm: "h-10 px-6 text-[13.5px]",
-        lg: "h-14 px-10 text-[15px]",
+        default: "h-11 px-[22px]",
+        sm: "h-9 px-4 text-[14px]",
+        lg: "h-[50px] px-8 text-[16px]",
         icon: "size-11",
         "icon-sm": "size-9",
       },
@@ -54,4 +55,9 @@ function Button({
   )
 }
 
-export { Button, buttonVariants }
+/** Button label (kept as a component so labels stay consistent everywhere) */
+function Roll({ children }: { children: string }) {
+  return <span>{children}</span>
+}
+
+export { Button, Roll, buttonVariants }

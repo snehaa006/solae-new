@@ -1,9 +1,10 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { toast } from 'sonner'
+import { useLocation } from 'react-router'
 import { useUI } from '@/app/ui'
 import { Sun } from '@/components/brand/sun'
-import { Button } from '@/components/ui/button'
+import { Button, Roll } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -64,7 +65,7 @@ export function WaitlistForm({
       <div
         className={cn(
           'flex items-center gap-2',
-          cta && 'rounded-full border border-berry/25 bg-white/60 p-1 pl-0 transition-colors focus-within:border-berry',
+          cta && 'rounded-full border border-berry/25 bg-white/70 p-1 pl-0 transition-colors focus-within:border-berry',
         )}
       >
         <Label htmlFor={id} className="sr-only">
@@ -85,8 +86,8 @@ export function WaitlistForm({
           )}
         />
         {cta ? (
-          <Button type="submit" size="sm" className="shrink-0">
-            {cta}
+          <Button type="submit" size="sm" className="h-11 shrink-0 px-6">
+            <Roll>{cta}</Roll>
           </Button>
         ) : (
           <Button type="submit" size="icon" variant="outline" className="shrink-0 border-berry/25" aria-label="Join the waitlist">
@@ -105,21 +106,32 @@ export function WaitlistForm({
 export function WaitlistDialog() {
   const { sheet, openSheet, closeSheet, menuOpen } = useUI()
   const open = sheet === 'waitlist'
-  const [footer, setFooter] = useState(false)
+  const [covered, setCovered] = useState(false)
+  const { pathname } = useLocation()
 
-  // step aside once the footer (with its own sign-up) is on screen
+  // step aside while the hero, a sign-up panel or the footer is on screen
   useEffect(() => {
-    const el = document.getElementById('footer')
-    if (!el) return
-    const io = new IntersectionObserver(([e]) => setFooter(e.isIntersecting), { rootMargin: '0px 0px -10% 0px' })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
+    const els = [...document.querySelectorAll('[data-float-hide]')]
+    if (!els.length) return
+    const seen = new Set<Element>()
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)))
+        setCovered(seen.size > 0)
+      },
+      { rootMargin: '0px 0px -12% 0px' },
+    )
+    els.forEach((el) => io.observe(el))
+    return () => {
+      io.disconnect()
+      setCovered(false)
+    }
+  }, [pathname])
   return (
     <>
       <button
         type="button"
-        className={cn('float-cta', (menuOpen || open || footer) && 'is-hidden')}
+        className={cn('float-cta', (menuOpen || open || covered) && 'is-hidden')}
         onClick={() => openSheet('waitlist')}
       >
         <span className="float-cta__sun" aria-hidden="true">
@@ -131,12 +143,14 @@ export function WaitlistDialog() {
       </button>
       <Dialog open={open} onOpenChange={(o) => !o && closeSheet()}>
         <DialogContent
-          className="justify-items-center gap-3 rounded-[28px] bg-[var(--bg)] p-8 pt-10 text-center text-berry shadow-[0_40px_90px_-40px_rgba(70,20,45,.5)] ring-0 sm:max-w-[460px] sm:p-10"
+          className="justify-items-center gap-3 rounded-[16px] bg-[var(--bg)] p-8 pt-10 text-center text-berry shadow-[0_40px_90px_-40px_rgba(70,20,45,.5)] ring-0 sm:max-w-[480px] sm:p-12"
           data-lenis-prevent
         >
           <Sun className="waitlist-dialog__sun" />
           <p className="eyebrow">collection 01 · april 2027</p>
-          <DialogTitle className="font-serif text-[clamp(30px,4vw,40px)] leading-[1.08] font-medium italic">be first in the water</DialogTitle>
+          <DialogTitle className="font-serif text-[clamp(34px,4.4vw,46px)] leading-[1] font-normal tracking-[-.03em]">
+            be first <em>in the water</em>
+          </DialogTitle>
           <DialogDescription className="max-w-[34ch] text-[15px] text-berry/75">
             Join the waitlist for launch news and first pick of Collection 01.
           </DialogDescription>

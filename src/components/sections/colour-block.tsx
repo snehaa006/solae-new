@@ -1,40 +1,38 @@
 import type { ReactNode } from 'react'
 import { Badge } from '@/components/brand/badge'
-import { cn } from '@/lib/utils'
+import { Stage } from '@/components/brand/stage'
+import type { SwimSet } from '@/data/sets'
 
 type Props = {
-  tone: 'apricot' | 'coral' | 'seafoam' | 'berry'
   eyebrow: string
   title: ReactNode
   text: string
   action: ReactNode
-  image: string
-  alt: string
-  flip?: boolean
+  set: SwimSet
   badge?: string
 }
 
-/** Half flat colour, half photo, with a turning stamp on the seam (after the Kava reference) */
-export function ColourBlock({ tone, eyebrow, title, text, action, image, alt, flip, badge = 'modest · modern · made for the sun · ' }: Props) {
+/** Copy on sand beside a set on its studio set, a turning stamp on the seam (after the Kava reference) */
+export function ColourBlock({ eyebrow, title, text, action, set, badge = 'modest · modern · made for the sun · ' }: Props) {
   return (
-    <section className={cn('cblock', `cblock--${tone}`, flip && 'cblock--flip')}>
-      <div className="cblock__copy">
-        <p className="eyebrow" data-reveal>
-          {eyebrow}
-        </p>
-        <h2 className="cblock__title" data-split>
-          {title}
-        </h2>
-        <p className="cblock__text" data-reveal>
-          {text}
-        </p>
-        <div data-reveal>{action}</div>
-      </div>
-      <div className="cblock__media">
-        <div className="cblock__img">
-          <img src={image} alt={alt} loading="lazy" decoding="async" data-zoom />
+    <section className="wrap">
+      <div className="cblock">
+        <div className="cblock__copy">
+          <p className="eyebrow" data-reveal>
+            {eyebrow}
+          </p>
+          <h2 className="h2" data-split>
+            {title}
+          </h2>
+          <p className="lede max-w-[38ch]" data-reveal>
+            {text}
+          </p>
+          <div data-reveal>{action}</div>
         </div>
-        <Badge text={badge} className="cblock__badge" />
+        <div className="cblock__media">
+          <Stage set={set} />
+          <Badge text={badge} className="cblock__badge" />
+        </div>
       </div>
     </section>
   )

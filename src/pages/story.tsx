@@ -1,14 +1,15 @@
 import { useRef } from 'react'
 import arch from '@/assets/photos/arch.webp'
-import poolside from '@/assets/photos/poolside.webp'
 import { TransitionLink } from '@/app/transition'
 import { Icon } from '@/components/brand/icon'
 import { Sun } from '@/components/brand/sun'
 import { ColourBlock } from '@/components/sections/colour-block'
-import { Button } from '@/components/ui/button'
+import { Button, Roll } from '@/components/ui/button'
+import { SETS } from '@/data/sets'
 import { useDocumentTitle } from '@/hooks/use-document-title'
 import { useReveals } from '@/hooks/use-reveals'
-import { COLORS, type MotifName } from '@/lib/brand'
+import type { MotifName } from '@/lib/brand'
+import { gsap, reduceMotion, useGSAP } from '@/lib/gsap'
 
 const FACTS = [
   { label: 'the name', title: 'soleil', text: 'From soleil, the French word for sun, comes Solae.' },
@@ -17,9 +18,9 @@ const FACTS = [
 ]
 
 const FEELS: { word: string; tint: string; motif: MotifName; text: string }[] = [
-  { word: 'bright', tint: COLORS.creamDeep, motif: 'palm', text: 'Sunny colours and a little sparkle, like the first swim of summer.' },
-  { word: 'free', tint: COLORS.seafoamLight, motif: 'stingray', text: 'Made to move in, so you can jump in and stay out all day.' },
-  { word: 'your own', tint: COLORS.shell, motif: 'crab', text: 'Modest and stylish, on your terms. No one else gets to decide.' },
+  { word: 'bright', tint: SETS[3].tint, motif: 'palm', text: 'Sunny colours and a little sparkle, like the first swim of summer.' },
+  { word: 'free', tint: SETS[2].tint, motif: 'stingray', text: 'Made to move in, so you can jump in and stay out all day.' },
+  { word: 'your own', tint: SETS[0].tint, motif: 'crab', text: 'Modest and stylish, on your terms. No one else gets to decide.' },
 ]
 
 export function StoryPage() {
@@ -27,20 +28,32 @@ export function StoryPage() {
   useDocumentTitle('Our story')
   useReveals(ref)
 
+  useGSAP(
+    () => {
+      if (reduceMotion) return
+      const q = gsap.utils.selector(ref)
+      gsap.from(q('.sage__giant span'), { yPercent: 100, opacity: 0, duration: 1.6, stagger: 0.06, delay: 0.2 })
+      gsap.to(q('.sage > img'), {
+        yPercent: 12,
+        scale: 1.08,
+        ease: 'none',
+        scrollTrigger: { trigger: q('.sage')[0], start: 'top top', end: 'bottom top', scrub: true },
+      })
+    },
+    { scope: ref },
+  )
+
   return (
-    <div ref={ref}>
+    <div ref={ref} className="page">
       <section className="wrap">
         <div className="sage">
-          <img
-            src={arch}
-            alt="A white arched wall in warm sun with palm shadows and a potted olive tree"
-            width={900}
-            height={900}
-            fetchPriority="high"
-            data-zoom
-          />
+          <img src={arch} alt="A white arched wall in warm sun with palm shadows and a potted olive tree" fetchPriority="high" />
           <p className="sage__giant" aria-hidden="true">
-            soleil
+            {'soleil'.split('').map((c, i) => (
+              <span key={i} className="inline-block">
+                {c}
+              </span>
+            ))}
           </p>
         </div>
         <div className="story-intro">
@@ -52,7 +65,7 @@ export function StoryPage() {
               named for <em>the sun.</em>
             </h1>
           </div>
-          <p className="story-intro__text" data-reveal>
+          <p className="lede max-w-[46ch]" data-reveal>
             Solae makes modest, modern swim sets for teen girls across Saudi Arabia and the Gulf. A one-piece and
             matching shorts, so nobody has to choose between coverage and style.
           </p>
@@ -63,7 +76,9 @@ export function StoryPage() {
         {FACTS.map((f) => (
           <div key={f.title} data-reveal>
             <p className="eyebrow">{f.label}</p>
-            <h2 className="h2">{f.title}</h2>
+            <h2 className="h2 !text-[clamp(34px,3.4vw,56px)]">
+              <em>{f.title}</em>
+            </h2>
             <p>{f.text}</p>
           </div>
         ))}
@@ -71,30 +86,35 @@ export function StoryPage() {
 
       <section className="wrap vm">
         <div className="vm__card vm__card--berry" data-reveal>
+          <span className="stage__shade" aria-hidden="true" />
           <p className="eyebrow">our vision</p>
           <p className="vm__text">
-            To become the Gulf’s most-loved swimwear brand for teen girls, where modesty and style go hand in hand.
+            To become the Gulf’s most-loved swimwear brand for teen girls, where <em>modesty and style</em> go hand in
+            hand.
           </p>
         </div>
         <div className="vm__card" data-reveal>
+          <span className="stage__shade" aria-hidden="true" />
           <p className="eyebrow">our mission</p>
           <p className="vm__text">
-            Solae creates modest, modern swim sets for teen girls: designed for comfort, made for confidence, and true to
-            who they are.
+            Modest, modern swim sets: designed for comfort, made for confidence, and <em>true to who they are.</em>
           </p>
         </div>
       </section>
 
       <section className="wrap feels">
-        <div className="feels__head" data-reveal>
-          <p className="eyebrow">how solae feels</p>
-          <h2 className="h2">
-            three little <em>words</em> <Sun className="extras__sun" />
+        <div className="feels__head">
+          <p className="eyebrow" data-reveal>
+            how solae feels
+          </p>
+          <h2 className="h2" data-split>
+            three little <em>words</em> <Sun className="statement__sun sun-spin" />
           </h2>
         </div>
         <div className="feels__grid">
           {FEELS.map((f) => (
             <article key={f.word} className="feel" style={{ background: f.tint }} data-reveal>
+              <span className="stage__shade" aria-hidden="true" />
               <Icon name={f.motif} className="feel__icon" />
               <p className="feel__word">{f.word}</p>
               <p>{f.text}</p>
@@ -104,7 +124,6 @@ export function StoryPage() {
       </section>
 
       <ColourBlock
-        tone="coral"
         eyebrow="collection 01 · april 2027"
         title={
           <>
@@ -114,11 +133,12 @@ export function StoryPage() {
         text="Four colourways to start. Each set is a modest one-piece with matching shorts that go over the top."
         action={
           <Button asChild>
-            <TransitionLink to="/sets">shop the sets</TransitionLink>
+            <TransitionLink to="/sets">
+              <Roll>shop the sets</Roll>
+            </TransitionLink>
           </Button>
         }
-        image={poolside}
-        alt="A coral pink swim set folded on a white towel at the edge of a pool"
+        set={SETS[1]}
       />
     </div>
   )

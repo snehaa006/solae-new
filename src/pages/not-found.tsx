@@ -1,21 +1,23 @@
 import { isRouteErrorResponse, useRouteError } from 'react-router'
 import ladder from '@/assets/photos/ladder.webp'
 import { TransitionLink } from '@/app/transition'
-import { Button } from '@/components/ui/button'
+import { Button, Roll } from '@/components/ui/button'
 import { useDocumentTitle } from '@/hooks/use-document-title'
 
 function Lost({ label, title, text, cta }: { label: string; title: string; text: string; cta: string }) {
   return (
-    <section className="wrap lost">
-      <figure className="polaroid lost__photo">
+    <section className="wrap lost page">
+      <figure className="lost__photo">
         <img src={ladder} alt="A pool ladder leading into clear mint water" width={700} height={700} />
       </figure>
       <div className="lost__copy">
         <p className="eyebrow">{label}</p>
         <h1 className="display">{title}</h1>
-        <p>{text}</p>
+        <p className="lede">{text}</p>
         <Button asChild>
-          <TransitionLink to="/">{cta}</TransitionLink>
+          <TransitionLink to="/">
+            <Roll>{cta}</Roll>
+          </TransitionLink>
         </Button>
       </div>
     </section>

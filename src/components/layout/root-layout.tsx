@@ -1,6 +1,6 @@
-import { useEffect } from 'react'
 import { Outlet } from 'react-router'
-import { IntroProvider, useIntro } from '@/app/intro'
+import { BagProvider } from '@/app/bag'
+import { IntroProvider } from '@/app/intro'
 import { SmoothScrollProvider } from '@/app/smooth-scroll'
 import { TransitionProvider } from '@/app/transition'
 import { UIProvider } from '@/app/ui'
@@ -8,7 +8,7 @@ import { Sprite } from '@/components/brand/sprite'
 import { WaitlistDialog } from '@/components/sections/waitlist'
 import { Toaster } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
-import { fontsReady } from '@/lib/gsap'
+import { Intro } from './intro'
 import { MobileMenu } from './mobile-menu'
 import { ScrollManager } from './scroll-manager'
 import { BagSheet, SizeGuideSheet } from './sheets'
@@ -22,26 +22,16 @@ function skipToContent(e: React.MouseEvent) {
   main?.scrollIntoView()
 }
 
-/** No loader: the page shows as soon as the fonts are in */
-function Ready() {
-  const { markReady } = useIntro()
-  useEffect(() => {
-    let live = true
-    fontsReady.then(() => live && markReady())
-    return () => void (live = false)
-  }, [markReady])
-  return null
-}
-
 export function RootLayout() {
   return (
     <IntroProvider>
+      <BagProvider>
       <UIProvider>
         <SmoothScrollProvider>
           <TransitionProvider>
             <TooltipProvider delayDuration={150}>
               <Sprite />
-              <Ready />
+              <Intro />
               <a className="skip" href="#main" onClick={skipToContent}>
                 Skip to content
               </a>
@@ -61,6 +51,7 @@ export function RootLayout() {
           </TransitionProvider>
         </SmoothScrollProvider>
       </UIProvider>
+      </BagProvider>
     </IntroProvider>
   )
 }
