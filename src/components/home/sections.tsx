@@ -1,6 +1,5 @@
 import { useRef, useState } from 'react'
 import courtyard from '@/assets/photos/courtyard.webp'
-import gift from '@/assets/photos/gift.webp'
 import pouch from '@/assets/photos/pouch.webp'
 import row from '@/assets/photos/sets-row.webp'
 import water from '@/assets/photos/water.webp'
@@ -267,81 +266,6 @@ export function DetailsRow() {
           </figure>
         ))}
       </div>
-    </section>
-  )
-}
-
-const FLOATS = [
-  { src: hangTag, cls: 'named__f1', speed: -18 },
-  { src: wovenLabel, cls: 'named__f2', speed: 26 },
-  { src: swimPouch, cls: 'named__f3', speed: -30 },
-  { src: tissue, cls: 'named__f4', speed: 16 },
-]
-
-/** After AOI's "Beyond AOI": words in the middle of the berry, the little things drifting around them */
-export function Named() {
-  const ref = useRef<HTMLElement>(null)
-  useGSAP(
-    () => {
-      if (reduceMotion) return
-      const q = gsap.utils.selector(ref)
-      FLOATS.forEach((f) =>
-        gsap.fromTo(
-          q('.' + f.cls),
-          { yPercent: -f.speed, rotate: -f.speed / 4 },
-          { yPercent: f.speed, rotate: f.speed / 4, ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top bottom', end: 'bottom top', scrub: true } },
-        ),
-      )
-    },
-    { scope: ref },
-  )
-  return (
-    <section className="named" ref={ref} aria-labelledby="named-title">
-      {FLOATS.map((f) => (
-        <img key={f.cls} className={cn('named__float', f.cls)} src={f.src} alt="" loading="lazy" decoding="async" />
-      ))}
-      <div className="named__copy" data-reveal>
-        <h2 className="caps-h" id="named-title">
-          Named for the sun
-        </h2>
-        <p className="named__sub">Solae comes from soleil, the French word for sun.</p>
-        <p className="copy">
-          Bright, free and entirely your own. Sunny colours, a little sparkle and room to move, for teen girls who
-          want coverage and style in one.
-        </p>
-        <TransitionLink to="/sets" className="pill pill--light">
-          Meet the sets
-        </TransitionLink>
-      </div>
-    </section>
-  )
-}
-
-/** After AOI's "The art of gifting": words on the left, one picture on the right */
-export function Pouch() {
-  return (
-    <section className="wrap gifting" aria-labelledby="gifting-title">
-      <div className="gifting__copy" data-reveal>
-        <h2 className="caps-h" id="gifting-title">
-          Ready for the beach bag
-        </h2>
-        <p className="copy">
-          Each set comes folded in printed tissue with a hang tag and its own Solae swim pouch. Take it to the pool and
-          back, and keep the two pieces together all summer.
-        </p>
-        <TransitionLink to="/sets" className="pill">
-          Shop the sets
-        </TransitionLink>
-      </div>
-      <figure className="gifting__media" data-reveal>
-        <img
-          src={gift}
-          alt="An apricot set folded on blush tissue in a cream box, with a kraft hang tag and a berry swim pouch"
-          loading="lazy"
-          decoding="async"
-          data-zoom
-        />
-      </figure>
     </section>
   )
 }

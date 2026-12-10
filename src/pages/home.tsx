@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import coast from '@/assets/photos/coast.webp'
-import { CollectionRow, DetailsRow, Editorial, Feature, Named, Pouch, Still, Strip } from '@/components/home/sections'
+import { CollectionRow, DetailsRow, Editorial, Feature, Still, Strip } from '@/components/home/sections'
 import { Handwritten, Timeline } from '@/components/home/story-sections'
 import { SplitHero } from '@/components/home/split-hero'
 import { LogoBand, Notify } from '@/components/sections/closing'
@@ -23,8 +23,6 @@ export function HomePage() {
       <Still />
       <DetailsRow />
       <Timeline />
-      <Named />
-      <Pouch />
       <LogoBand
         src={coast}
         alt="A calm turquoise shore at golden hour, a white cabana and two loungers with berry and coral towels"
