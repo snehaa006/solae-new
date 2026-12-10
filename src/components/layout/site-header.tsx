@@ -46,7 +46,9 @@ export function SiteHeader() {
       if (!el) return
       if (!over || !over.isConnected) over = document.querySelector<HTMLElement>('[data-nav-over]')
       const y = window.scrollY
-      const isOver = !!over && y < over.offsetTop + over.offsetHeight - el.offsetHeight
+      const foot = document.getElementById('footer')
+      const onFoot = !!foot && foot.getBoundingClientRect().top < el.offsetHeight / 2
+      const isOver = onFoot || (!!over && y < over.offsetTop + over.offsetHeight - el.offsetHeight)
       el.classList.toggle('is-over', isOver)
       el.classList.toggle('is-stuck', !isOver && y > 4)
     }

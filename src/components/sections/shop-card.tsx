@@ -6,7 +6,7 @@ import { useAddToBag } from '@/components/sections/product-card'
 import { formatPrice, SIZES, type SwimSet } from '@/data/sets'
 import { cn } from '@/lib/utils'
 
-type Props = { set: SwimSet; eager?: boolean; dim?: boolean }
+type Props = { set: SwimSet; eager?: boolean; dim?: boolean; swap?: boolean }
 
 /**
  * A set as Almada shows a piece: a tall picture on a quiet ground and a
@@ -14,8 +14,10 @@ type Props = { set: SwimSet; eager?: boolean; dim?: boolean }
  * what is in the set, and the price on a line of its own. Pointing at it zooms the picture slowly, brings in arrows to page
  * through the pictures, a "Quick view" bar along the foot of the picture, and
  * the sizes in place of the name: a size goes straight into the bag.
+ * With `swap` (after Cocoon) pointing at it fades quickly to the second
+ * picture instead, with no zoom and no arrows.
  */
-export function ShopCard({ set, eager, dim }: Props) {
+export function ShopCard({ set, eager, dim, swap }: Props) {
   const { openQuick } = useUI()
   const addToBag = useAddToBag()
   const pics = [set.photo, set.scene, ...(set.detail ? [set.detail] : [])]
@@ -24,7 +26,11 @@ export function ShopCard({ set, eager, dim }: Props) {
   const step = (d: number) => setI((n) => (n + d + pics.length) % pics.length)
 
   return (
-    <li className={cn('scard', dim && 'is-dim')} onMouseLeave={() => setI(0)}>
+    <li
+      className={cn('scard', swap && 'scard--swap', dim && 'is-dim')}
+      onMouseEnter={swap && pics.length > 1 ? () => setI(1) : undefined}
+      onMouseLeave={() => setI(0)}
+    >
       <div className="scard__media">
         <TransitionLink to={href} className="scard__link" tabIndex={-1} aria-hidden="true">
           {pics.map((p, k) => (
@@ -47,7 +53,7 @@ export function ShopCard({ set, eager, dim }: Props) {
           </span>
         </div>
 
-        {pics.length > 1 && (
+        {pics.length > 1 && !swap && (
           <>
             <button type="button" className="scard__arrow scard__arrow--prev" aria-label="Previous picture" onClick={() => step(-1)}>
               <ChevronLeft strokeWidth={1.3} />
@@ -94,16 +100,18 @@ export function ShopGrid({
   cols = 4,
   eager,
   dim,
+  swap,
 }: {
   sets: SwimSet[]
   cols?: 3 | 4 | 6
   eager?: boolean
   dim?: (s: SwimSet) => boolean
+  swap?: boolean
 }) {
   return (
     <ul className={cn('sgrid', `sgrid--${cols}`)}>
       {sets.map((s, i) => (
-        <ShopCard key={s.slug} set={s} eager={eager && i < cols} dim={dim?.(s)} />
+        <ShopCard key={s.slug} set={s} eager={eager && i < cols} dim={dim?.(s)} swap={swap} />
       ))}
     </ul>
   )

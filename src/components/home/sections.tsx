@@ -6,74 +6,8 @@ import swimPouch from '@/assets/img/swim-pouch.webp'
 import tissue from '@/assets/img/tissue.webp'
 import wovenLabel from '@/assets/img/woven-label.webp'
 import { TransitionLink } from '@/app/transition'
-import { ShopGrid } from '@/components/sections/shop-card'
-import { formatPrice, getSet, SETS } from '@/data/sets'
+import { getSet } from '@/data/sets'
 import { cn } from '@/lib/utils'
-
-const seafoam = getSet('seafoam')!
-const apricot = getSet('apricot')!
-
-/** After AOI's "Collectibles not collections": an italic line, colour tabs, then the sets */
-export function CollectionRow() {
-  const [colour, setColour] = useState<string | null>(null)
-  return (
-    <section className="wrap colrow" aria-labelledby="colrow-title">
-      <div className="colrow__head">
-        <h2 className="colrow__label" id="colrow-title">
-          Two pieces, one set.
-        </h2>
-        <div className="tabs" role="group" aria-label="Show a colour">
-          <button type="button" aria-pressed={!colour} onClick={() => setColour(null)}>
-            All
-          </button>
-          {SETS.map((s) => (
-            <button key={s.slug} type="button" aria-pressed={colour === s.slug} onClick={() => setColour(s.slug)}>
-              {s.name}
-            </button>
-          ))}
-        </div>
-      </div>
-      <ShopGrid sets={SETS} cols={4} dim={(s) => !!colour && s.slug !== colour} />
-    </section>
-  )
-}
-
-function Caption({ name, note }: { name: string; note: string }) {
-  return (
-    <figcaption className="cap">
-      <em>{name}</em>
-      <span>{note}</span>
-    </figcaption>
-  )
-}
-
-/** After AOI's "A new wave": two of the sets, staggered */
-export function Editorial() {
-  return (
-    <section className="wrap stag" aria-label="Two of the sets">
-      <figure className="stag__a" data-reveal>
-        <TransitionLink to="/sets/seafoam" className="edit__img" tabIndex={-1}>
-          <img src={seafoam.scene.src} alt={seafoam.scene.alt} loading="lazy" decoding="async" data-zoom />
-        </TransitionLink>
-        <Caption name="The seafoam set" note={formatPrice(seafoam.price)} />
-        <p className="copy">
-          A cool seafoam one-piece, paired with matching shorts in our berry crab, stingray and palm print. For clear
-          water.
-        </p>
-      </figure>
-      <figure className="stag__b" data-reveal>
-        <TransitionLink to="/sets/apricot" className="edit__img edit__img--sand" tabIndex={-1}>
-          <img src={apricot.photo.src} alt={apricot.photo.alt} loading="lazy" decoding="async" data-zoom />
-        </TransitionLink>
-        <Caption name="The apricot set" note={formatPrice(apricot.price)} />
-        <p className="copy">A sunny apricot one-piece with berry-printed shorts, for long afternoons.</p>
-        <TransitionLink to="/sets/apricot" className="pill">
-          Shop apricot
-        </TransitionLink>
-      </figure>
-    </section>
-  )
-}
 
 const STRIP = [
   ...['berry', 'coral-pink', 'seafoam', 'apricot'].map((slug) => {
