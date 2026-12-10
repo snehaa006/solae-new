@@ -4,7 +4,6 @@ import gift from '@/assets/photos/gift.webp'
 import pool from '@/assets/photos/pool.webp'
 import row from '@/assets/photos/sets-row.webp'
 import sewing from '@/assets/photos/sewing.webp'
-import shore from '@/assets/photos/shore.webp'
 import sketches from '@/assets/photos/sketches.webp'
 import umbrella from '@/assets/photos/umbrella.webp'
 import { TransitionLink } from '@/app/transition'
@@ -12,14 +11,23 @@ import { Sun } from '@/components/brand/sun'
 import { gsap, reduceMotion, ScrollTrigger, useGSAP } from '@/lib/gsap'
 import { cn } from '@/lib/utils'
 
-/** The word written across the picture. One word reads best; swap it here. */
-const WORD = 'Summer'
+/** Her name, written across her picture */
+const WORD = 'Ghalia'
 const SCRIPT_FONT = '400 200px Allison'
 
 /**
- * After John Hardy's "Handcrafted": a tall picture on the left and one word in
- * handwriting that writes itself across its edge, rising to the right, when
- * the section comes into view. A few small lines sit underneath on the right.
+ * Her portrait. Drop it in as src/assets/photos/ghalia.webp (or .jpg / .png)
+ * and it is picked up here; until then a sand frame holds its place.
+ */
+const PORTRAIT = Object.values(
+  import.meta.glob<string>('/src/assets/photos/ghalia.{webp,jpg,jpeg,png}', { eager: true, import: 'default' }),
+)[0]
+
+/**
+ * The founder, after John Hardy's "Handcrafted": her portrait on the left at
+ * the width of two product columns, her name in handwriting that writes itself
+ * across its edge, rising to the right, in step with the scroll (and unwrites
+ * on the way back up). A few small lines sit at its foot on the right.
  */
 export function Handwritten() {
   const ref = useRef<HTMLElement>(null)
@@ -52,82 +60,82 @@ export function Handwritten() {
       if (!box || !ref.current) return
       const q = gsap.utils.selector(ref)
       const ink = q('.hand__ink')
+      const full = box.w * 1.2
       if (reduceMotion) {
-        gsap.set(ink, { attr: { width: box.w * 1.2 } })
+        gsap.set(ink, { attr: { width: full } })
         return
       }
-      gsap.set(ink, { attr: { width: 0 } })
+      // the pen moves with the scroll: nothing while the portrait rises into view,
+      // the whole name by the time its top nears the top of the screen
       gsap.fromTo(
-        q('.hand__media img'),
-        { yPercent: -6, scale: 1.08 },
+        ink,
+        { attr: { width: 0 } },
         {
-          yPercent: 6,
-          scale: 1.08,
+          attr: { width: full },
           ease: 'none',
-          scrollTrigger: { trigger: ref.current, start: 'top bottom', end: 'bottom top', scrub: true },
+          scrollTrigger: { trigger: q('.hand__art')[0], start: 'top 70%', end: 'top 12%', scrub: 0.6 },
         },
       )
-      const tl = gsap.timeline({
-        paused: true,
-        defaults: { ease: 'none' },
-      })
-      tl.to(ink, { attr: { width: box.w * 1.2 }, duration: 2.1, ease: 'power1.inOut' }).fromTo(
-        q('.hand__copy > *'),
-        { opacity: 0, y: 18 },
-        { opacity: 1, y: 0, duration: 0.9, stagger: 0.1, ease: 'sol' },
-        0.9,
-      )
-      ScrollTrigger.create({ trigger: q('.hand__word')[0], start: 'top 78%', once: true, onEnter: () => tl.play() })
     },
     { scope: ref, dependencies: [box] },
   )
 
   const id = 'hand-ink'
   return (
-    <section className="hand" ref={ref} data-manual aria-labelledby="hand-title">
-      <figure className="hand__media">
-        <img src={shore} alt="A striped towel and a straw hat on the sand at the water's edge" loading="lazy" decoding="async" />
-      </figure>
+    <section className="hand wrap" ref={ref} data-manual aria-labelledby="hand-title">
+      <div className="hand__art">
+        <figure className={cn('hand__media', !PORTRAIT && 'hand__media--empty')}>
+          {PORTRAIT ? (
+            <img src={PORTRAIT} alt="Ghalia, the founder of Solae" loading="lazy" decoding="async" />
+          ) : (
+            <figcaption className="hand__hold">
+              <Sun className="hand__hold-sun" />
+              <span>Ghalia&rsquo;s portrait</span>
+            </figcaption>
+          )}
+        </figure>
+
+        <svg
+          ref={svg}
+          className="hand__word"
+          viewBox={box ? `${box.x} ${box.y} ${box.w} ${box.h}` : '0 -200 600 260'}
+          aria-hidden="true"
+        >
+          <defs>
+            <filter id={`${id}-soft`} filterUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000">
+              <feGaussianBlur stdDeviation="8" />
+            </filter>
+            <mask id={id} maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000">
+              {box && (
+                <rect
+                  className="hand__ink"
+                  x={box.x - box.w * 0.1}
+                  y={box.y - 40}
+                  width={0}
+                  height={box.h + 80}
+                  fill="#fff"
+                  filter={`url(#${id}-soft)`}
+                />
+              )}
+            </mask>
+          </defs>
+          <text x="0" y="0" mask={box ? `url(#${id})` : undefined} style={{ opacity: box ? 1 : 0 }}>
+            {WORD}
+          </text>
+        </svg>
+      </div>
 
       <h2 className="sr-only" id="hand-title">
-        {WORD}
+        Ghalia, founder of Solae
       </h2>
-      <svg
-        ref={svg}
-        className="hand__word"
-        viewBox={box ? `${box.x} ${box.y} ${box.w} ${box.h}` : '0 -200 700 260'}
-        aria-hidden="true"
-      >
-        <defs>
-          <filter id={`${id}-soft`} filterUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000">
-            <feGaussianBlur stdDeviation="10" />
-          </filter>
-          <mask id={id} maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000">
-            {box && (
-              <rect
-                className="hand__ink"
-                x={box.x - box.w * 0.1}
-                y={box.y - 40}
-                width={0}
-                height={box.h + 80}
-                fill="#fff"
-                filter={`url(#${id}-soft)`}
-              />
-            )}
-          </mask>
-        </defs>
-        <text x="0" y="0" mask={box ? `url(#${id})` : undefined} style={{ opacity: box ? 1 : 0 }}>
-          {WORD}
-        </text>
-      </svg>
-
       <div className="hand__copy">
         <p>
-          Sunny colours, a print of tiny crabs, stingrays and palms, and room to move. A one-piece and matching shorts
-          that go over the top, so nobody has to choose between coverage and style.
+          &ldquo;Every summer, I found myself pairing a one-piece with mismatched shorts and wishing there was something
+          better. So I decided to create it.&rdquo;
         </p>
-        <TransitionLink to="/sets" className="pill">
-          Shop the sets
+        <p className="hand__sign">Ghalia, founder</p>
+        <TransitionLink to="/story" className="tl__link hand__link">
+          Read her story
         </TransitionLink>
       </div>
     </section>
