@@ -1,127 +1,85 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import courtyard from '@/assets/photos/courtyard.webp'
 import gift from '@/assets/photos/gift.webp'
 import pool from '@/assets/photos/pool.webp'
 import row from '@/assets/photos/sets-row.webp'
 import sewing from '@/assets/photos/sewing.webp'
 import sketches from '@/assets/photos/sketches.webp'
+import towel from '@/assets/photos/towel.webp'
 import umbrella from '@/assets/photos/umbrella.webp'
 import { TransitionLink } from '@/app/transition'
 import { Sun } from '@/components/brand/sun'
+import { SCRIPT_STROKES, SCRIPT_VIEWBOX, SCRIPT_WORD } from '@/components/home/ghalia-script'
 import { gsap, reduceMotion, ScrollTrigger, useGSAP } from '@/lib/gsap'
 import { cn } from '@/lib/utils'
 
-/** Her name, written across her picture */
-const WORD = 'Ghalia'
-const SCRIPT_FONT = '400 200px Allison'
-
 /**
  * Her portrait. Drop it in as src/assets/photos/ghalia.webp (or .jpg / .png)
- * and it is picked up here; until then a sand frame holds its place.
+ * and it is picked up here; until then a summer still life stands in for it.
  */
 const PORTRAIT = Object.values(
   import.meta.glob<string>('/src/assets/photos/ghalia.{webp,jpg,jpeg,png}', { eager: true, import: 'default' }),
 )[0]
+const PICTURE = PORTRAIT
+  ? { src: PORTRAIT, alt: 'Ghalia, the founder of Solae' }
+  : { src: towel, alt: 'A striped towel, leather slides and a glass of water on warm stone at the edge of a pool, in palm shade' }
 
 /**
  * The founder, after John Hardy's "Handcrafted": her portrait on the left at
- * the width of two product columns, her name in handwriting that writes itself
- * across its edge, rising to the right, in step with the scroll (and unwrites
- * on the way back up). A few small lines sit at its foot on the right.
+ * the width of two product columns, and her name written across its edge,
+ * rising to the right. The name is drawn the way a hand writes it: the pen
+ * follows each stroke in order (the G, the h, the a, the l, the i, the a, then
+ * the dot), in step with the scroll, and lifts it off again on the way back up.
+ * A few small lines sit at its foot on the right.
  */
 export function Handwritten() {
   const ref = useRef<HTMLElement>(null)
-  const svg = useRef<SVGSVGElement>(null)
-  const [box, setBox] = useState<{ x: number; y: number; w: number; h: number } | null>(null)
 
-  // measure the word once the script face is in, so the ink can cover it exactly
   useGSAP(
     () => {
-      let live = true
-      const measure = () => {
-        const t = svg.current?.querySelector('text')
-        if (!t || !live) return
-        const b = t.getBBox()
-        const pad = b.height * 0.12
-        setBox({ x: b.x - pad, y: b.y - pad, w: b.width + pad * 2, h: b.height + pad * 2 })
+      const q = gsap.utils.selector(ref)
+      const pen = q<SVGPathElement>('.hand__pen path')
+      if (!pen.length) return
+      if (reduceMotion) {
+        gsap.set(pen, { drawSVG: '100%' })
+        return
       }
-      const fonts = document.fonts
-      if (fonts?.load) fonts.load(SCRIPT_FONT, WORD).then(measure, measure)
-      else measure()
-      return () => {
-        live = false
-      }
+      // one constant pen speed: each stroke takes as long as it is long, with a
+      // short lift between strokes. Nothing while the picture rises into view,
+      // the whole name by the time its top nears the top of the screen.
+      // A stroke stays hidden until the pen reaches it: a round nib leaves a
+      // dot even where nothing has been drawn yet.
+      gsap.set(pen, { drawSVG: '0%', visibility: 'hidden' })
+      const tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: { trigger: q('.hand__art')[0], start: 'top 70%', end: 'top 12%', scrub: 0.6 },
+      })
+      pen.forEach((p, i) => {
+        const at = i ? '+=0.05' : 0
+        tl.set(p, { visibility: 'visible' }, at).to(p, { drawSVG: '100%', duration: p.getTotalLength() / 100 }, '<')
+      })
     },
     { scope: ref },
   )
 
-  useGSAP(
-    () => {
-      if (!box || !ref.current) return
-      const q = gsap.utils.selector(ref)
-      const ink = q('.hand__ink')
-      const full = box.w * 1.2
-      if (reduceMotion) {
-        gsap.set(ink, { attr: { width: full } })
-        return
-      }
-      // the pen moves with the scroll: nothing while the portrait rises into view,
-      // the whole name by the time its top nears the top of the screen
-      gsap.fromTo(
-        ink,
-        { attr: { width: 0 } },
-        {
-          attr: { width: full },
-          ease: 'none',
-          scrollTrigger: { trigger: q('.hand__art')[0], start: 'top 70%', end: 'top 12%', scrub: 0.6 },
-        },
-      )
-    },
-    { scope: ref, dependencies: [box] },
-  )
-
-  const id = 'hand-ink'
   return (
     <section className="hand wrap" ref={ref} data-manual aria-labelledby="hand-title">
       <div className="hand__art">
-        <figure className={cn('hand__media', !PORTRAIT && 'hand__media--empty')}>
-          {PORTRAIT ? (
-            <img src={PORTRAIT} alt="Ghalia, the founder of Solae" loading="lazy" decoding="async" />
-          ) : (
-            <figcaption className="hand__hold">
-              <Sun className="hand__hold-sun" />
-              <span>Ghalia&rsquo;s portrait</span>
-            </figcaption>
-          )}
+        <figure className="hand__media">
+          <img src={PICTURE.src} alt={PICTURE.alt} loading="lazy" decoding="async" />
         </figure>
 
-        <svg
-          ref={svg}
-          className="hand__word"
-          viewBox={box ? `${box.x} ${box.y} ${box.w} ${box.h}` : '0 -200 600 260'}
-          aria-hidden="true"
-        >
+        <svg className="hand__word" viewBox={SCRIPT_VIEWBOX} aria-hidden="true">
           <defs>
-            <filter id={`${id}-soft`} filterUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000">
-              <feGaussianBlur stdDeviation="8" />
-            </filter>
-            <mask id={id} maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000">
-              {box && (
-                <rect
-                  className="hand__ink"
-                  x={box.x - box.w * 0.1}
-                  y={box.y - 40}
-                  width={0}
-                  height={box.h + 80}
-                  fill="#fff"
-                  filter={`url(#${id}-soft)`}
-                />
-              )}
+            <mask id="hand-ink" maskUnits="userSpaceOnUse" x="-31" y="-208" width="399" height="315">
+              <g className="hand__pen">
+                {SCRIPT_STROKES.map((s, i) => (
+                  <path key={i} d={s.d} strokeWidth={s.w} />
+                ))}
+              </g>
             </mask>
           </defs>
-          <text x="0" y="0" mask={box ? `url(#${id})` : undefined} style={{ opacity: box ? 1 : 0 }}>
-            {WORD}
-          </text>
+          <path d={SCRIPT_WORD} mask="url(#hand-ink)" />
         </svg>
       </div>
 
