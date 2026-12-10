@@ -5,13 +5,13 @@
 
    TYPE    Poppins in small spaced capitals for labels, headings and buttons;
            Lora for reading text and the odd italic line
-   COLOUR  porcelain page, berry ink; berry stands in for AOI's black
+   COLOUR  brand Cream page (#FAF2E3), berry ink; berry stands in for AOI's black
    MOTION  pictures part from the middle, scroll-held scenes, slow drifts
    ========================================================================== */
 
 @layer base {
   :root {
-    --bg: #FCF8F2;
+    --bg: #FAF2E3;          /* brand Cream, from the guidelines */
     --sand: #F4EADD;
     --ink: #6B1F4A;
     --ink-2: rgba(107, 31, 74, .76);
