@@ -10,9 +10,8 @@ type Props = { set: SwimSet; eager?: boolean; dim?: boolean }
 
 /**
  * A set as Almada shows a piece: a tall picture on a quiet ground and a
- * small tag in the corner. Below the picture, inside the same box (after John
- * Hardy), the name with what is in the set, and the price on a line of its
- * own. Pointing at it zooms the picture slowly, brings in arrows to page
+ * small tag in the corner. Below the picture (after John Hardy), the name with
+ * what is in the set, and the price on a line of its own. Pointing at it zooms the picture slowly, brings in arrows to page
  * through the pictures, a "Quick view" bar along the foot of the picture, and
  * the sizes in place of the name: a size goes straight into the bag.
  */

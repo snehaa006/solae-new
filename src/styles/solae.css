@@ -685,21 +685,20 @@ body:has(.atc) .footer { padding-bottom: var(--atc-h); }
     .scard__quick-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .scard__quick-icon { display: block; }
   }
-  /* the name and price sit in the card's own box, under the picture (after John Hardy) */
-  .scard { background: #F1ECE6; }
-  .scard__cap { position: relative; display: grid; align-content: start; gap: clamp(12px, 1.1vw, 18px); padding: clamp(16px, 1.5vw, 26px) clamp(16px, 1.6vw, 28px) clamp(20px, 1.9vw, 32px); }
+  /* under the picture, after John Hardy: the name with what is in the set, then the price on a line of its own */
+  .scard__cap { position: relative; display: grid; align-content: start; gap: clamp(10px, .9vw, 14px); padding-top: clamp(14px, 1.2vw, 20px); }
   .scard__name { min-width: 0; font: 400 clamp(13px, 1vw, 15.5px)/1.55 var(--font-sans); color: var(--ink-2); text-wrap: pretty; transition: opacity .25s; }
   .scard__name a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
   .scard__price { font: 400 clamp(13px, 1vw, 15.5px)/1.4 var(--font-sans); color: var(--ink-2); font-variant-numeric: tabular-nums; }
-  .scard__sizes { position: absolute; left: clamp(16px, 1.6vw, 28px); top: clamp(16px, 1.5vw, 26px); display: flex; flex-wrap: wrap; gap: clamp(10px, 1.1vw, 18px); opacity: 0; pointer-events: none; transition: opacity .25s; }
+  .scard__sizes { position: absolute; left: 0; top: clamp(14px, 1.2vw, 20px); display: flex; flex-wrap: wrap; gap: clamp(10px, 1.1vw, 18px); opacity: 0; pointer-events: none; transition: opacity .25s; }
   .scard__sizes button { padding: 0; font: 400 clamp(13px, 1vw, 15.5px)/1.55 var(--font-sans); color: var(--ink); }
   .scard__sizes button:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
   .scard__sizes:focus-within { opacity: 1; pointer-events: auto; }
   .scard__cap:has(.scard__sizes :focus-visible) .scard__name { opacity: 0; }
   .sgrid--6 .scard__name, .sgrid--6 .scard__price, .sgrid--6 .scard__sizes button { font-size: 12px; }
   .sgrid--6 .scard__sizes { gap: 8px; }
-  .sgrid--6 .scard__cap { gap: 8px; padding: 12px 12px 14px; }
-  .sgrid--6 .scard__sizes { left: 12px; top: 12px; }
+  .sgrid--6 .scard__cap { gap: 6px; padding-top: 10px; }
+  .sgrid--6 .scard__sizes { top: 10px; }
   .sgrid--6 .scard__quick { left: 8px; right: 8px; bottom: 8px; height: 32px; letter-spacing: .14em; }
   .colrow .sgrid { margin-top: 8px; }
 
@@ -795,8 +794,8 @@ body:has(.atc) .footer { padding-bottom: var(--atc-h); }
 @media (max-width: 860px) {
   .sgrid, .sgrid--3, .sgrid--6 { --cols: 2; gap: 34px 10px; }
   .scard__corner { left: 10px; top: 10px; }
-  .scard__cap { gap: 8px; padding: 12px 12px 16px; }
-  .scard__sizes { left: 12px; top: 12px; }
+  .scard__cap { gap: 6px; padding-top: 10px; }
+  .scard__sizes { top: 10px; }
   .hand { grid-template-columns: 1fr; }
   .hand__media { order: -1; aspect-ratio: 4 / 5; }
   .hand__panel { aspect-ratio: auto; justify-content: center; padding: clamp(56px, 14vw, 96px) var(--g); }
