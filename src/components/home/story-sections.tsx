@@ -236,6 +236,8 @@ export function Timeline() {
             paint(self.progress)
           },
           onUpdate: (self) => paint(self.progress),
+          // while the story is held, the navbar slides away so the frame is only the line and the steps
+          onToggle: (self) => document.documentElement.classList.toggle('nav-away', self.isActive),
         },
       })
       measure()
@@ -258,6 +260,7 @@ export function Timeline() {
         ro.disconnect()
         cancelAnimationFrame(raf)
         root.classList.remove('is-pinned')
+        document.documentElement.classList.remove('nav-away')
       }
     },
     { scope: ref },
@@ -265,18 +268,18 @@ export function Timeline() {
 
   return (
     <section className="tl" ref={ref} data-manual aria-labelledby="tl-title">
+      <div className="tl__head">
+        <p className="tl__kicker">
+          <em>Our story</em>
+        </p>
+        <h2 className="caps-h" id="tl-title">
+          From a sketch of the sun
+        </h2>
+        <TransitionLink to="/story" className="tl__link">
+          Read her story
+        </TransitionLink>
+      </div>
       <div className="tl__pin">
-        <div className="tl__head">
-          <p className="tl__kicker">
-            <em>Our story</em>
-          </p>
-          <h2 className="caps-h" id="tl-title">
-            From a sketch of the sun
-          </h2>
-          <TransitionLink to="/story" className="tl__link">
-            Read her story
-          </TransitionLink>
-        </div>
         <div className="tl__track">
           <div className="tl__line" aria-hidden="true">
             <span className="tl__fill" />
