@@ -77,7 +77,7 @@ export function QuickView({ set }: { set: SwimSet }) {
 
       <div className="qv__body">
         {set.tag && <p className="qv__tag">{set.tag}</p>}
-        <SheetTitle className="qv__title font-sans text-[21px] text-berry">The {set.name} set</SheetTitle>
+        <SheetTitle className="qv__title font-serif text-[25px] text-berry">The {set.name} set</SheetTitle>
         <SheetDescription className="sr-only">
           Quick view of the {set.name} set: choose a size and add it to your bag
         </SheetDescription>
