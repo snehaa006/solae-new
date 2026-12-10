@@ -9,5 +9,15 @@
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application"
+  },
+  "env": {
+    // Testing copy at solae-staging.<subdomain>.workers.dev: `npm run deploy:staging`
+    "staging": {
+      "name": "solae-staging",
+      "assets": {
+        "directory": "./dist",
+        "not_found_handling": "single-page-application"
+      }
+    }
   }
 }

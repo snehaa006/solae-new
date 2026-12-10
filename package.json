@@ -9,7 +9,8 @@
     "build:preview": "tsc -b && vite build --mode preview",
     "preview": "vite preview",
     "typecheck": "tsc -b",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "deploy:staging": "npm run build && wrangler deploy --env staging"
   },
   "dependencies": {
     "@fontsource/allison": "^5.3.1",

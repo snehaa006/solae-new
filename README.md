@@ -40,7 +40,8 @@ npm run dev            # local dev server
 npm run build          # production build in dist/ (browser routing)
 npm run build:preview  # static preview in dist-preview/ (hash routing, relative paths)
 npm run typecheck
-npm run deploy         # build and deploy to Cloudflare
+npm run deploy:staging # build and deploy the testing copy
+npm run deploy         # build and deploy the live site (from main only)
 ```
 
 Use `build:preview` for any host that serves from a subfolder or can't rewrite URLs.
@@ -48,12 +49,21 @@ It uses `#/` URLs, so it works from any folder.
 
 ## Deploying
 
-Live on Cloudflare (Workers static assets): https://solae.snehagupta.workers.dev
+Two Workers on Cloudflare (static assets), one config in `wrangler.jsonc`:
+
+| Site | URL | Deploys from |
+| --- | --- | --- |
+| Staging (testing) | https://solae-staging.snehagupta.workers.dev | the work branch, after every change |
+| Live | https://solae.snehagupta.workers.dev | `main`, once a change is checked on staging |
+
+The flow: build on a branch and `npm run deploy:staging`; check it on the
+staging URL; then merge to `main` and `npm run deploy` from `main`.
 
 `wrangler.jsonc` serves `dist/` and falls back to `index.html` for client routes,
-so clean URLs like `/sets/seafoam` work. To redeploy:
+so clean URLs like `/sets/seafoam` work. To deploy:
 
 ```bash
+CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... npm run deploy:staging
 CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... npm run deploy
 ```
 
