@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import courtyard from '@/assets/photos/courtyard.webp'
 import pouch from '@/assets/photos/pouch.webp'
 import row from '@/assets/photos/sets-row.webp'
@@ -9,7 +9,6 @@ import wovenLabel from '@/assets/img/woven-label.webp'
 import { TransitionLink } from '@/app/transition'
 import { ShopGrid } from '@/components/sections/shop-card'
 import { formatPrice, getSet, SETS } from '@/data/sets'
-import { gsap, reduceMotion, useGSAP } from '@/lib/gsap'
 import { cn } from '@/lib/utils'
 
 const berry = getSet('berry')!
@@ -37,64 +36,6 @@ export function CollectionRow() {
         </div>
       </div>
       <ShopGrid sets={SETS} cols={4} dim={(s) => !!colour && s.slug !== colour} />
-    </section>
-  )
-}
-
-/**
- * After AOI's black "Skirts" section: on berry, three pictures in a row; as
- * you scroll the first grows to fill the height and the words arrive.
- */
-export function Feature() {
-  const ref = useRef<HTMLElement>(null)
-  useGSAP(
-    () => {
-      if (reduceMotion) return
-      const q = gsap.utils.selector(ref)
-      const mm = gsap.matchMedia()
-      mm.add('(min-width: 861px)', () => {
-        gsap
-          .timeline({
-            scrollTrigger: { trigger: ref.current, start: 'top top', end: 'bottom bottom', scrub: 0.6 },
-            defaults: { ease: 'none' },
-          })
-          .fromTo(q('.feat__main'), { clipPath: 'inset(46% 34% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1 }, 0)
-          .fromTo(q('.feat__main img'), { scale: 1.3 }, { scale: 1, duration: 1 }, 0)
-          .fromTo(q('.feat__side figure'), { yPercent: 70 }, { yPercent: 0, duration: 1, stagger: 0.08 }, 0)
-          .fromTo(q('.feat__copy > *'), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.06 }, 0.62)
-      })
-      return () => mm.revert()
-    },
-    { scope: ref },
-  )
-
-  return (
-    <section className="feat" ref={ref} data-manual aria-labelledby="feat-title">
-      <div className="feat__stage">
-        <figure className="feat__main">
-          <img src={berry.scene.src} alt={berry.scene.alt} loading="lazy" decoding="async" />
-        </figure>
-        <div className="feat__side">
-          <figure>
-            <img src={berry.photo.src} alt={berry.photo.alt} loading="lazy" decoding="async" />
-          </figure>
-          <figure>
-            <img src={berry.detail!.src} alt={berry.detail!.alt} loading="lazy" decoding="async" />
-          </figure>
-          <div className="feat__copy">
-            <h2 className="caps-h" id="feat-title">
-              The berry set
-            </h2>
-            <p className="copy">
-              A deep berry one-piece with short sleeves and a longer line, paired with matching shorts in our apricot
-              crab, stingray and palm print. For golden evenings by the water.
-            </p>
-            <TransitionLink to="/sets/berry" className="pill pill--light">
-              Shop now
-            </TransitionLink>
-          </div>
-        </div>
-      </div>
     </section>
   )
 }
