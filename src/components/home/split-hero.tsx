@@ -4,9 +4,9 @@ import umbrella from '@/assets/photos/umbrella.webp'
 import { useIntro } from '@/app/intro'
 import { TransitionLink } from '@/app/transition'
 import { useUI } from '@/app/ui'
-import { Lockup } from '@/components/sections/closing'
 import { SETS, type Photo } from '@/data/sets'
 import { CustomEase, gsap, reduceMotion, ScrollTrigger, useGSAP } from '@/lib/gsap'
+import { LETTERS } from '@/lib/brand'
 
 type Pair = { a: Photo; b: Photo }
 
@@ -19,12 +19,43 @@ const PAIRS: Pair[] = [
   },
 ]
 
+/**
+ * The wordmark's own letters stood one above the other, after AOI's stacked
+ * logotype: each letter's box in the 1243×415 wordmark space, centred in a
+ * column as wide as the widest letter.
+ */
+const STACK_GAP = 46
+const STACK_W = 240
+const STACK = (() => {
+  const boxes = { S: [4, 17, 231, 395], O: [255, 13, 240, 399], L: [521, 12, 229, 393], A: [776, 14, 240, 397], E: [1042, 5, 198, 407] }
+  let y = 0
+  const letters = (['S', 'O', 'L', 'A', 'E'] as const).map((l) => {
+    const [bx, by, bw, bh] = boxes[l]
+    const t = `translate(${(STACK_W - bw) / 2 - bx} ${y - by})`
+    y += bh + STACK_GAP
+    return { l, t }
+  })
+  return { letters, h: y - STACK_GAP }
+})()
+
+function StackedWordmark({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox={`0 0 ${STACK_W} ${STACK.h}`} fill="currentColor" aria-hidden="true">
+      {STACK.letters.map(({ l, t }) => (
+        <g key={l} transform={t}>
+          <path className="sh__letter" d={LETTERS[l]} />
+        </g>
+      ))}
+    </svg>
+  )
+}
+
 const HOLD = 2.4 // seconds a pair stays still
 const MOVE = 1.5 // seconds the next pair takes to open
 
 /**
- * The opening, after AOI: two pictures side by side with the sun and
- * wordmark over the seam. Every few seconds a new pair opens out from the
+ * The opening, after AOI: two pictures side by side with the wordmark
+ * standing tall over the seam, its letters one above the other. Every few seconds a new pair opens out from the
  * middle, the left picture sweeping out to the left and the right one to the
  * right, pushing the old pair away. On a phone the halves stack, so the pair
  * opens up and down instead.
@@ -108,12 +139,11 @@ export function SplitHero() {
         intro
           .add(() => go(cur, true), 0)
           .fromTo(
-            q('.sh__mark .lockup__sun'),
-            { scale: 0.6, rotate: -60, opacity: 0 },
-            { scale: 1, rotate: 0, opacity: 1, duration: 1.8, ease: 'expo.out' },
+            q('.sh__letter'),
+            { y: 120, opacity: 0 },
+            { y: 0, opacity: 1, duration: 1.4, ease: 'expo.out', stagger: 0.09 },
             0.5,
           )
-          .fromTo(q('.sh__mark .lockup__word'), { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.4 }, 0.75)
           .fromTo(q('.sh__ui > *'), { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: 0.08 }, 1)
           .add(loop)
 
@@ -154,7 +184,7 @@ export function SplitHero() {
             ))}
           </div>
         ))}
-        <Lockup className="sh__mark lockup" />
+        <StackedWordmark className="sh__mark" />
 
         <div className="sh__ui">
           <TransitionLink to="/sets#colourways" className="sh__cat sh__cat--a">

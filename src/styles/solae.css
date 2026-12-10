@@ -149,7 +149,8 @@
   .sh__layer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .sh__stage::before { content: ""; position: absolute; inset: 0 0 auto; z-index: 3; height: 22%; background: linear-gradient(180deg, rgba(48, 14, 32, .36), rgba(48, 14, 32, 0)); pointer-events: none; }
   .sh__stage::after { content: ""; position: absolute; inset: auto 0 0; z-index: 3; height: 26%; background: linear-gradient(0deg, rgba(48, 14, 32, .34), rgba(48, 14, 32, 0)); pointer-events: none; }
-  .sh__mark { position: absolute; z-index: 5; left: 50%; top: 50%; width: clamp(190px, 21vw, 330px); translate: -50% -46%; filter: drop-shadow(0 10px 40px rgba(48, 14, 32, .25)); }
+  /* the wordmark stood upright over the seam, from under the navbar to just above the toggle */
+  .sh__mark { position: absolute; z-index: 5; left: 50%; top: 50%; height: min(66svh, 640px); width: auto; translate: -50% -50%; color: var(--cream); filter: drop-shadow(0 10px 40px rgba(48, 14, 32, .25)); pointer-events: none; }
   .sh__ui { position: absolute; z-index: 6; left: 0; right: 0; bottom: clamp(20px, 3.4vh, 36px); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; padding-inline: var(--g); }
   .sh__cat { display: inline-flex; align-items: center; gap: 10px; justify-self: start; font: 500 clamp(11px, .95vw, 14px)/1 var(--font-sans); letter-spacing: .24em; text-transform: uppercase; text-shadow: 0 1px 14px rgba(48, 14, 32, .35); }
   .sh__cat span { font-size: 1.4em; line-height: .6; transition: transform .4s var(--ease); }
@@ -547,7 +548,7 @@ body:has(.atc) .footer { padding-bottom: var(--atc-h); }
   .announce { font-size: 8.5px; letter-spacing: .16em; }
 
   .sh__stage { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
-  .sh__mark { width: clamp(150px, 42vw, 230px); translate: -50% -50%; }
+  .sh__mark { width: auto; height: min(52svh, 440px); translate: -50% -60%; }
   .sh__ui { top: 0; bottom: 0; grid-template-columns: 1fr; justify-items: center; align-content: end; padding-bottom: clamp(20px, 3.4vh, 36px); pointer-events: none; }
   .sh__ui > * { pointer-events: auto; }
   .sh__cat { position: absolute; right: var(--g); font-size: 11px; }
@@ -684,20 +685,21 @@ body:has(.atc) .footer { padding-bottom: var(--atc-h); }
     .scard__quick-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .scard__quick-icon { display: block; }
   }
-  .scard__cap { display: grid; gap: 5px; padding-top: 12px; }
-  .scard__row { position: relative; display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
-  .scard__name { min-width: 0; font: 400 clamp(12.5px, .95vw, 14px)/1.4 var(--font-sans); color: var(--ink); transition: opacity .25s; }
+  /* the name and price sit in the card's own box, under the picture (after John Hardy) */
+  .scard { background: #F1ECE6; }
+  .scard__cap { position: relative; display: grid; align-content: start; gap: clamp(12px, 1.1vw, 18px); padding: clamp(16px, 1.5vw, 26px) clamp(16px, 1.6vw, 28px) clamp(20px, 1.9vw, 32px); }
+  .scard__name { min-width: 0; font: 400 clamp(13px, 1vw, 15.5px)/1.55 var(--font-sans); color: var(--ink-2); text-wrap: pretty; transition: opacity .25s; }
   .scard__name a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-  .scard__price { flex: none; font: 400 clamp(12.5px, .95vw, 14px)/1.4 var(--font-sans); color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .scard__sub { font: 400 clamp(12px, .9vw, 13.5px)/1.4 var(--font-sans); color: var(--ink-3); }
-  .scard__sizes { position: absolute; left: 0; top: 0; display: flex; gap: clamp(10px, 1.1vw, 18px); opacity: 0; pointer-events: none; transition: opacity .25s; }
-  .scard__sizes button { padding: 0; font: 400 clamp(12.5px, .95vw, 14px)/1.4 var(--font-sans); color: var(--ink); }
+  .scard__price { font: 400 clamp(13px, 1vw, 15.5px)/1.4 var(--font-sans); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .scard__sizes { position: absolute; left: clamp(16px, 1.6vw, 28px); top: clamp(16px, 1.5vw, 26px); display: flex; flex-wrap: wrap; gap: clamp(10px, 1.1vw, 18px); opacity: 0; pointer-events: none; transition: opacity .25s; }
+  .scard__sizes button { padding: 0; font: 400 clamp(13px, 1vw, 15.5px)/1.55 var(--font-sans); color: var(--ink); }
   .scard__sizes button:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
   .scard__sizes:focus-within { opacity: 1; pointer-events: auto; }
-  .scard__row:has(.scard__sizes :focus-visible) .scard__name { opacity: 0; }
+  .scard__cap:has(.scard__sizes :focus-visible) .scard__name { opacity: 0; }
   .sgrid--6 .scard__name, .sgrid--6 .scard__price, .sgrid--6 .scard__sizes button { font-size: 12px; }
   .sgrid--6 .scard__sizes { gap: 8px; }
-  .sgrid--6 .scard__sub { font-size: 11.5px; }
+  .sgrid--6 .scard__cap { gap: 8px; padding: 12px 12px 14px; }
+  .sgrid--6 .scard__sizes { left: 12px; top: 12px; }
   .sgrid--6 .scard__quick { left: 8px; right: 8px; bottom: 8px; height: 32px; letter-spacing: .14em; }
   .colrow .sgrid { margin-top: 8px; }
 
@@ -750,18 +752,17 @@ body:has(.atc) .footer { padding-bottom: var(--atc-h); }
   /* ---------- the written word ---------- */
 
   /* ---------- story timeline ---------- */
-  /* founder: portrait two product columns wide, her name written across its edge */
-  .hand { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 20px; align-items: end; margin-top: var(--sec); }
-  .hand__art { position: relative; grid-column: 1 / span 5; }
-  .hand__media { position: relative; aspect-ratio: 432 / 500; overflow: hidden; background: var(--sand); }
-  .hand__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .hand__word { position: absolute; z-index: 2; left: 82%; bottom: 14%; width: 56%; height: auto; overflow: visible; rotate: -29deg; transform-origin: 0 100%; fill: var(--ink); pointer-events: none; }
-  /* the pen: round-nibbed strokes in a mask, drawn one after another */
+  /* founder, after Tilly Sveaas: a full-width box, her words on a quiet panel on the left, her picture on the right, both halves square */
+  .hand { display: grid; grid-template-columns: 1fr 1fr; margin-top: var(--sec); }
+  .hand__panel { display: flex; align-items: center; aspect-ratio: 1; background: var(--sand); }
+  .hand__text { width: 46%; min-width: 280px; margin-left: 27%; }
+  .hand__quote p { font: 400 clamp(16px, 1.2vw, 21px)/1.45 var(--font-serif); color: var(--ink); text-wrap: pretty; }
+  /* her name, signed under the quote: round-nibbed pen strokes in a mask, drawn one after another */
+  .hand__word { display: block; width: 74%; height: auto; margin: clamp(18px, 2vw, 34px) 0 0 -3%; overflow: visible; rotate: -7deg; fill: var(--ink); pointer-events: none; }
   .hand__pen path { fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; }
-  .hand__copy { grid-column: 7 / -1; justify-self: center; display: grid; justify-items: center; gap: 14px; max-width: 380px; margin-bottom: clamp(16px, 2.6vw, 44px); text-align: center; }
-  .hand__copy p { font: 400 clamp(13px, .95vw, 14.5px)/1.7 var(--font-sans); color: var(--ink-2); }
-  .hand__copy .hand__sign { font: italic 400 15px/1.2 var(--font-serif); color: var(--ink); }
-  .hand__copy .hand__link { margin: 6px 0 0; }
+  .hand__text .hand__link { display: inline-block; margin: clamp(22px, 2.4vw, 40px) 0 0; }
+  .hand__media { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--sand); }
+  .hand__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
   .tl { margin-top: var(--sec); }
   .tl__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 24px; padding-inline: var(--g); }
@@ -794,11 +795,12 @@ body:has(.atc) .footer { padding-bottom: var(--atc-h); }
 @media (max-width: 860px) {
   .sgrid, .sgrid--3, .sgrid--6 { --cols: 2; gap: 34px 10px; }
   .scard__corner { left: 10px; top: 10px; }
-  .scard__row { flex-direction: column; gap: 2px; }
-  .hand { grid-template-columns: 1fr; row-gap: clamp(64px, 16vw, 110px); }
-  .hand__art { grid-column: 1; width: 74%; }
-  .hand__word { left: 72%; bottom: 8%; width: 64%; }
-  .hand__copy { grid-column: 1; margin-bottom: 0; }
+  .scard__cap { gap: 8px; padding: 12px 12px 16px; }
+  .scard__sizes { left: 12px; top: 12px; }
+  .hand { grid-template-columns: 1fr; }
+  .hand__media { order: -1; aspect-ratio: 4 / 5; }
+  .hand__panel { aspect-ratio: auto; justify-content: center; padding: clamp(56px, 14vw, 96px) var(--g); }
+  .hand__text { width: min(100%, 420px); min-width: 0; margin: 0; }
   .tl__item { flex-basis: 84vw; }
   .tl__body { grid-template-columns: 46vw minmax(0, 1fr); gap: 16px; }
   .tl__text { font-size: 12.5px; }

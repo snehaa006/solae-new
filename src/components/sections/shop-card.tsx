@@ -9,12 +9,12 @@ import { cn } from '@/lib/utils'
 type Props = { set: SwimSet; eager?: boolean; dim?: boolean }
 
 /**
- * A set as Almada shows a piece: a tall picture on a quiet ground, a small
- * tag in the corner, the name on the left and the price on the right, and a
- * grey line underneath. Pointing at it zooms the picture slowly (after John
- * Hardy), brings in arrows to page through the pictures, a "Quick view" bar
- * along the foot of the picture, and the sizes in place of the name: a size
- * goes straight into the bag.
+ * A set as Almada shows a piece: a tall picture on a quiet ground and a
+ * small tag in the corner. Below the picture, inside the same box (after John
+ * Hardy), the name with what is in the set, and the price on a line of its
+ * own. Pointing at it zooms the picture slowly, brings in arrows to page
+ * through the pictures, a "Quick view" bar along the foot of the picture, and
+ * the sizes in place of the name: a size goes straight into the bag.
  */
 export function ShopCard({ set, eager, dim }: Props) {
   const { openQuick } = useUI()
@@ -71,22 +71,19 @@ export function ShopCard({ set, eager, dim }: Props) {
       </div>
 
       <div className="scard__cap">
-        <div className="scard__row">
-          <h3 className="scard__name">
-            <TransitionLink to={href}>The {set.name} set</TransitionLink>
-          </h3>
-          <div className="scard__sizes" role="group" aria-label={`Add the ${set.name} set to your bag in a size`}>
-            {SIZES.map((sz) => (
-              <button key={sz} type="button" aria-label={`Add size ${sz} to bag`} onClick={() => addToBag(set, sz)}>
-                {sz}
-              </button>
-            ))}
-          </div>
-          <p className="scard__price">{formatPrice(set.price)}</p>
+        <h3 className="scard__name">
+          <TransitionLink to={href}>
+            The {set.name} set, one-piece and {set.inkName.toLowerCase()} print shorts
+          </TransitionLink>
+        </h3>
+        <div className="scard__sizes" role="group" aria-label={`Add the ${set.name} set to your bag in a size`}>
+          {SIZES.map((sz) => (
+            <button key={sz} type="button" aria-label={`Add size ${sz} to bag`} onClick={() => addToBag(set, sz)}>
+              {sz}
+            </button>
+          ))}
         </div>
-        <p className="scard__sub">
-          {set.name}, with {set.inkName.toLowerCase()} print
-        </p>
+        <p className="scard__price">{formatPrice(set.price)}</p>
       </div>
     </li>
   )

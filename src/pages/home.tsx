@@ -17,9 +17,9 @@ export function HomePage() {
       <SplitHero />
       <CollectionRow />
       <Editorial />
-      <Handwritten />
       <Strip />
       <DetailsRow />
+      <Handwritten />
       <Timeline />
       <LogoBand
         src={coast}

@@ -25,12 +25,12 @@ const PICTURE = PORTRAIT
   : { src: towel, alt: 'A striped towel, leather slides and a glass of water on warm stone at the edge of a pool, in palm shade' }
 
 /**
- * The founder, after John Hardy's "Handcrafted": her portrait on the left at
- * the width of two product columns, and her name written across its edge,
- * rising to the right. The name is drawn the way a hand writes it: the pen
- * follows each stroke in order (the G, the h, the a, the l, the i, the a, then
- * the dot), in step with the scroll, and lifts it off again on the way back up.
- * A few small lines sit at its foot on the right.
+ * The founder, laid out after Tilly Sveaas: a box the full width of the page,
+ * her words on a quiet panel on the left and her picture filling the right
+ * half, both halves square. Under the quote her name is signed by hand: the
+ * pen follows each stroke in order (the G, the h, the a, the l, the i, the a,
+ * then the dot), in step with the scroll, and lifts it off again on the way
+ * back up.
  */
 export function Handwritten() {
   const ref = useRef<HTMLElement>(null)
@@ -45,14 +45,14 @@ export function Handwritten() {
         return
       }
       // one constant pen speed: each stroke takes as long as it is long, with a
-      // short lift between strokes. Nothing while the picture rises into view,
-      // the whole name by the time its top nears the top of the screen.
+      // short lift between strokes. The signing starts as the name comes up
+      // into view and is done by the time the box sits in the middle of the screen.
       // A stroke stays hidden until the pen reaches it: a round nib leaves a
       // dot even where nothing has been drawn yet.
       gsap.set(pen, { drawSVG: '0%', visibility: 'hidden' })
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
-        scrollTrigger: { trigger: q('.hand__art')[0], start: 'top 70%', end: 'top 12%', scrub: 0.6 },
+        scrollTrigger: { trigger: q('.hand__word')[0], start: 'top 94%', end: 'top 54%', scrub: 0.6 },
       })
       pen.forEach((p, i) => {
         const at = i ? '+=0.05' : 0
@@ -63,39 +63,41 @@ export function Handwritten() {
   )
 
   return (
-    <section className="hand wrap" ref={ref} data-manual aria-labelledby="hand-title">
-      <div className="hand__art">
-        <figure className="hand__media">
-          <img src={PICTURE.src} alt={PICTURE.alt} loading="lazy" decoding="async" />
-        </figure>
+    <section className="hand" ref={ref} data-manual aria-labelledby="hand-title">
+      <div className="hand__panel">
+        <div className="hand__text">
+          <h2 className="sr-only" id="hand-title">
+            Ghalia, founder of Solae
+          </h2>
+          <blockquote className="hand__quote">
+            <p>
+              &ldquo;Every summer, I found myself pairing a one-piece with mismatched shorts and wishing there was
+              something better. So I decided to create it.&rdquo;
+            </p>
+          </blockquote>
 
-        <svg className="hand__word" viewBox={SCRIPT_VIEWBOX} aria-hidden="true">
-          <defs>
-            <mask id="hand-ink" maskUnits="userSpaceOnUse" x="-31" y="-208" width="399" height="315">
-              <g className="hand__pen">
-                {SCRIPT_STROKES.map((s, i) => (
-                  <path key={i} d={s.d} strokeWidth={s.w} />
-                ))}
-              </g>
-            </mask>
-          </defs>
-          <path d={SCRIPT_WORD} mask="url(#hand-ink)" />
-        </svg>
+          <svg className="hand__word" viewBox={SCRIPT_VIEWBOX} aria-hidden="true">
+            <defs>
+              <mask id="hand-ink" maskUnits="userSpaceOnUse" x="-31" y="-208" width="399" height="315">
+                <g className="hand__pen">
+                  {SCRIPT_STROKES.map((s, i) => (
+                    <path key={i} d={s.d} strokeWidth={s.w} />
+                  ))}
+                </g>
+              </mask>
+            </defs>
+            <path d={SCRIPT_WORD} mask="url(#hand-ink)" />
+          </svg>
+
+          <TransitionLink to="/story" className="tl__link hand__link">
+            Discover our story
+          </TransitionLink>
+        </div>
       </div>
 
-      <h2 className="sr-only" id="hand-title">
-        Ghalia, founder of Solae
-      </h2>
-      <div className="hand__copy">
-        <p>
-          &ldquo;Every summer, I found myself pairing a one-piece with mismatched shorts and wishing there was something
-          better. So I decided to create it.&rdquo;
-        </p>
-        <p className="hand__sign">Ghalia, founder</p>
-        <TransitionLink to="/story" className="tl__link hand__link">
-          Read her story
-        </TransitionLink>
-      </div>
+      <figure className="hand__media">
+        <img src={PICTURE.src} alt={PICTURE.alt} loading="lazy" decoding="async" />
+      </figure>
     </section>
   )
 }
