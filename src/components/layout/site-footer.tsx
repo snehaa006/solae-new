@@ -1,13 +1,16 @@
 import { useRef } from 'react'
+import water from '@/assets/photos/water.webp'
 import { TransitionLink } from '@/app/transition'
 import { useUI } from '@/app/ui'
 import { INSTAGRAM } from '@/components/brand/logo'
+import { Lockup } from '@/components/sections/closing'
 import { CURRENCY, SETS } from '@/data/sets'
 import { gsap, reduceMotion, useGSAP } from '@/lib/gsap'
 
 /**
- * Footer after AOI: berry ground, three columns of small spaced capitals,
- * the brand line across the full width, and a quiet base row.
+ * Footer: the pool from above, the brand line and the sun lockup over it,
+ * then three columns of small spaced capitals and a quiet base row.
+ * As it rises into view the water settles and the sun turns into place.
  */
 export function SiteFooter() {
   const { openSheet } = useUI()
@@ -16,19 +19,32 @@ export function SiteFooter() {
   useGSAP(
     () => {
       if (reduceMotion) return
-      gsap.from('.footer__word > *', {
-        yPercent: 70,
-        opacity: 0,
-        duration: 1.5,
-        stagger: 0.08,
-        scrollTrigger: { trigger: '.footer__word', start: 'top 96%', once: true },
-      })
+      const q = gsap.utils.selector(ref)
+      gsap
+        .timeline({
+          scrollTrigger: { trigger: ref.current, start: 'top bottom', end: 'bottom bottom', scrub: 0.6 },
+          defaults: { ease: 'none' },
+        })
+        .fromTo(q('.footer__media img'), { scale: 1.25 }, { scale: 1, duration: 1 }, 0)
+        .fromTo(q('.lockup__sun'), { rotate: -90 }, { rotate: 0, duration: 1 }, 0)
+        .fromTo(q('.footer__lines'), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3 }, 0.35)
     },
     { scope: ref },
   )
 
   return (
     <footer className="footer" id="footer" ref={ref}>
+      <div className="footer__media" aria-hidden="true">
+        <img src={water} alt="" loading="lazy" decoding="async" />
+      </div>
+
+      <p className="footer__lines">
+        A swim label for teen girls across Saudi Arabia and the Gulf. Every set is two pieces made to be worn together,
+        designed for comfort and made for confidence.
+      </p>
+
+      <Lockup className="footer__lockup lockup" />
+
       <div className="footer__cols wrap">
         <div>
           <p className="footer__title">Collection 01</p>
@@ -75,10 +91,6 @@ export function SiteFooter() {
           </ul>
         </div>
       </div>
-
-      <p className="footer__word wrap" aria-label="Named for the sun">
-        <span>Named</span> <em>for</em> <span>the sun</span>
-      </p>
 
       <div className="footer__base wrap">
         <div className="footer__base-l">

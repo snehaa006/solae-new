@@ -2,13 +2,11 @@ import { useRef, useState } from 'react'
 import courtyard from '@/assets/photos/courtyard.webp'
 import pouch from '@/assets/photos/pouch.webp'
 import row from '@/assets/photos/sets-row.webp'
-import water from '@/assets/photos/water.webp'
 import hangTag from '@/assets/img/hang-tag.webp'
 import swimPouch from '@/assets/img/swim-pouch.webp'
 import tissue from '@/assets/img/tissue.webp'
 import wovenLabel from '@/assets/img/woven-label.webp'
 import { TransitionLink } from '@/app/transition'
-import { Lockup } from '@/components/sections/closing'
 import { ShopGrid } from '@/components/sections/shop-card'
 import { formatPrice, getSet, SETS } from '@/data/sets'
 import { gsap, reduceMotion, useGSAP } from '@/lib/gsap'
@@ -191,40 +189,6 @@ export function Strip() {
             <span className="strip__more">Explore</span>
           </TransitionLink>
         ))}
-      </div>
-    </section>
-  )
-}
-
-/** After AOI's held picture with the logo: the water stays while a few lines arrive over it */
-export function Still() {
-  const ref = useRef<HTMLElement>(null)
-  useGSAP(
-    () => {
-      if (reduceMotion) return
-      const q = gsap.utils.selector(ref)
-      gsap
-        .timeline({
-          scrollTrigger: { trigger: ref.current, start: 'top bottom', end: 'bottom bottom', scrub: 0.6 },
-          defaults: { ease: 'none' },
-        })
-        .fromTo(q('.still__media img'), { scale: 1.25 }, { scale: 1, duration: 1 }, 0)
-        .fromTo(q('.still .lockup__sun'), { rotate: -90 }, { rotate: 0, duration: 1 }, 0)
-        .fromTo(q('.still__lines'), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3 }, 0.62)
-    },
-    { scope: ref },
-  )
-  return (
-    <section className="still" ref={ref} data-manual aria-label="Solae">
-      <div className="still__stage">
-        <div className="still__media">
-          <img src={water} alt="Looking down into clear turquoise pool water, sun rippling over the tiles and a palm shadow" loading="lazy" decoding="async" />
-        </div>
-        <p className="still__lines">
-          A swim label for teen girls across Saudi Arabia and the Gulf. Every set is two pieces made to be worn
-          together, designed for comfort and made for confidence.
-        </p>
-        <Lockup className="still__lockup lockup" />
       </div>
     </section>
   )

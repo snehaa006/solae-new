@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import coast from '@/assets/photos/coast.webp'
-import { CollectionRow, DetailsRow, Editorial, Feature, Still, Strip } from '@/components/home/sections'
+import { CollectionRow, DetailsRow, Editorial, Feature, Strip } from '@/components/home/sections'
 import { Handwritten, Timeline } from '@/components/home/story-sections'
 import { SplitHero } from '@/components/home/split-hero'
 import { LogoBand, Notify } from '@/components/sections/closing'
@@ -20,7 +20,6 @@ export function HomePage() {
       <Editorial />
       <Handwritten />
       <Strip />
-      <Still />
       <DetailsRow />
       <Timeline />
       <LogoBand
