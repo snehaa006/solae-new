@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import courtyard from '@/assets/photos/courtyard.webp'
 import pouch from '@/assets/photos/pouch.webp'
-import row from '@/assets/photos/sets-row.webp'
 import hangTag from '@/assets/img/hang-tag.webp'
 import swimPouch from '@/assets/img/swim-pouch.webp'
 import tissue from '@/assets/img/tissue.webp'
@@ -11,7 +10,6 @@ import { ShopGrid } from '@/components/sections/shop-card'
 import { formatPrice, getSet, SETS } from '@/data/sets'
 import { cn } from '@/lib/utils'
 
-const berry = getSet('berry')!
 const seafoam = getSet('seafoam')!
 const apricot = getSet('apricot')!
 
@@ -49,54 +47,31 @@ function Caption({ name, note }: { name: string; note: string }) {
   )
 }
 
-/** After AOI's "A new wave": a narrow column of words beside one wide picture, then two more, staggered */
+/** After AOI's "A new wave": two of the sets, staggered */
 export function Editorial() {
   return (
-    <>
-      <section className="wrap edit" aria-labelledby="edit-title">
-        <div className="edit__copy" data-reveal>
-          <h2 className="caps-h" id="edit-title">
-            First swim of summer
-          </h2>
-          <p className="copy">
-            Sunny colours and a little sparkle. Every Solae set pairs a modest one-piece with matching shorts that go
-            over the top, so you can jump in and stay out all day.
-          </p>
-          <TransitionLink to="/sets" className="pill">
-            Shop the sets
-          </TransitionLink>
-        </div>
-        <figure className="edit__wide" data-reveal>
-          <TransitionLink to="/sets" className="edit__img" tabIndex={-1}>
-            <img src={row} alt="The four sets folded in a row on linen: berry, coral pink, seafoam and apricot" loading="lazy" decoding="async" data-zoom />
-          </TransitionLink>
-          <Caption name="Collection 01, in four colourways" note={`Berry, coral pink, seafoam, apricot · ${formatPrice(berry.price)}`} />
-        </figure>
-      </section>
-
-      <section className="wrap stag" aria-label="Two of the sets">
-        <figure className="stag__a" data-reveal>
-          <TransitionLink to="/sets/seafoam" className="edit__img" tabIndex={-1}>
-            <img src={seafoam.scene.src} alt={seafoam.scene.alt} loading="lazy" decoding="async" data-zoom />
-          </TransitionLink>
-          <Caption name="The seafoam set" note={formatPrice(seafoam.price)} />
-          <p className="copy">
-            A cool seafoam one-piece, paired with matching shorts in our berry crab, stingray and palm print. For clear
-            water.
-          </p>
-        </figure>
-        <figure className="stag__b" data-reveal>
-          <TransitionLink to="/sets/apricot" className="edit__img edit__img--sand" tabIndex={-1}>
-            <img src={apricot.photo.src} alt={apricot.photo.alt} loading="lazy" decoding="async" data-zoom />
-          </TransitionLink>
-          <Caption name="The apricot set" note={formatPrice(apricot.price)} />
-          <p className="copy">A sunny apricot one-piece with berry-printed shorts, for long afternoons.</p>
-          <TransitionLink to="/sets/apricot" className="pill">
-            Shop apricot
-          </TransitionLink>
-        </figure>
-      </section>
-    </>
+    <section className="wrap stag" aria-label="Two of the sets">
+      <figure className="stag__a" data-reveal>
+        <TransitionLink to="/sets/seafoam" className="edit__img" tabIndex={-1}>
+          <img src={seafoam.scene.src} alt={seafoam.scene.alt} loading="lazy" decoding="async" data-zoom />
+        </TransitionLink>
+        <Caption name="The seafoam set" note={formatPrice(seafoam.price)} />
+        <p className="copy">
+          A cool seafoam one-piece, paired with matching shorts in our berry crab, stingray and palm print. For clear
+          water.
+        </p>
+      </figure>
+      <figure className="stag__b" data-reveal>
+        <TransitionLink to="/sets/apricot" className="edit__img edit__img--sand" tabIndex={-1}>
+          <img src={apricot.photo.src} alt={apricot.photo.alt} loading="lazy" decoding="async" data-zoom />
+        </TransitionLink>
+        <Caption name="The apricot set" note={formatPrice(apricot.price)} />
+        <p className="copy">A sunny apricot one-piece with berry-printed shorts, for long afternoons.</p>
+        <TransitionLink to="/sets/apricot" className="pill">
+          Shop apricot
+        </TransitionLink>
+      </figure>
+    </section>
   )
 }
 

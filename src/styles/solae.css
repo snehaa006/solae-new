@@ -165,12 +165,9 @@
   .colrow__label { font: italic 400 clamp(18px, 1.4vw, 22px)/1.2 var(--font-serif); }
 
   /* ---------- first swim of summer ---------- */
-  .edit { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); align-items: start; gap: clamp(28px, 5vw, 100px); padding-top: var(--sec); }
-  .edit__copy { position: sticky; top: calc(var(--nav-h) + 48px); display: grid; justify-items: start; gap: 18px; max-width: 320px; }
   .edit__img { position: relative; display: block; overflow: hidden; background: var(--sand); }
   .edit__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.6s var(--ease); }
   .edit__img:hover img { transform: scale(1.03); }
-  .edit__wide .edit__img { aspect-ratio: 16 / 10; }
   .cap { display: flex; justify-content: space-between; gap: 20px; margin-top: 12px; font-size: 12px; }
   .cap em { font: italic 400 14px/1.4 var(--font-serif); }
   .cap span { font: 500 10px/1.6 var(--font-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); text-align: right; }
@@ -511,8 +508,6 @@ body:has(.atc) .footer { padding-bottom: var(--atc-h); }
   .cat-bar__row { grid-template-columns: 200px minmax(0, 1fr) 200px; }
   .cells { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cells--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .edit { grid-template-columns: 1fr; }
-  .edit__copy { position: static; }
   .drow { grid-template-columns: 1fr; padding-right: 0; }
   .pdp { grid-template-columns: minmax(300px, 42%) minmax(0, 1fr); }
   .atc__name { display: none; }
