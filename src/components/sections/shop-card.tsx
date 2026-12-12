@@ -14,8 +14,8 @@ type Props = { set: SwimSet; eager?: boolean; dim?: boolean; swap?: boolean }
  * what is in the set, and the price on a line of its own. Pointing at it zooms the picture slowly, brings in arrows to page
  * through the pictures, a "Quick view" bar along the foot of the picture, and
  * the sizes in place of the name: a size goes straight into the bag.
- * With `swap` (after Cocoon) pointing at it fades quickly to the second
- * picture instead, with no zoom and no arrows.
+ * With `swap` (after Cocoon) pointing at it only fades to the second
+ * picture (opacity, 0.3s): no zoom, no arrows, no quick-view bar, no sizes.
  */
 export function ShopCard({ set, eager, dim, swap }: Props) {
   const { openQuick } = useUI()
@@ -28,8 +28,7 @@ export function ShopCard({ set, eager, dim, swap }: Props) {
   return (
     <li
       className={cn('scard', swap && 'scard--swap', dim && 'is-dim')}
-      onMouseEnter={swap && pics.length > 1 ? () => setI(1) : undefined}
-      onMouseLeave={() => setI(0)}
+      onMouseLeave={swap ? undefined : () => setI(0)}
     >
       <div className="scard__media">
         <TransitionLink to={href} className="scard__link" tabIndex={-1} aria-hidden="true">
@@ -64,15 +63,17 @@ export function ShopCard({ set, eager, dim, swap }: Props) {
           </>
         )}
 
-        <button
-          type="button"
-          className="scard__quick"
-          aria-label={`Quick view: the ${set.name} set`}
-          onClick={() => openQuick(set.slug)}
-        >
-          <span className="scard__quick-text">Quick view</span>
-          <ShoppingBag className="scard__quick-icon" strokeWidth={1.4} aria-hidden="true" />
-        </button>
+        {!swap && (
+          <button
+            type="button"
+            className="scard__quick"
+            aria-label={`Quick view: the ${set.name} set`}
+            onClick={() => openQuick(set.slug)}
+          >
+            <span className="scard__quick-text">Quick view</span>
+            <ShoppingBag className="scard__quick-icon" strokeWidth={1.4} aria-hidden="true" />
+          </button>
+        )}
       </div>
 
       <div className="scard__cap">
@@ -81,13 +82,15 @@ export function ShopCard({ set, eager, dim, swap }: Props) {
             The {set.name} set, one-piece and {set.inkName.toLowerCase()} print shorts
           </TransitionLink>
         </h3>
-        <div className="scard__sizes" role="group" aria-label={`Add the ${set.name} set to your bag in a size`}>
-          {SIZES.map((sz) => (
-            <button key={sz} type="button" aria-label={`Add size ${sz} to bag`} onClick={() => addToBag(set, sz)}>
-              {sz}
-            </button>
-          ))}
-        </div>
+        {!swap && (
+          <div className="scard__sizes" role="group" aria-label={`Add the ${set.name} set to your bag in a size`}>
+            {SIZES.map((sz) => (
+              <button key={sz} type="button" aria-label={`Add size ${sz} to bag`} onClick={() => addToBag(set, sz)}>
+                {sz}
+              </button>
+            ))}
+          </div>
+        )}
         <p className="scard__price">{formatPrice(set.price)}</p>
       </div>
     </li>

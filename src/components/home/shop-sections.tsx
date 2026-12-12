@@ -1,19 +1,23 @@
-import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointerEvent } from 'react'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import gift from '@/assets/photos/gift.webp'
 import pool from '@/assets/photos/pool.webp'
 import shore from '@/assets/photos/shore.webp'
 import { TransitionLink } from '@/app/transition'
 import { ShopCard, ShopGrid } from '@/components/sections/shop-card'
 import { getSet, MORE_SETS, SETS } from '@/data/sets'
-import { clamp, gsap, reduceMotion, ScrollTrigger, useGSAP } from '@/lib/gsap'
+import { Line } from '@/components/ui/slide-line'
+import { gsap, reduceMotion, useGSAP } from '@/lib/gsap'
 import { cn } from '@/lib/utils'
 
 /* ==========================================================================
-   After Cocoon's home page: two collections up top (a big picture with the
-   title over it, beside two sets; the second one mirrored), every set below
-   in titled rows, then a sideways strip of reviews.
+   After Cocoon's home page (cocoonblanket.com), section by section, with its
+   motion taken from its own script: two collections up top (a big picture
+   with the title over it, beside two sets; the second one mirrored), every
+   set below in titled rows, then a sideways row of reviews.
    ========================================================================== */
+
+/** how far the collection pictures drift, as a share of their frame's height, each way */
+const PARALLAX = 0.15
 
 const FEATURES = [
   {
@@ -38,19 +42,54 @@ const FEATURES = [
   },
 ]
 
-/** Two collections: a square picture two columns wide, its title and a button over it, two sets beside it */
+/**
+ * Two collections, as Cocoon's "Best sellers" and "New arrivals": a picture
+ * two columns wide with the title over it bottom left, a line of copy and an
+ * outlined button bottom right, and two sets beside it (the second block
+ * mirrored). The picture sits in a layer 30% taller than its frame and drifts
+ * through it as the page scrolls (desktop only, as on Cocoon).
+ */
 export function Features() {
+  const ref = useRef<HTMLElement>(null)
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia()
+      mm.add('(min-width: 48rem) and (prefers-reduced-motion: no-preference)', () => {
+        gsap.utils.toArray<HTMLElement>('.feat__par', ref.current).forEach((layer) => {
+          const box = layer.closest<HTMLElement>('.feat__hero')!
+          gsap.fromTo(
+            layer,
+            { y: () => -PARALLAX * box.offsetHeight },
+            {
+              y: () => PARALLAX * box.offsetHeight,
+              ease: 'none',
+              scrollTrigger: { trigger: box, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true },
+            },
+          )
+        })
+      })
+      return () => mm.revert()
+    },
+    { scope: ref },
+  )
+
   return (
-    <section className="feat" aria-label="Two pairs of sets">
+    <section className="feat" ref={ref} aria-label="Two pairs of sets">
       {FEATURES.map((f, n) => (
         <div key={f.id} className={cn('feat__row', n % 2 === 1 && 'feat__row--flip')}>
           <div className="feat__hero">
-            <img src={f.src} alt={f.alt} loading="lazy" decoding="async" style={{ objectPosition: f.pos }} />
+            <div className="feat__media">
+              <div className="feat__par">
+                <img src={f.src} alt={f.alt} loading="lazy" decoding="async" style={{ objectPosition: f.pos }} />
+              </div>
+            </div>
+            <div className="feat__shade" aria-hidden="true" />
             <div className="feat__over">
               <h2 className="feat__title">{f.title}</h2>
               <div className="feat__side">
                 <p>{f.copy}</p>
-                <TransitionLink to="/sets" className="feat__btn">
+                <TransitionLink to="/sets" className="obtn obtn--light">
                   {f.cta}
                 </TransitionLink>
               </div>
@@ -80,8 +119,9 @@ export function AllSets() {
         <div key={g.id} className="allsets__group" role="group" aria-labelledby={`grp-${g.id}`}>
           <div className="allsets__head">
             <h2 id={`grp-${g.id}`}>{g.title}</h2>
-            <TransitionLink to="/sets" className="ulink">
+            <TransitionLink to="/sets" className="slink">
               Shop all
+              <Line />
             </TransitionLink>
           </div>
           <ShopGrid sets={g.sets} cols={4} swap />
@@ -119,167 +159,207 @@ const TILES: Tile[] = PHOTOS.flatMap((p, i) => [
   { kind: 'quote' as const, ...SAMPLE_QUOTES[i] },
 ])
 
+/** Cocoon's arrow: a line with a chevron head (the "previous" one is mirrored in CSS) */
+function Arrow() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  )
+}
+
 /**
- * After Cocoon's "Something for everyone": a heading with two arrows, then
- * photo and quote cards side by side running off the right edge. The arrows
- * (or a drag) move it a card at a time; the cards fade in one by one.
+ * Cocoon's "Something for everyone": a heading with two arrows, then photo
+ * and quote cards in a row that runs off the right edge. It is a real
+ * sideways scroller with snap points, so a trackpad or a finger moves it
+ * natively. The arrows scroll it one card at a time; with a mouse it can be
+ * dragged, and on release it settles on the nearest card (0.4s, power4.out).
+ * The cards slide in 2.5rem from the right and fade up, one after another,
+ * when the section comes into view.
  */
 export function Reviews() {
   const ref = useRef<HTMLElement>(null)
   const track = useRef<HTMLUListElement>(null)
-  const x = useRef(0)
-  const [ends, setEnds] = useState({ start: true, end: false })
+  const [ends, setEnds] = useState({ prev: true, next: false })
+  const [still, setStill] = useState(false)
 
-  const bounds = useCallback(() => {
+  // one card and the gap after it
+  const step = useCallback(() => {
     const t = track.current
-    if (!t) return { min: 0, step: 1 }
-    const cards = t.children
-    const step = cards.length > 1 ? (cards[1] as HTMLElement).offsetLeft - (cards[0] as HTMLElement).offsetLeft : 1
-    const min = Math.min(0, t.parentElement!.clientWidth - t.offsetWidth)
-    return { min, step }
+    const first = t?.firstElementChild as HTMLElement | null
+    if (!t || !first) return 0
+    const gap = parseFloat(getComputedStyle(t).columnGap)
+    return first.offsetWidth + (Number.isNaN(gap) ? 0 : gap)
   }, [])
 
-  const show = useCallback((to: number, instant = false) => {
-    x.current = to
-    setEnds({ start: to > -2, end: to < bounds().min + 2 })
-    gsap.to(track.current, { x: to, duration: instant || reduceMotion ? 0 : 0.9, ease: 'power3.out', overwrite: true })
-  }, [bounds])
-
-  // a card at a time, the last stop being flush with the right edge
   const go = (dir: number) => {
-    const { min, step } = bounds()
-    const at = Math.round(-x.current / step)
-    show(clamp(-(at + dir) * step, min, 0))
+    track.current?.scrollBy({ left: dir * step(), behavior: reduceMotion ? 'auto' : 'smooth' })
   }
 
   useEffect(() => {
-    const onResize = () => {
-      const { min, step } = bounds()
-      show(clamp(-Math.round(-x.current / step) * step, min, 0), true)
-    }
-    window.addEventListener('resize', onResize)
-    return () => window.removeEventListener('resize', onResize)
-  }, [bounds, show])
+    const t = track.current
+    if (!t) return
 
-  // a sideways swipe on a trackpad slides it too, then it settles on a card
-  useEffect(() => {
-    const view = track.current?.parentElement
-    if (!view) return
-    let settle = 0
-    const onWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return
+    const update = () => {
+      const max = t.scrollWidth - t.clientWidth
+      setEnds({ prev: t.scrollLeft <= 1, next: t.scrollLeft >= max - 1 })
+    }
+    const measure = () => {
+      const none = t.scrollWidth - t.clientWidth <= 1
+      setStill(none)
+      if (none) setEnds({ prev: false, next: false })
+      else update()
+    }
+
+    // drag with a mouse (touch scrolls natively)
+    let dragging = false
+    let moved = false
+    let suppress = false
+    let startX = 0
+    let lastX = 0
+    let settle: gsap.core.Tween | null = null
+
+    const snap = () => {
+      const s = step()
+      if (s <= 0) return void t.classList.remove('is-dragging')
+      const to = Math.round(t.scrollLeft / s) * s
+      if (reduceMotion) {
+        t.scrollLeft = to
+        t.classList.remove('is-dragging')
+        return
+      }
+      const o = { x: t.scrollLeft }
+      settle = gsap.to(o, {
+        x: to,
+        duration: 0.4,
+        ease: 'power4.out',
+        onUpdate: () => void (t.scrollLeft = o.x),
+        onComplete: () => {
+          settle = null
+          t.classList.remove('is-dragging')
+        },
+      })
+    }
+    const onMove = (e: PointerEvent) => {
+      if (!dragging) return
+      const x = e.clientX
+      t.scrollLeft -= x - lastX
+      lastX = x
+      if (!moved && Math.abs(x - startX) > 4) {
+        moved = true
+        t.classList.add('is-dragging')
+        window.getSelection()?.removeAllRanges()
+      }
+      if (moved) e.preventDefault()
+    }
+    const onUp = () => {
+      if (!dragging) return
+      dragging = false
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerup', onUp)
+      window.removeEventListener('pointercancel', onUp)
+      if (moved) {
+        suppress = true
+        snap()
+      } else t.classList.remove('is-dragging')
+    }
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType === 'touch' || e.button > 0) return
+      settle?.kill()
+      settle = null
+      dragging = true
+      moved = false
+      suppress = false
+      startX = lastX = e.clientX
+      t.setPointerCapture?.(e.pointerId)
+      window.addEventListener('pointermove', onMove)
+      window.addEventListener('pointerup', onUp)
+      window.addEventListener('pointercancel', onUp)
+    }
+    // a drag that ends over a card is not a click on it
+    const onClick = (e: MouseEvent) => {
+      if (!suppress) return
+      suppress = false
       e.preventDefault()
-      e.stopPropagation() // keep the smooth page scroll out of it
-      const { min, step } = bounds()
-      x.current = clamp(x.current - e.deltaX, min, 0)
-      gsap.set(track.current, { x: x.current })
-      window.clearTimeout(settle)
-      settle = window.setTimeout(() => show(clamp(-Math.round(-x.current / step) * step, min, 0)), 160)
+      e.stopPropagation()
     }
-    view.addEventListener('wheel', onWheel, { passive: false })
-    return () => {
-      view.removeEventListener('wheel', onWheel)
-      window.clearTimeout(settle)
-    }
-  }, [bounds, show])
+    const onDragStart = (e: DragEvent) => e.preventDefault()
 
-  // drag with a pointer: follows the hand, resists past the ends, settles on a card
-  const drag = useRef<{ id: number; x0: number; from: number; moved: boolean; v: number; t: number; last: number } | null>(null)
-  const onDown = (e: RPointerEvent) => {
-    if (e.button !== 0) return
-    drag.current = { id: e.pointerId, x0: e.clientX, from: x.current, moved: false, v: 0, t: e.timeStamp, last: e.clientX }
-  }
-  const onMove = (e: RPointerEvent) => {
-    const d = drag.current
-    if (!d || d.id !== e.pointerId) return
-    const dx = e.clientX - d.x0
-    if (!d.moved && Math.abs(dx) < 6) return
-    if (!d.moved) {
-      d.moved = true
-      ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
+    t.addEventListener('scroll', update, { passive: true })
+    t.addEventListener('pointerdown', onDown)
+    t.addEventListener('click', onClick, true)
+    t.addEventListener('dragstart', onDragStart)
+    const ro = new ResizeObserver(measure)
+    ro.observe(t)
+    measure()
+    return () => {
+      t.removeEventListener('scroll', update)
+      t.removeEventListener('pointerdown', onDown)
+      t.removeEventListener('click', onClick, true)
+      t.removeEventListener('dragstart', onDragStart)
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerup', onUp)
+      window.removeEventListener('pointercancel', onUp)
+      settle?.kill()
+      ro.disconnect()
     }
-    const dt = Math.max(1, e.timeStamp - d.t)
-    d.v = (e.clientX - d.last) / dt
-    d.t = e.timeStamp
-    d.last = e.clientX
-    const { min } = bounds()
-    let to = d.from + dx
-    if (to > 0) to *= 0.35
-    if (to < min) to = min + (to - min) * 0.35
-    x.current = to
-    gsap.set(track.current, { x: to })
-  }
-  const onUp = () => {
-    const d = drag.current
-    drag.current = null
-    if (!d || !d.moved) return
-    const { min, step } = bounds()
-    const moved = x.current - d.from
-    let at = -x.current / step
-    // a flick or a firm pull moves on a card even if it did not cross half way
-    at = moved < -40 || d.v < -0.4 ? Math.ceil(at) : moved > 40 || d.v > 0.4 ? Math.floor(at) : Math.round(at)
-    show(clamp(-at * step, min, 0))
-  }
+  }, [step])
 
   useGSAP(
     () => {
-      setEnds({ start: true, end: bounds().min > -2 })
-      if (reduceMotion) return
-      const cards = gsap.utils.toArray<HTMLElement>('.rev__card', ref.current)
-      gsap.set(cards, { opacity: 0 })
-      ScrollTrigger.create({
-        trigger: track.current,
-        start: 'top 82%',
-        once: true,
-        onEnter: () => gsap.to(cards, { opacity: 1, duration: 0.8, stagger: 0.1, ease: 'power1.out' }),
+      const items = gsap.utils.toArray<HTMLElement>('.rev__item', ref.current)
+      if (reduceMotion) return void gsap.set(items, { autoAlpha: 1 })
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16
+      gsap.from(items, {
+        x: 2.5 * rem,
+        autoAlpha: 0,
+        duration: 0.8,
+        ease: 'sol',
+        stagger: 0.1,
+        scrollTrigger: { trigger: ref.current, start: 'top 85%', once: true },
       })
     },
     { scope: ref },
   )
 
   return (
-    <section className="rev" ref={ref} aria-labelledby="rev-title">
+    <section className={cn('rev', still && 'rev--static')} ref={ref} aria-labelledby="rev-title">
       <div className="rev__head">
         <h2 className="rev__title" id="rev-title">
           Something for every summer
         </h2>
-        <div className="rev__arrows">
-          <button type="button" aria-label="Previous reviews" disabled={ends.start} onClick={() => go(-1)}>
-            <ArrowLeft strokeWidth={1.4} />
+        <div className="rev__nav">
+          <button type="button" className="rev__arrow rev__arrow--prev" aria-label="Previous" disabled={ends.prev} onClick={() => go(-1)}>
+            <Arrow />
           </button>
-          <button type="button" aria-label="Next reviews" disabled={ends.end} onClick={() => go(1)}>
-            <ArrowRight strokeWidth={1.4} />
+          <button type="button" className="rev__arrow" aria-label="Next" disabled={ends.next} onClick={() => go(1)}>
+            <Arrow />
           </button>
         </div>
       </div>
-      <div
-        className="rev__view"
-        onPointerDown={onDown}
-        onPointerMove={onMove}
-        onPointerUp={onUp}
-        onPointerCancel={onUp}
-        onDragStart={(e) => e.preventDefault()}
-      >
-        <ul className="rev__track" ref={track}>
-          {TILES.map((t, i) =>
-            t.kind === 'photo' ? (
-              <li key={i} className="rev__card rev__card--photo">
-                <img src={t.src} alt={t.alt} loading="lazy" decoding="async" draggable={false} />
-              </li>
-            ) : (
-              <li key={i} className="rev__card rev__card--quote">
-                <blockquote>
-                  <p>“{t.quote}”</p>
-                </blockquote>
-                <p className="rev__who">
-                  <span>Sample review</span>
-                  <small>The {getSet(t.set)!.name.toLowerCase()} set</small>
-                </p>
-              </li>
-            ),
-          )}
-        </ul>
-      </div>
+      <ul className="rev__track" ref={track} data-lenis-prevent-horizontal>
+        {TILES.map((t, i) =>
+          t.kind === 'photo' ? (
+            <li key={i} className="rev__item rev__item--media">
+              <img src={t.src} alt={t.alt} loading="lazy" decoding="async" draggable={false} />
+            </li>
+          ) : (
+            <li key={i} className="rev__item rev__card">
+              <p className="rev__quote">
+                <span className="rev__qmark" aria-hidden="true">
+                  “
+                </span>
+                {t.quote}
+                <span aria-hidden="true">”</span>
+              </p>
+              <div className="rev__meta">
+                <p className="rev__name">Sample review</p>
+                <p className="rev__label">The {getSet(t.set)!.name.toLowerCase()} set</p>
+              </div>
+            </li>
+          ),
+        )}
+      </ul>
     </section>
   )
 }

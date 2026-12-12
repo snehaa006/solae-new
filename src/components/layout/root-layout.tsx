@@ -6,6 +6,7 @@ import { TransitionProvider } from '@/app/transition'
 import { UIProvider } from '@/app/ui'
 import { Sprite } from '@/components/brand/sprite'
 import { WaitlistDialog } from '@/components/sections/waitlist'
+import { SlideLines } from '@/components/ui/slide-line'
 import { Toaster } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { Intro } from './intro'
@@ -48,6 +49,7 @@ export function RootLayout() {
               <QuickViewSheet />
               <WaitlistDialog />
               <Toaster />
+              <SlideLines />
             </TooltipProvider>
           </TransitionProvider>
         </SmoothScrollProvider>
