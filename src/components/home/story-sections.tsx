@@ -10,18 +10,13 @@ import umbrella from '@/assets/photos/umbrella.webp'
 import { TransitionLink } from '@/app/transition'
 import { Sun } from '@/components/brand/sun'
 import { SCRIPT_STROKES, SCRIPT_VIEWBOX, SCRIPT_WORD } from '@/components/home/ghalia-script'
+import { GHALIA_PORTRAIT } from '@/data/ghalia'
 import { gsap, reduceMotion, ScrollTrigger, useGSAP } from '@/lib/gsap'
 import { cn } from '@/lib/utils'
 
-/**
- * Her portrait. Drop it in as src/assets/photos/ghalia.webp (or .jpg / .png)
- * and it is picked up here; until then a summer still life stands in for it.
- */
-const PORTRAIT = Object.values(
-  import.meta.glob<string>('/src/assets/photos/ghalia.{webp,jpg,jpeg,png}', { eager: true, import: 'default' }),
-)[0]
-const PICTURE = PORTRAIT
-  ? { src: PORTRAIT, alt: 'Ghalia, the founder of Solae' }
+/** Her portrait (see data/ghalia.ts); until it is in, a summer still life stands in for it */
+const PICTURE = GHALIA_PORTRAIT
+  ? { src: GHALIA_PORTRAIT, alt: 'Ghalia, the founder of Solae' }
   : { src: towel, alt: 'A striped towel, leather slides and a glass of water on warm stone at the edge of a pool, in palm shade' }
 
 /**

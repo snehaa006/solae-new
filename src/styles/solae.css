@@ -439,21 +439,34 @@
   /* ==========================================================================
      OUR STORY (after AOI's About page)
      ========================================================================== */
-  .about-intro { display: grid; justify-items: center; gap: 24px; padding-block: calc(var(--nav-h) + clamp(60px, 7vw, 110px)) clamp(54px, 6vw, 90px); text-align: center; }
-  .about-intro .copy { max-width: 62ch; }
-  .film { position: relative; height: 100svh; min-height: 520px; }
-  .film__media { position: absolute; inset: 0; overflow: hidden; }
-  .film__media img { width: 100%; height: 100%; object-fit: cover; }
-  .chapters { padding-top: var(--sec); }
-  .chapter { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 100px); padding-bottom: clamp(80px, 9vw, 150px); }
-  .chapter__side { position: relative; }
-  .chapter__pic { position: sticky; top: calc(var(--nav-h) + 60px); width: clamp(160px, 15vw, 250px); margin-inline: auto; aspect-ratio: 3 / 4; overflow: hidden; background: var(--sand); }
-  .chapter__pic img { width: 100%; height: 100%; object-fit: cover; }
-  .chapter__text { display: grid; justify-items: start; align-content: start; gap: 16px; max-width: 560px; font: 400 clamp(14px, 1vw, 15px)/1.8 var(--font-sans); color: var(--ink-2); }
-  .chapter__text h2 { margin-bottom: 6px; color: var(--ink); }
-  .chapter__text em { font-style: italic; }
-  .chapter__text b { font-weight: 500; color: var(--ink); }
-  .chapter__text .pill { margin-top: 12px; }
+  /* ---------- our story, after AOI's About page (see story.tsx) ---------- */
+  .about__intro { width: min(100% - 32px, 460px); margin: calc(var(--nav-h) + 80px) auto 48px; text-align: center; }
+  .about__title { margin-block: 16px; font: 400 24px/1.4 var(--font-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--ink); }
+  .about__lede, .gh__block p { font: 400 13px/1.6 var(--font-serif); color: var(--ink-2); }
+  .about__film { position: relative; height: 100vh; overflow: hidden; background: var(--sand); }
+  .about__film img { width: 100%; height: 100%; object-fit: cover; }
+  .gh { display: flex; align-items: stretch; gap: 32px; margin: 96px 0 48px; }
+  .gh__side { display: flex; flex: none; width: 40%; align-items: center; justify-content: center; }
+  .gh__pic { width: 267px; aspect-ratio: 2 / 3; overflow: hidden; background: var(--sand); }
+  .gh__pic img { width: 100%; height: 100%; object-fit: cover; }
+  .gh__text { display: flex; flex-direction: column; gap: 48px; width: 40%; }
+  .gh__head { margin-bottom: 16px; font: 400 20px/1.4 var(--font-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--ink); }
+  .gh__block p { margin-bottom: 16px; }
+  @media (max-width: 1023.98px) {
+    .about__title, .gh__head { font-size: 14px; }
+    .gh__head { margin-bottom: 24px; text-align: center; }
+  }
+  @media (max-width: 47.99rem) {
+    .about__intro { margin: calc(var(--nav-h) + 56px) auto 32px; }
+    .gh { flex-direction: column; gap: 0; margin: 0 0 32px; padding: 44px 16px 0; }
+    .gh__text { display: contents; }
+    .gh__block:first-child { order: 1; margin-bottom: 24px; }
+    .gh__side { order: 2; width: 100%; margin-bottom: 32px; }
+    .gh__pic { width: 100%; }
+    .gh__block:not(:first-child) { order: 3; }
+    .gh__block:nth-child(2) { margin-top: 64px; }
+    .gh__block:nth-child(n + 3) { margin-top: 40px; }
+  }
 
   /* ---------- 404 ---------- */
   .lost { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 6vw, 96px); min-height: calc(100svh - 140px); }
@@ -593,8 +606,6 @@
   .mini--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bagv__ctas { grid-template-columns: 1fr; }
 
-  .chapter { grid-template-columns: 1fr; gap: 22px; }
-  .chapter__pic { position: static; margin-inline: 0; width: 46vw; }
   .lost { grid-template-columns: 1fr; padding-bottom: 40px; }
   .lost__photo { width: min(70vw, 340px); justify-self: center; }
   .lost__copy { justify-items: center; text-align: center; }
