@@ -860,25 +860,25 @@
   .rev__label { font: var(--t-small); letter-spacing: .02em; color: var(--ink-3); }
 
   /* ---------- footer ---------- */
-  .foot { --fb: var(--ink); --fw: #FAF2E3; --fl: rgba(250, 242, 227, .72); --f-hi: rgba(255, 238, 247, .6); --f-lo: rgba(40, 6, 25, .6); position: relative; overflow: hidden; background: var(--fb); color: var(--fw); }
+  .foot { --fb: #FAF2E3; --fw: var(--ink); --fl: rgba(107, 31, 74, .62); --f-edge: rgba(107, 31, 74, .3); --f-hi: rgba(255, 255, 255, .95); --f-lo: rgba(107, 31, 74, .3); position: relative; overflow: hidden; background: var(--fb); color: var(--fw); }
   .foot__in { display: flex; flex-direction: column; min-height: 100svh; padding: max(4rem, calc(var(--nav-h) + 4px)) 1.5rem 1.5rem; font: var(--t-small); letter-spacing: .02em; }
   .foot__word { width: 100%; margin-bottom: 4rem; }
-  /* the raised wordmark: its face is the footer colour, lit along one edge in cream and shaded along the
-     other in deep berry; both follow the pointer, so the letters seem to turn towards it */
-  .foot__mark { --fsx: 0; --fsy: 3; display: block; width: 100%; filter: drop-shadow(calc(var(--fsx) * -1px) calc(var(--fsy) * -1px) .0625rem var(--f-lo)) drop-shadow(calc(var(--fsx) * 1px) calc(var(--fsy) * 1px) .0625rem var(--f-hi)) drop-shadow(0 0 .625rem rgba(255, 238, 247, .1)); will-change: filter; }
+  /* the raised wordmark: its face is the footer colour, lit white along one edge and shaded in soft berry
+     along the other; both follow the pointer, so the letters seem to turn towards it */
+  .foot__mark { --fsx: 0; --fsy: 3; display: block; width: 100%; filter: drop-shadow(calc(var(--fsx) * -1px) calc(var(--fsy) * -1px) .0625rem var(--f-lo)) drop-shadow(calc(var(--fsx) * 1px) calc(var(--fsy) * 1px) .0625rem var(--f-hi)) drop-shadow(0 0 .625rem rgba(107, 31, 74, .06)); will-change: filter; }
   .foot__mark svg { display: block; width: 100%; height: auto; max-height: max(8rem, calc(100svh - 25rem)); fill: var(--fb); }
   .foot__body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2rem; margin-bottom: auto; }
   .foot__news { grid-column: span 4; }
   .foot__label { margin-bottom: .5rem; color: var(--fl); }
   .foot__text { margin-bottom: 1.5rem; }
   .foot__form { display: flex; align-items: stretch; }
-  .foot__input { flex: 1 1 0; min-width: 0; height: 3.375rem; padding-inline: .75rem; border: 1px solid var(--fl); background: transparent; color: var(--fw); font: inherit; letter-spacing: inherit; outline: none; }
+  .foot__input { flex: 1 1 0; min-width: 0; height: 3.375rem; padding-inline: .75rem; border: 1px solid var(--f-edge); background: transparent; color: var(--fw); font: inherit; letter-spacing: inherit; outline: none; }
   .foot__input::placeholder { color: var(--fw); opacity: .5; }
   .foot__input:focus-visible { border-color: var(--fw); }
-  .foot__submit { flex: none; height: 3.375rem; padding-inline: 1.5rem; border: 1px solid var(--fl); border-left: 0; background: var(--fw); color: var(--fb); font: inherit; letter-spacing: inherit; white-space: nowrap; cursor: pointer; }
+  .foot__submit { flex: none; height: 3.375rem; padding-inline: 1.5rem; border: 1px solid var(--fw); border-left: 0; background: var(--fw); color: var(--fb); font: inherit; letter-spacing: inherit; white-space: nowrap; cursor: pointer; }
   .foot__msg { margin-top: .75rem; color: var(--fl); opacity: 0; transform: translateY(-.125rem); transition: opacity .3s ease, transform .3s ease; }
   .foot__msg:not(:empty) { opacity: 1; transform: none; }
-  .foot__msg.is-error { color: #F0C4B4; }
+  .foot__msg.is-error { color: #A3263C; }
   .foot__links { grid-column: 7 / span 6; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2rem; }
   .foot__col { grid-column: span 2; }
   .foot__col--phone { display: none; }
