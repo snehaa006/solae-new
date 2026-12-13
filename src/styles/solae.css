@@ -860,10 +860,12 @@
   .rev__label { font: var(--t-small); letter-spacing: .02em; color: var(--ink-3); }
 
   /* ---------- footer ---------- */
-  .foot { --fb: #141414; --fw: #F0F0F0; --fl: #CACACA; position: relative; overflow: hidden; background: var(--fb); color: var(--fw); }
+  .foot { --fb: var(--ink); --fw: #FAF2E3; --fl: rgba(250, 242, 227, .72); --f-hi: rgba(255, 238, 247, .6); --f-lo: rgba(40, 6, 25, .6); position: relative; overflow: hidden; background: var(--fb); color: var(--fw); }
   .foot__in { display: flex; flex-direction: column; min-height: 100svh; padding: max(4rem, calc(var(--nav-h) + 4px)) 1.5rem 1.5rem; font: var(--t-small); letter-spacing: .02em; }
   .foot__word { width: 100%; margin-bottom: 4rem; }
-  .foot__mark { --fsx: 0; --fsy: 3; display: block; width: 100%; filter: drop-shadow(calc(var(--fsx) * 1px) calc(var(--fsy) * 1px) .0625rem #F0F0F080) drop-shadow(0 0 .625rem #F0F0F01A); will-change: filter; }
+  /* the raised wordmark: its face is the footer colour, lit along one edge in cream and shaded along the
+     other in deep berry; both follow the pointer, so the letters seem to turn towards it */
+  .foot__mark { --fsx: 0; --fsy: 3; display: block; width: 100%; filter: drop-shadow(calc(var(--fsx) * -1px) calc(var(--fsy) * -1px) .0625rem var(--f-lo)) drop-shadow(calc(var(--fsx) * 1px) calc(var(--fsy) * 1px) .0625rem var(--f-hi)) drop-shadow(0 0 .625rem rgba(255, 238, 247, .1)); will-change: filter; }
   .foot__mark svg { display: block; width: 100%; height: auto; max-height: max(8rem, calc(100svh - 25rem)); fill: var(--fb); }
   .foot__body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2rem; margin-bottom: auto; }
   .foot__news { grid-column: span 4; }
