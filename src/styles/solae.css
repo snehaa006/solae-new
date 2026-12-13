@@ -101,6 +101,8 @@
   .nav.is-open { z-index: 61; color: var(--ink); }
   .nav__side { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; justify-items: start; }
   .nav__side--end { justify-items: end; }
+  /* two links a side, mirrored about the logo: the right pair takes the outer two columns */
+  .nav__side--end > :first-child { grid-column-start: 2; }
   .nav__item { display: flex; }
   .nav__a { display: inline-flex; align-items: center; justify-content: center; min-width: 104px; padding: 8px; font: 500 10.5px/1 var(--font-sans); letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; transition: color .15s var(--nav-ease); }
   .nav__a:hover, .nav__a[aria-expanded="true"] { color: var(--nav-hover); }
@@ -331,7 +333,6 @@
   .pdp__q { padding-block: 16px; font: 500 10.5px/1 var(--font-sans); letter-spacing: .2em; text-transform: uppercase; color: var(--ink); }
   .pdp__q:hover { text-decoration: none; }
   .pdp__a { padding-bottom: 16px; font: 400 13.5px/1.7 var(--font-sans); color: var(--ink-2); }
-  .pdp__guide { justify-self: start; font: 500 10.5px/1 var(--font-sans); letter-spacing: .2em; text-transform: uppercase; }
   .pdp__media { display: grid; }
   .pdp__panel { position: relative; display: grid; place-items: center; height: calc(100svh - var(--nav-h) - var(--atc-h)); min-height: 520px; background: var(--sand); }
   .pdp__panel img { height: 84%; width: auto; aspect-ratio: 4 / 5; object-fit: cover; box-shadow: 0 30px 60px -36px rgba(70, 20, 45, .45); }
@@ -371,6 +372,8 @@
   .atc__sizes button:hover { background: var(--sand); }
   .atc__sizes button[aria-pressed="true"] { position: relative; background: var(--ink); border-color: var(--ink); color: var(--cream); }
   .atc__sizes.is-nudge { animation: nudge .5s; }
+  .atc__guide { font: 500 10.5px/1 var(--font-sans); letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-2); transition: text-decoration-color .3s; }
+  .atc__guide:hover { text-decoration-color: currentColor; }
   @keyframes nudge { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
   .atc__add { display: flex; align-items: center; justify-content: space-between; height: 40px; padding-inline: 16px; background: var(--ink); color: var(--cream); font: 500 11px/1 var(--font-sans); letter-spacing: .18em; text-transform: uppercase; transition: background-color .3s; }
   .atc__add:hover { background: #82315F; }
@@ -487,6 +490,15 @@
 /* ---------- product page: room for the bar along the foot ---------- */
 
 /* ---------- responsive (unlayered so it beats utilities) ---------- */
+/* laptops: the size guide beside the sizes leaves the bar short of room, so the add button and the size label give a little */
+@media (max-width: 1440px) {
+  .atc { grid-template-columns: minmax(0, 1fr) auto auto auto minmax(220px, 280px); }
+  .atc__size .atc__label { min-width: 0; }
+}
+@media (max-width: 1260px) {
+  .atc { grid-template-columns: minmax(0, 1fr) auto auto minmax(220px, 280px); }
+  .atc__colour { display: none; }
+}
 @media (max-width: 1180px) {
   .nav__a { font-size: 9.5px; letter-spacing: .16em; }
   .atc { grid-template-columns: minmax(0, 1fr) auto auto minmax(220px, 280px); }
@@ -535,7 +547,7 @@
   .cat-filters__end { flex-basis: 100%; }
   .cat-sort { top: 92px; right: 20px; }
   .cat-body { padding: 18px 20px 110px; }
-  :root { --nav-h: 56px; --bar-h: 28px; --atc-h: 112px; }
+  :root { --nav-h: 56px; --bar-h: 28px; --atc-h: 126px; }
   .nav { padding-inline: 14px; }
   .nav__side { display: flex; justify-content: flex-start; }
   .nav__a { display: none; }
@@ -584,9 +596,10 @@
   .pairs__cell { border-top: 1px solid var(--line); }
 
   .atc { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; height: auto; min-height: var(--atc-h); gap: 8px; padding-block: 10px; }
-  .atc__size { grid-column: 1 / -1; }
-  .atc__size .atc__label { display: none; }
-  .atc__sizes { flex: 1; }
+  .atc__size { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+  .atc__size .atc__label { min-width: 0; text-align: left; font-size: 10px; color: var(--ink-3); }
+  .atc__sizes { grid-column: 1 / -1; grid-row: 2; }
+  .atc__guide { font-size: 10px; }
   .atc__sizes button { flex: 1; width: auto; }
   .qtybox { width: 112px; }
   .qtybox button { width: 34px; }

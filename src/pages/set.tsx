@@ -73,9 +73,10 @@ function ColourPairs({ current }: { current: string }) {
   )
 }
 
-/** Fixed bar along the foot of the page (after Acme Cups): name, colour, size, quantity, add */
+/** Fixed bar along the foot of the page (after Acme Cups): name, colour, size with its guide, quantity, add */
 function AddBar({ set }: { set: SwimSet }) {
   const addToBag = useAddToBag()
+  const { openSheet } = useUI()
   const [size, setSize] = useState<Size | null>(null)
   const [qty, setQty] = useState(1)
   const [nudge, setNudge] = useState(0)
@@ -114,6 +115,9 @@ function AddBar({ set }: { set: SwimSet }) {
             </button>
           ))}
         </div>
+        <button type="button" className="atc__guide" onClick={() => openSheet('size')}>
+          Size guide
+        </button>
       </div>
       <QtyBox value={qty} onChange={(n) => setQty(Math.max(1, Math.min(9, n)))} label="Quantity" />
       <button type="button" className="atc__add" onClick={add}>
@@ -190,9 +194,6 @@ export function SetPage() {
               </AccordionItem>
             ))}
           </Accordion>
-          <button type="button" className="pdp__guide" onClick={() => openSheet('size')}>
-            Size guide [+]
-          </button>
         </aside>
 
         <div className="pdp__media">

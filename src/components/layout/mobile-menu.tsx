@@ -40,7 +40,6 @@ export function MobileMenu() {
             Our story
           </TransitionLink>
           <div className="menu__small" style={i(3)}>
-            <button type="button" onClick={() => openSheet('size')}>Size guide</button>
             <button type="button" onClick={() => openSheet('bag')}>Bag ({count})</button>
             <button type="button" onClick={() => openSheet('waitlist')}>Join the waitlist</button>
           </div>

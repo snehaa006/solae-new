@@ -257,9 +257,6 @@ export function SiteHeader() {
       </nav>
       <Logo className="nav__logo" />
       <div className="nav__side nav__side--end">
-        <button type="button" className="nav__a" onClick={() => openSheet('size')}>
-          Size guide
-        </button>
         <button type="button" className="nav__a" onClick={() => openSheet('waitlist')}>
           Waitlist
         </button>
