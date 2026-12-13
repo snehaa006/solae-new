@@ -860,12 +860,13 @@
   .rev__label { font: var(--t-small); letter-spacing: .02em; color: var(--ink-3); }
 
   /* ---------- footer ---------- */
-  .foot { --fb: #FAF2E3; --fw: var(--ink); --fl: rgba(107, 31, 74, .62); --f-edge: rgba(107, 31, 74, .3); --f-hi: rgba(255, 255, 255, .95); --f-lo: rgba(107, 31, 74, .3); position: relative; overflow: hidden; background: var(--fb); color: var(--fw); }
+  .foot { --fb: #FFFFFF; --fw: var(--ink); --fl: rgba(107, 31, 74, .62); --f-edge: rgba(107, 31, 74, .3); --f-hi: rgba(255, 255, 255, .95); --f-lo: rgba(107, 31, 74, .3); position: relative; overflow: hidden; border-top: 1px solid var(--line); background: var(--fb); color: var(--fw); }
   .foot__in { display: flex; flex-direction: column; min-height: 100svh; padding: max(4rem, calc(var(--nav-h) + 4px)) 1.5rem 1.5rem; font: var(--t-small); letter-spacing: .02em; }
   .foot__word { width: 100%; margin-bottom: 4rem; }
-  /* the raised wordmark: its face is the footer colour, lit white along one edge and shaded in soft berry
-     along the other; both follow the pointer, so the letters seem to turn towards it */
-  .foot__mark { --fsx: 0; --fsy: 3; display: block; width: 100%; filter: drop-shadow(calc(var(--fsx) * -1px) calc(var(--fsy) * -1px) .0625rem var(--f-lo)) drop-shadow(calc(var(--fsx) * 1px) calc(var(--fsy) * 1px) .0625rem var(--f-hi)) drop-shadow(0 0 .625rem rgba(107, 31, 74, .06)); will-change: filter; }
+  /* the wordmark: white letters drawn in a berry outline, with a soft berry shade on the side away from
+     the pointer, so the letters seem to lift and turn towards it */
+  .foot__mark { --fsx: 0; --fsy: 3; display: block; width: 100%; filter: drop-shadow(calc(var(--fsx) * -1px) calc(var(--fsy) * -1px) .25rem rgba(107, 31, 74, .16)); will-change: filter; }
+  .foot__mark path { stroke: var(--ink); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
   .foot__mark svg { display: block; width: 100%; height: auto; max-height: max(8rem, calc(100svh - 25rem)); fill: var(--fb); }
   .foot__body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2rem; margin-bottom: auto; }
   .foot__news { grid-column: span 4; }
