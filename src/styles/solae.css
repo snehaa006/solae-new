@@ -166,17 +166,6 @@
 
   /* ---------- first swim of summer ---------- */
 
-  /* ---------- explore strip ---------- */
-  .strip-wrap { padding-top: var(--sec); }
-  .strip { display: flex; gap: 6px; height: clamp(420px, 46vw, 680px); padding-inline: 6px; }
-  .strip__item { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; transition: flex-grow .9s var(--ease); }
-  .strip__item.is-on { flex-grow: 2.4; }
-  .strip__media { position: relative; flex: 1; overflow: hidden; background: var(--sand); }
-  .strip__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
-  .strip__item.is-on .strip__media img { transform: scale(1.04); }
-  .strip__label { padding-inline: 2px; font: 500 11px/1 var(--font-sans); letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .strip__more { margin-top: -4px; padding-inline: 2px; font: 500 9px/1 var(--font-sans); letter-spacing: .22em; text-transform: uppercase; color: var(--ink-3); }
-
   /* ---------- in the box ---------- */
   .drow { display: grid; grid-template-columns: minmax(0, 3.4fr) minmax(0, 8.6fr); gap: clamp(28px, 4vw, 72px); padding: var(--sec) 0 0 var(--g); }
   .drow__copy { display: grid; justify-items: start; align-content: center; gap: 18px; max-width: 360px; }
@@ -523,10 +512,6 @@
 
 
 
-  .strip { height: auto; overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: var(--g); scrollbar-width: none; }
-  .strip::-webkit-scrollbar { display: none; }
-  .strip__item, .strip__item.is-on { flex: 0 0 64vw; scroll-snap-align: start; }
-  .strip__media { flex: none; aspect-ratio: 3 / 4; }
 
   .band__lockup { width: clamp(160px, 44vw, 240px); }
   .band__bar { flex-direction: column; align-items: flex-start; gap: 12px; padding-right: 0; }
@@ -709,6 +694,8 @@
   /* ---------- story timeline ---------- */
   /* founder, after Tilly Sveaas: a full-width box, her words on a quiet panel on the left, her picture on the right, both halves square */
   .hand { display: grid; grid-template-columns: 1fr 1fr; margin-top: var(--sec); }
+  /* straight after the held timeline, whose frame already leaves room below its steps */
+  .tl + .hand { margin-top: 0; }
   .hand__panel { display: flex; align-items: center; aspect-ratio: 1; background: var(--sand); }
   .hand__text { width: 46%; min-width: 280px; margin-left: 27%; }
   .hand__quote p { font: 400 clamp(16px, 1.2vw, 21px)/1.45 var(--font-serif); color: var(--ink); text-wrap: pretty; }
