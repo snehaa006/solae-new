@@ -251,9 +251,6 @@ export function SiteHeader() {
             <Chevron />
           </TransitionLink>
         </div>
-        <TransitionLink to="/sets#colourways" className="nav__a">
-          Colourways
-        </TransitionLink>
         <TransitionLink to="/story" className="nav__a" aria-current={here('/story')}>
           Our story
         </TransitionLink>

@@ -36,13 +36,10 @@ export function MobileMenu() {
           <TransitionLink to="/sets" style={i(1)}>
             Shop
           </TransitionLink>
-          <TransitionLink to="/sets#colourways" style={i(2)}>
-            Colourways
-          </TransitionLink>
-          <TransitionLink to="/story" style={i(3)}>
+          <TransitionLink to="/story" style={i(2)}>
             Our story
           </TransitionLink>
-          <div className="menu__small" style={i(4)}>
+          <div className="menu__small" style={i(3)}>
             <button type="button" onClick={() => openSheet('size')}>Size guide</button>
             <button type="button" onClick={() => openSheet('bag')}>Bag ({count})</button>
             <button type="button" onClick={() => openSheet('waitlist')}>Join the waitlist</button>
