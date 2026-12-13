@@ -6,16 +6,16 @@ import { cn } from "@/lib/utils"
 
 /** Apple-style pills: sentence case, soft weight, colour shifts on hover. */
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-transparent font-sans text-[15px] font-normal tracking-[-.01em] whitespace-nowrap transition-[color,border-color,background-color,box-shadow] duration-200 outline-none select-none focus-visible:ring-[3px] focus-visible:ring-foreground/25 disabled:pointer-events-none disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-transparent font-sans text-[15px] font-normal tracking-[-.01em] whitespace-nowrap transition-[color,border-color,background-color,box-shadow] duration-200 outline-none select-none focus-visible:ring-[3px] focus-visible:ring-berry/25 disabled:pointer-events-none disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default: "bg-berry text-cream hover:bg-[#7E2C5B]",
-        outline: "border-foreground text-foreground hover:bg-foreground hover:text-deep",
-        secondary: "bg-foreground/[.07] text-foreground hover:bg-foreground/[.12]",
+        outline: "border-berry text-berry hover:bg-berry hover:text-cream",
+        secondary: "bg-berry/[.07] text-berry hover:bg-berry/[.12]",
         light: "bg-[#FFFCF7] text-berry hover:bg-white",
-        ghost: "text-foreground hover:bg-foreground/[.06]",
-        link: "h-auto rounded-none px-0 text-foreground hover:underline hover:underline-offset-4",
+        ghost: "text-berry hover:bg-berry/[.06]",
+        link: "h-auto rounded-none px-0 text-berry hover:underline hover:underline-offset-4",
       },
       size: {
         default: "h-11 px-[22px]",

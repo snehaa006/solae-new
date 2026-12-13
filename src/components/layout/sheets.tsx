@@ -5,7 +5,7 @@ import { getSet } from '@/data/sets'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 
 const panel =
-  'w-full gap-0 bg-[var(--bg)] p-0 text-foreground shadow-[-40px_0_80px_-40px_rgba(107,31,74,.25)] data-[side=right]:w-full data-[side=right]:border-l-0 data-[side=right]:sm:max-w-[460px] data-open:animate-sheet-in data-closed:animate-sheet-out'
+  'w-full gap-0 bg-[var(--bg)] p-0 text-berry shadow-[-40px_0_80px_-40px_rgba(107,31,74,.25)] data-[side=right]:w-full data-[side=right]:border-l-0 data-[side=right]:sm:max-w-[460px] data-open:animate-sheet-in data-closed:animate-sheet-out'
 
 export function SizeGuideSheet() {
   const { sheet, closeSheet } = useUI()
@@ -28,7 +28,7 @@ export function SizeGuideSheet() {
             <li><span>Hips</span>Around the widest part, feet together.</li>
             <li><span>Torso</span>From the top of one shoulder, between your legs and back up to the same shoulder.</li>
           </ol>
-          <p className="text-[13.5px] text-foreground/60">Between sizes? We will share fit notes for every set at launch.</p>
+          <p className="text-[13.5px] text-berry/60">Between sizes? We will share fit notes for every set at launch.</p>
         </div>
       </SheetContent>
     </Sheet>
@@ -36,7 +36,7 @@ export function SizeGuideSheet() {
 }
 
 const bagPanel =
-  'w-full gap-0 bg-[var(--bg)] p-0 text-foreground shadow-[-40px_0_80px_-40px_rgba(107,31,74,.25)] data-[side=right]:w-full data-[side=right]:border-l-0 data-[side=right]:sm:max-w-[min(880px,94vw)] data-open:animate-sheet-in data-closed:animate-sheet-out'
+  'w-full gap-0 bg-[var(--bg)] p-0 text-berry shadow-[-40px_0_80px_-40px_rgba(107,31,74,.25)] data-[side=right]:w-full data-[side=right]:border-l-0 data-[side=right]:sm:max-w-[min(880px,94vw)] data-open:animate-sheet-in data-closed:animate-sheet-out'
 
 /** The bag drawer: wide, after Acme Cups' cart. Opens whenever a set is added. */
 export function BagSheet() {
@@ -53,7 +53,7 @@ export function BagSheet() {
 }
 
 const quickPanel =
-  'w-full gap-0 bg-[var(--bg)] p-0 text-foreground shadow-[-40px_0_80px_-40px_rgba(107,31,74,.25)] data-[side=right]:w-full data-[side=right]:border-l-0 data-[side=right]:sm:max-w-[480px] data-open:animate-sheet-in data-closed:animate-sheet-out'
+  'w-full gap-0 bg-[var(--bg)] p-0 text-berry shadow-[-40px_0_80px_-40px_rgba(107,31,74,.25)] data-[side=right]:w-full data-[side=right]:border-l-0 data-[side=right]:sm:max-w-[480px] data-open:animate-sheet-in data-closed:animate-sheet-out'
 
 /** Quick view: a set in a drawer from the right, over a grey veil (after John Hardy) */
 export function QuickViewSheet() {

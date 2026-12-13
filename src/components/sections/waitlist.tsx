@@ -63,7 +63,7 @@ export function WaitlistForm({
       <div
         className={cn(
           'flex items-center gap-2',
-          cta && 'rounded-full border border-foreground/25 bg-white/[.04] p-1 pl-0 transition-colors focus-within:border-foreground',
+          cta && 'rounded-full border border-berry/25 bg-white/70 p-1 pl-0 transition-colors focus-within:border-berry',
         )}
       >
         <Label htmlFor={id} className="sr-only">
@@ -79,7 +79,7 @@ export function WaitlistForm({
           aria-invalid={!!note?.error}
           aria-describedby={`${id}-note`}
           className={cn(
-            'h-[46px] flex-1 rounded-full border-foreground/25 bg-white/[.04] px-5 text-[15px] text-foreground shadow-none placeholder:text-foreground/45 focus-visible:border-foreground focus-visible:ring-0 aria-invalid:border-[#A3263C] aria-invalid:ring-0 md:text-[15px]',
+            'h-[46px] flex-1 rounded-full border-berry/25 bg-white/55 px-5 text-[15px] text-berry shadow-none placeholder:text-berry/45 focus-visible:border-berry focus-visible:ring-0 aria-invalid:border-[#A3263C] aria-invalid:ring-0 md:text-[15px]',
             cta && 'h-10 border-0 bg-transparent focus-visible:border-0',
           )}
         />
@@ -88,7 +88,7 @@ export function WaitlistForm({
             {cta}
           </Button>
         ) : (
-          <Button type="submit" size="icon" variant="outline" className="shrink-0 border-foreground/25" aria-label="Join the waitlist">
+          <Button type="submit" size="icon" variant="outline" className="shrink-0 border-berry/25" aria-label="Join the waitlist">
             <ArrowUpRight />
           </Button>
         )}
@@ -108,14 +108,14 @@ export function WaitlistDialog() {
     <>
       <Dialog open={open} onOpenChange={(o) => !o && closeSheet()}>
         <DialogContent
-          className="justify-items-center gap-3 rounded-none bg-[var(--bg)] p-8 pt-10 text-center text-foreground shadow-[0_40px_90px_-40px_rgba(70,20,45,.45)] ring-0 sm:max-w-[460px] sm:p-12"
+          className="justify-items-center gap-3 rounded-none bg-[var(--bg)] p-8 pt-10 text-center text-berry shadow-[0_40px_90px_-40px_rgba(70,20,45,.45)] ring-0 sm:max-w-[460px] sm:p-12"
           data-lenis-prevent
         >
           <p className="eyebrow">Collection 01 · April 2027</p>
           <DialogTitle className="h2">
             Be first <em>in the water</em>
           </DialogTitle>
-          <DialogDescription className="max-w-[34ch] text-[15px] text-foreground/75">
+          <DialogDescription className="max-w-[34ch] text-[15px] text-berry/75">
             Join the waitlist for launch news and first pick of Collection 01.
           </DialogDescription>
           <WaitlistForm id="dlg-email" cta="Join" className="mt-2 w-full" />

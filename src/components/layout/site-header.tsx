@@ -67,19 +67,29 @@ const OPEN_DELAY = 200
 const SKIP_DELAY = 300
 const CLOSE_DELAY = 150
 
-/** Whether a point under the header is the page itself rather than a full-bleed photo
- *  (marked `data-nav-over`). Null when the point can't say, e.g. the page wipe is over it. */
-function pageAt(x: number, y: number): boolean | null {
+const parseRGBA = (c: string) => {
+  const n = c.match(/[\d.]+/g)?.map(Number) ?? []
+  return { r: n[0] ?? 255, g: n[1] ?? 255, b: n[2] ?? 255, a: n.length > 3 ? n[3] : 1 }
+}
+
+/** Whether a point under the header is light: photos marked `data-nav-over` and dark
+ *  backgrounds are not. Null when the point can't say, e.g. the page wipe is over it. */
+function lightAt(x: number, y: number): boolean | null {
   const hit = document.elementFromPoint(x, y)
   if (!hit) return null
   if (hit.closest('.pt')) return null
-  return !hit.closest('[data-nav-over]')
+  if (hit.closest('[data-nav-over]')) return false
+  for (let el: Element | null = hit; el && el !== document.documentElement; el = el.parentElement) {
+    const { r, g, b, a } = parseRGBA(getComputedStyle(el).backgroundColor)
+    if (a > 0.05) return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.5
+  }
+  return true // the page itself is white
 }
 
 /** Header after AOI: spaced capitals across the full width, logo in the middle.
  *  Like AOI it checks three points just under itself (left, middle, right) once scrolling has
- *  rested for 100ms: over the page it fills in with the page colour, over a photo it clears,
- *  fading .5s. Shop opens AOI's drop-down panel. */
+ *  rested for 100ms: over a light page it fills white with berry type, over a photo or a dark
+ *  band it clears to light type, fading .5s. Shop opens AOI's drop-down panel. */
 export function SiteHeader() {
   const head = useRef<HTMLElement>(null)
   const count = useRef<HTMLSpanElement>(null)
@@ -88,7 +98,7 @@ export function SiteHeader() {
   const { openSheet, menuOpen, setMenuOpen, anyOverlay } = useUI()
   const { count: n } = useBag()
   const { pathname } = useLocation()
-  const [solid, setSolid] = useState(false)
+  const [light, setLight] = useState(false)
   const [open, setOpen] = useState(false)
   const [primed, setPrimed] = useState(false)
   const [active, setActive] = useState(MEGA[0].id)
@@ -107,13 +117,13 @@ export function SiteHeader() {
       let lit = 0
       let seen = 0
       for (const x of [g.left + 1, g.left + g.width / 2, g.right - 1]) {
-        const v = pageAt(x, y)
+        const v = lightAt(x, y)
         if (v === null) continue
         seen++
         if (v) lit++
       }
       if (seen < 3 && document.querySelector('.pt.is-active')) return later() // look again once the wipe is gone
-      if (seen) setSolid(lit / seen >= 0.5)
+      if (seen) setLight(lit / seen >= 0.5)
     }
     const later = () => {
       clearTimeout(t)
@@ -216,7 +226,7 @@ export function SiteHeader() {
   const here = (p: string) => (pathname === p ? 'page' : undefined)
 
   return (
-    <header className={cn('nav', solid && 'is-solid', open && 'is-open')} ref={head}>
+    <header className={cn('nav', light && 'is-light', open && 'is-open')} ref={head}>
       <nav className="nav__side" aria-label="Main">
         <button
           className="nav__burger"
