@@ -6,7 +6,8 @@
    TYPE    per the brand guidelines: Lora for headings (and the odd italic
            line), Poppins for reading text; small spaced Poppins capitals for
            labels, the navbar and buttons
-   COLOUR  pure white page, berry ink; berry stands in for AOI's black
+   COLOUR  pure white page, berry ink; deep berry (--deep) wherever a
+           reference used black
    MOTION  pictures part from the middle, scroll-held scenes, slow drifts
    ========================================================================== */
 
@@ -15,6 +16,7 @@
     --bg: #FFFFFF;          /* pure white page (was brand Cream #FAF2E3) */
     --sand: #F4EADD;
     --ink: #6B1F4A;
+    --deep: #1A0E15;        /* deep berry: the footer, shades over photos, the dim behind the Shop panel */
     --ink-2: rgba(107, 31, 74, .76);
     --ink-3: rgba(107, 31, 74, .54);
     --line: rgba(107, 31, 74, .16);
@@ -113,7 +115,7 @@
   .nav__burger { display: none; place-items: center; width: 40px; height: 40px; margin-left: -10px; }
   .nav__burger svg { width: 22px; height: 22px; }
 
-  .nav__shade { position: fixed; left: 0; right: 0; bottom: 0; top: var(--nav-b, var(--nav-h)); z-index: -2; background: rgba(0, 0, 0, .5); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .5s var(--mega-ease), visibility 0s linear .5s; }
+  .nav__shade { position: fixed; left: 0; right: 0; bottom: 0; top: var(--nav-b, var(--nav-h)); z-index: -2; background: rgba(26, 14, 21, .5); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .5s var(--mega-ease), visibility 0s linear .5s; }
   .mega { position: absolute; left: 0; top: 0; z-index: -1; width: 100%; min-height: 450px; padding-top: var(--nav-h); overflow: hidden; background: #FFFFFF; color: var(--ink); transform-origin: top; opacity: 0; transform: scaleY(.65); visibility: hidden; transition: opacity .5s var(--mega-ease), transform .5s var(--mega-ease), visibility 0s linear .5s; }
   .mega__hair { position: absolute; left: 0; right: 0; top: 100%; z-index: -1; border-top: 1px solid var(--line); opacity: 0; pointer-events: none; transition: opacity .1s var(--mega-ease); }
   .nav.is-open .nav__shade { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .5s var(--mega-ease), visibility 0s; }
@@ -364,7 +366,7 @@
   .atc__label { min-width: 0; font: 500 11px/1 var(--font-sans); letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }
   .atc__size .atc__label { min-width: 96px; text-align: right; }
   .atc__sw { display: flex; gap: 6px; }
-  .atc__sw a { width: 20px; height: 20px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); outline: 1px solid transparent; outline-offset: 2px; transition: outline-color .3s; }
+  .atc__sw a { width: 20px; height: 20px; box-shadow: inset 0 0 0 1px rgba(107, 31, 74, .12); outline: 1px solid transparent; outline-offset: 2px; transition: outline-color .3s; }
   .atc__sw a:hover, .atc__sw a[aria-current="true"] { outline-color: var(--ink); }
   .atc__sizes { display: flex; }
   .atc__sizes button { width: 38px; height: 38px; margin-left: -1px; border: 1px solid var(--line-2); font: 500 10.5px/1 var(--font-sans); letter-spacing: .06em; transition: background-color .25s, color .25s; }
@@ -802,7 +804,7 @@
   .obtn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--btn-fill, var(--ink)); transform: scaleY(0); transform-origin: bottom; transition: transform .25s var(--btn-ease); }
   .obtn:hover::before, .obtn:focus-visible::before { transform: scaleY(1); }
   .obtn:hover, .obtn:focus-visible { color: var(--btn-on-fill, var(--cream)); }
-  .obtn--light { --btn-fill: #FFFCF7; --btn-on-fill: #141414; border-color: #CACACA; color: #FFFCF7; }
+  .obtn--light { --btn-fill: #FFFCF7; --btn-on-fill: var(--ink); border-color: rgba(255, 252, 247, .7); color: #FFFCF7; }
 
   /* cards that show their second picture when pointed at: it fades in over the first (0.3s) */
   .scard--swap .scard__img { transition: opacity .3s; }
@@ -819,8 +821,8 @@
   .feat__media { position: absolute; inset: 0; z-index: 0; }
   .feat__par { position: absolute; left: 0; top: -15%; width: 100%; height: 130%; will-change: transform; }
   .feat__par img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  /* Cocoon's vignette (black at the corners, at half strength), plus a faint shade along the foot so white copy holds on light photos */
-  .feat__shade { position: absolute; inset: 0; z-index: 0; background: linear-gradient(0deg, rgba(20, 20, 20, .5), rgba(20, 20, 20, 0) 42%), radial-gradient(ellipse at center, transparent 0%, #141414 100%); opacity: .5; pointer-events: none; }
+  /* Cocoon's vignette (deep berry at the corners, at half strength), plus a faint shade along the foot so white copy holds on light photos */
+  .feat__shade { position: absolute; inset: 0; z-index: 0; background: linear-gradient(0deg, rgba(26, 14, 21, .5), rgba(26, 14, 21, 0) 42%), radial-gradient(ellipse at center, transparent 0%, var(--deep) 100%); opacity: .5; pointer-events: none; }
   .feat__over { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-end; gap: .5rem; }
   .feat__title { align-self: flex-start; font: var(--t-header); letter-spacing: -.03em; text-transform: uppercase; }
   .feat__side { display: flex; flex-direction: column; gap: 1.5rem; width: 18rem; }
@@ -860,10 +862,10 @@
   .rev__label { font: var(--t-small); letter-spacing: .02em; color: var(--ink-3); }
 
   /* ---------- footer ---------- */
-  .foot { --fb: #141414; --fw: #F0F0F0; --fl: #CACACA; position: relative; overflow: hidden; background: var(--fb); color: var(--fw); }
+  .foot { --fb: var(--deep); --fw: #FAF2E3; --fl: rgba(250, 242, 227, .62); position: relative; overflow: hidden; background: var(--fb); color: var(--fw); }
   .foot__in { display: flex; flex-direction: column; min-height: 100svh; padding: max(4rem, calc(var(--nav-h) + 4px)) 1.5rem 1.5rem; font: var(--t-small); letter-spacing: .02em; }
   .foot__word { width: 100%; margin-bottom: 4rem; }
-  .foot__mark { --fsx: 0; --fsy: 3; display: block; width: 100%; filter: drop-shadow(calc(var(--fsx) * 1px) calc(var(--fsy) * 1px) .0625rem #F0F0F080) drop-shadow(0 0 .625rem #F0F0F01A); will-change: filter; }
+  .foot__mark { --fsx: 0; --fsy: 3; display: block; width: 100%; filter: drop-shadow(calc(var(--fsx) * 1px) calc(var(--fsy) * 1px) .0625rem rgba(250, 242, 227, .5)) drop-shadow(0 0 .625rem rgba(250, 242, 227, .1)); will-change: filter; }
   .foot__mark svg { display: block; width: 100%; height: auto; max-height: max(8rem, calc(100svh - 25rem)); fill: var(--fb); }
   .foot__body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2rem; margin-bottom: auto; }
   .foot__news { grid-column: span 4; }
