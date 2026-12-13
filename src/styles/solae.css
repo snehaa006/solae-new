@@ -6,13 +6,13 @@
    TYPE    per the brand guidelines: Lora for headings (and the odd italic
            line), Poppins for reading text; small spaced Poppins capitals for
            labels, the navbar and buttons
-   COLOUR  brand Cream page (#FAF2E3), berry ink; berry stands in for AOI's black
+   COLOUR  pure white page, berry ink; berry stands in for AOI's black
    MOTION  pictures part from the middle, scroll-held scenes, slow drifts
    ========================================================================== */
 
 @layer base {
   :root {
-    --bg: #FAF2E3;          /* brand Cream, from the guidelines */
+    --bg: #FFFFFF;          /* pure white page (was brand Cream #FAF2E3) */
     --sand: #F4EADD;
     --ink: #6B1F4A;
     --ink-2: rgba(107, 31, 74, .76);
