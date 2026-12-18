@@ -1,21 +1,16 @@
-import flatBerry from '@/assets/photos/flat-berry.webp'
-import flatCoral from '@/assets/photos/flat-coral-pink.webp'
-import flatSeafoam from '@/assets/photos/flat-seafoam.webp'
-import flatApricot from '@/assets/photos/flat-apricot.webp'
-import sceneBerry from '@/assets/photos/scene-berry.webp'
-import sceneCoral from '@/assets/photos/scene-coral-pink.webp'
-import sceneSeafoam from '@/assets/photos/scene-seafoam.webp'
-import sceneApricot from '@/assets/photos/scene-apricot.webp'
-import printBerry from '@/assets/photos/print.webp'
-import flatRose from '@/assets/photos/flat-rose.webp'
-import flatSky from '@/assets/photos/flat-sky.webp'
-import flatLemon from '@/assets/photos/flat-lemon.webp'
-import flatNavy from '@/assets/photos/flat-navy.webp'
-import sceneRose from '@/assets/photos/scene-rose.webp'
-import sceneSky from '@/assets/photos/scene-sky.webp'
-import sceneLemon from '@/assets/photos/scene-lemon.webp'
-import sceneNavy from '@/assets/photos/scene-navy.webp'
-import { COLORS } from '@/lib/brand'
+import turtleFront from '@/assets/photos/designs/turtle-front.webp'
+import turtleBack from '@/assets/photos/designs/turtle-back.webp'
+import turtleShorts from '@/assets/photos/designs/turtle-shorts.webp'
+import turtleFull from '@/assets/photos/designs/turtle-full.webp'
+import turtleSwatch from '@/assets/photos/designs/swatch-turtle.webp'
+import stripeFront from '@/assets/photos/designs/stripe-front.webp'
+import stripeFull from '@/assets/photos/designs/stripe-full.webp'
+import stripeSwatch from '@/assets/photos/designs/swatch-stripe.webp'
+import shellFront from '@/assets/photos/designs/shell-front.webp'
+import shellBack from '@/assets/photos/designs/shell-back.webp'
+import shellShorts from '@/assets/photos/designs/shell-shorts.webp'
+import shellFull from '@/assets/photos/designs/shell-full.webp'
+import shellSwatch from '@/assets/photos/designs/swatch-shell.webp'
 
 /** A product picture and the words that describe it */
 export type Photo = { src: string; alt: string }
@@ -24,147 +19,95 @@ export type SwimSet = {
   slug: string
   no: string
   name: string
-  /** one-piece colour, used for swatches */
+  /** the one-piece, in a few words */
+  top: string
+  /** the shorts, in a few words */
+  shorts: string
+  /** the set's plain colour (the shorts, or the shell one-piece's teal), for dots and pairs */
   color: string
-  /** the set laid flat on linen: the product picture */
+  /** that colour's name */
+  colorName: string
+  /** a square of the one-piece's print, for swatches */
+  swatch: string
+  /** the set from the front: the product picture */
   photo: Photo
-  /** the set out in the sun: the second picture */
+  /** the second picture: the back, or the whole figure */
   scene: Photo
-  /** a close-up of the shorts' print, where one has been shot */
+  /** a close look at the shorts, where there is one */
   detail?: Photo
-  /** colour of the crab, stingray and palm print on the shorts */
-  ink: string
-  /** that print colour's name */
-  inkName: string
+  /** the whole figure, head to toe, where it is not already the scene */
+  full?: Photo
   price: number
   lede: string
-  mood: string
   /** a small word over the picture in the shop, like "New" */
   tag?: string
 }
 
-// NOTE: names, prices, copy and product images are placeholders until the
-// final Collection 01 line-up, pricing and photography are confirmed.
+// Ghalia's own designs, from her product pictures.
+// NOTE: the names and the price are placeholders until she confirms them.
 export const SETS: SwimSet[] = [
   {
-    slug: 'berry',
+    slug: 'turtle',
     no: '01',
-    name: 'Berry',
-    color: COLORS.berry,
-    photo: { src: flatBerry, alt: 'The berry set laid flat on linen: a plum one-piece over matching shorts printed with tiny apricot crabs, stingrays and palms' },
-    scene: { src: sceneBerry, alt: 'The berry set hanging from a wooden peg on a sunlit plaster wall, a straw tote below' },
-    detail: { src: printBerry, alt: 'Close up of the berry shorts and their tiny apricot crab, stingray and palm print' },
-    ink: COLORS.apricot,
-    inkName: 'Apricot',
+    name: 'Turtle',
+    top: 'Turtle print one-piece',
+    shorts: 'green board shorts',
+    color: '#366750',
+    colorName: 'Green',
+    swatch: turtleSwatch,
+    photo: {
+      src: turtleFront,
+      alt: 'The Turtle set from the front: a square-neck one-piece printed with sea turtles, leaves and shells on cream, over green board shorts with a drawstring',
+    },
+    scene: {
+      src: turtleBack,
+      alt: 'The Turtle set from the back: crossed straps joined by a ring over an open back, and the green board shorts',
+    },
+    detail: { src: turtleShorts, alt: 'The green board shorts close up, tied at the waist with a drawstring' },
+    full: { src: turtleFull, alt: 'The Turtle set worn, head to toe' },
     price: 289,
-    lede: 'A deep berry one-piece, paired with matching shorts in our apricot crab, stingray and palm print.',
-    mood: 'for golden evenings',
+    lede: 'A square-neck one-piece printed with sea turtles, leaves and shells on cream, with crossed straps and an open back, over green board shorts.',
   },
   {
-    slug: 'coral-pink',
+    slug: 'stripe',
     no: '02',
-    name: 'Coral Pink',
-    color: COLORS.coral,
-    photo: { src: flatCoral, alt: 'The coral pink set laid flat on linen: a coral one-piece over matching shorts printed with tiny berry crabs, stingrays and palms' },
-    scene: { src: sceneCoral, alt: 'The coral pink set on a towel on a teak lounger by the pool, a straw hat beside it' },
-    ink: COLORS.berry,
-    inkName: 'Berry',
+    name: 'Stripe',
+    top: 'Striped halter one-piece',
+    shorts: 'teal board shorts',
+    color: '#0F626E',
+    colorName: 'Teal',
+    swatch: stripeSwatch,
+    photo: {
+      src: stripeFront,
+      alt: 'The Stripe set from the front: a halter one-piece in coral, apricot, teal and green stripes with a teal panel at the neckline, over teal board shorts',
+    },
+    scene: { src: stripeFull, alt: 'The Stripe set worn, head to toe' },
     price: 289,
-    lede: 'A warm coral one-piece, paired with matching shorts in our berry crab, stingray and palm print.',
-    mood: 'for the first swim',
+    lede: 'A halter one-piece in stripes of coral, apricot, teal and green, with a deep teal panel at the neckline, over teal board shorts.',
   },
   {
-    slug: 'seafoam',
+    slug: 'shell',
     no: '03',
-    name: 'Seafoam',
-    color: COLORS.seafoam,
-    photo: { src: flatSeafoam, alt: 'The seafoam set laid flat on linen: a mint one-piece over matching shorts printed with tiny berry crabs, stingrays and palms' },
-    scene: { src: sceneSeafoam, alt: 'The seafoam set tucked into a straw beach bag on the sand, the sea behind' },
-    ink: COLORS.berry,
-    inkName: 'Berry',
+    name: 'Shell',
+    top: 'Teal one-piece with a shell print bust',
+    shorts: 'shell print shorts',
+    color: '#176B78',
+    colorName: 'Teal',
+    swatch: shellSwatch,
+    photo: {
+      src: shellFront,
+      alt: 'The Shell set from the front: a teal one-piece with a bust printed with shells and coral, over matching shell and coral print shorts tied with a teal drawstring',
+    },
+    scene: { src: shellBack, alt: 'The Shell set from the back: thin straps over a teal back, and the printed shorts' },
+    detail: { src: shellShorts, alt: 'The shell print shorts close up: coral, scallop shells, starfish and seaweed on cream' },
+    full: { src: shellFull, alt: 'The Shell set worn, head to toe' },
     price: 289,
-    lede: 'A cool seafoam one-piece, paired with matching shorts in our berry crab, stingray and palm print.',
-    mood: 'for clear water',
-  },
-  {
-    slug: 'apricot',
-    no: '04',
-    name: 'Apricot',
-    color: COLORS.apricot,
-    photo: { src: flatApricot, alt: 'The apricot set laid flat on linen: an apricot one-piece over matching shorts printed with tiny berry crabs, stingrays and palms' },
-    scene: { src: sceneApricot, alt: 'The apricot set and sunglasses on the stone steps of a pool' },
-    ink: COLORS.berry,
-    inkName: 'Berry',
-    price: 289,
-    lede: 'A sunny apricot one-piece, paired with matching shorts in our berry crab, stingray and palm print.',
-    mood: 'for long afternoons',
+    lede: 'A teal one-piece with a bust printed in shells and coral, over shorts in the same print, tied at the waist in teal.',
   },
 ]
 
-// PLACEHOLDER: extra colourways so the shop grid has more to show. They are
-// recoloured copies of the four sets' photos, are not part of Collection 01,
-// and appear only in the shop grids. Remove or replace them before launch.
-export const MORE_SETS: SwimSet[] = [
-  {
-    slug: 'rose',
-    no: '05',
-    name: 'Rose',
-    color: '#E46FA6',
-    photo: { src: flatRose, alt: 'The rose set laid flat on linen: a pink one-piece over matching shorts printed with tiny violet crabs, stingrays and palms' },
-    scene: { src: sceneRose, alt: 'The rose set on a towel on a teak lounger by the pool, with a straw hat' },
-    ink: '#5B3E8C',
-    inkName: 'Violet',
-    price: 289,
-    lede: 'A bright rose one-piece, paired with matching shorts in a violet crab, stingray and palm print.',
-    mood: 'for the beach club',
-    tag: 'New',
-  },
-  {
-    slug: 'sky',
-    no: '06',
-    name: 'Sky',
-    color: '#A9C7E3',
-    photo: { src: flatSky, alt: 'The sky set laid flat on linen: a pale blue one-piece over matching shorts printed with tiny crabs, stingrays and palms' },
-    scene: { src: sceneSky, alt: 'The sky set tucked into a straw beach bag on the sand, the sea behind' },
-    ink: COLORS.berry,
-    inkName: 'Berry',
-    price: 289,
-    lede: 'A soft sky-blue one-piece, paired with matching shorts in our berry crab, stingray and palm print.',
-    mood: 'for still mornings',
-    tag: 'New',
-  },
-  {
-    slug: 'lemon',
-    no: '07',
-    name: 'Lemon',
-    color: '#F2CE48',
-    photo: { src: flatLemon, alt: 'The lemon set laid flat on linen: a yellow one-piece over matching shorts printed with tiny berry crabs, stingrays and palms' },
-    scene: { src: sceneLemon, alt: 'The lemon set and sunglasses on the stone steps of a pool' },
-    ink: COLORS.berry,
-    inkName: 'Berry',
-    price: 289,
-    lede: 'A sunny lemon one-piece, paired with matching shorts in our berry crab, stingray and palm print.',
-    mood: 'for bright afternoons',
-    tag: 'New',
-  },
-  {
-    slug: 'navy',
-    no: '08',
-    name: 'Navy',
-    color: '#25305E',
-    photo: { src: flatNavy, alt: 'The navy set laid flat on linen: a navy one-piece over matching shorts printed with tiny apricot crabs, stingrays and palms' },
-    scene: { src: sceneNavy, alt: 'The navy set hanging from a wooden peg on a sunlit plaster wall, a straw tote below' },
-    ink: COLORS.apricot,
-    inkName: 'Apricot',
-    price: 289,
-    lede: 'A deep navy one-piece, paired with matching shorts in our apricot crab, stingray and palm print.',
-    mood: 'for late swims',
-    tag: 'New',
-  },
-]
-
-/** Everything the shop grids show: the four sets, then the placeholder colourways */
-export const ALL_SETS: SwimSet[] = [...SETS, ...MORE_SETS]
+/** Everything the shop grids show */
+export const ALL_SETS: SwimSet[] = SETS
 
 /** TODO: confirm currency and pricing before launch */
 export const CURRENCY = 'SAR'
@@ -177,3 +120,6 @@ export type Size = (typeof SIZES)[number]
 export const getSet = (slug?: string) => ALL_SETS.find((s) => s.slug === slug)
 
 export const otherSets = (slug: string) => SETS.filter((s) => s.slug !== slug)
+
+/** every picture of a set, in the order a gallery pages through them */
+export const picsOf = (s: SwimSet) => [s.photo, s.scene, ...(s.detail ? [s.detail] : [])]

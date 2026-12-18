@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import gift from '@/assets/photos/gift.webp'
+import pouch from '@/assets/photos/pouch.webp'
 import pool from '@/assets/photos/pool.webp'
 import shore from '@/assets/photos/shore.webp'
 import { TransitionLink } from '@/app/transition'
 import { ShopCard, ShopGrid } from '@/components/sections/shop-card'
-import { getSet, MORE_SETS, SETS } from '@/data/sets'
+import { getSet, SETS } from '@/data/sets'
 import { Line } from '@/components/ui/slide-line'
 import { gsap, reduceMotion, useGSAP } from '@/lib/gsap'
 import { cn } from '@/lib/utils'
@@ -21,24 +21,24 @@ const PARALLAX = 0.15
 
 const FEATURES = [
   {
-    id: 'golden-hour',
-    title: 'Golden hour',
-    copy: 'Berry and apricot, each with shorts printed in the other’s colour. For golden evenings and long afternoons.',
-    cta: 'Shop golden hour',
+    id: 'sea-prints',
+    title: 'Sea prints',
+    copy: 'Sea turtles on cream over green shorts, and shells and coral over a deep teal one-piece. Two prints drawn from the sea.',
+    cta: 'Shop sea prints',
     src: shore,
     alt: 'A coral striped towel and a straw hat on pale sand at the edge of clear turquoise water',
     pos: '50% 62%',
-    sets: ['berry', 'apricot'],
+    sets: ['turtle', 'shell'],
   },
   {
-    id: 'clear-water',
-    title: 'Clear water',
-    copy: 'Warm coral and cool seafoam, both with shorts in our berry crab, stingray and palm print. For the first swim of summer.',
-    cta: 'Shop clear water',
+    id: 'board-shorts',
+    title: 'Board shorts',
+    copy: 'Plain board shorts in deep green or teal, tied with a drawstring, under a turtle print or a run of bright stripes.',
+    cta: 'Shop board shorts',
     src: pool,
     alt: 'A turquoise pool in palm shade, white towels and a straw hat on the warm stone edge',
     pos: '78% 50%',
-    sets: ['coral-pink', 'seafoam'],
+    sets: ['stripe', 'turtle'],
   },
 ]
 
@@ -106,12 +106,9 @@ export function Features() {
   )
 }
 
-const GROUPS = [
-  { id: 'collection-01', title: 'Collection 01', sets: SETS },
-  { id: 'new-colours', title: 'The new colours', sets: MORE_SETS },
-]
+const GROUPS = [{ id: 'collection-01', title: 'Collection 01', sets: SETS }]
 
-/** Every set, in titled rows of four with "Shop all" on the right */
+/** Every set, in a titled row of three with "Shop all" on the right */
 export function AllSets() {
   return (
     <section className="allsets" aria-label="Every set">
@@ -124,7 +121,7 @@ export function AllSets() {
               <Line />
             </TransitionLink>
           </div>
-          <ShopGrid sets={g.sets} cols={4} swap />
+          <ShopGrid sets={g.sets} cols={3} swap />
         </div>
       ))}
     </section>
@@ -138,19 +135,19 @@ export function AllSets() {
  * the site goes live, or take the section out.
  */
 const SAMPLE_QUOTES = [
-  { quote: 'I finally have a swim set that feels like me. Covered, comfortable and still so summery.', set: 'coral-pink' },
-  { quote: 'The little crab print is even cuter in person. Everyone at the beach club asked where it was from.', set: 'berry' },
-  { quote: 'I love that it’s two pieces made to go together. No more hunting for shorts that match.', set: 'seafoam' },
-  { quote: 'The pouch it arrived in is so pretty, I keep my sunglasses in it now.', set: 'apricot' },
-  { quote: 'Soft colours, a modest cut, and it doesn’t look plain at all.', set: 'coral-pink' },
+  { quote: 'I finally have a swim set that feels like me. Comfortable and still so summery.', set: 'turtle' },
+  { quote: 'The shell print is even prettier in person. Everyone at the beach club asked where it was from.', set: 'shell' },
+  { quote: 'I love that it’s two pieces made to go together. No more hunting for shorts that match.', set: 'stripe' },
+  { quote: 'The pouch it arrived in is so pretty, I keep my sunglasses in it now.', set: 'shell' },
+  { quote: 'Bright stripes and soft colours, and it doesn’t look plain at all.', set: 'stripe' },
 ]
 
 const PHOTOS = [
-  getSet('coral-pink')!.scene,
-  getSet('berry')!.scene,
-  getSet('seafoam')!.scene,
-  { src: gift, alt: 'A Solae set folded in printed tissue in its gift box' },
-  getSet('apricot')!.scene,
+  getSet('turtle')!.photo,
+  getSet('shell')!.photo,
+  getSet('stripe')!.photo,
+  { src: pouch, alt: 'A berry drawstring swim pouch, sunglasses and a folded towel on the stone edge of a pool' },
+  getSet('turtle')!.scene,
 ]
 
 type Tile = { kind: 'photo'; src: string; alt: string } | { kind: 'quote'; quote: string; set: string }

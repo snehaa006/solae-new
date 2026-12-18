@@ -24,7 +24,7 @@ export function QtyBox({ value, onChange, label }: { value: number; onChange: (n
 
 /**
  * The bag (after Acme Cups' cart drawer): a big title with its count, a bar
- * that fills as colourways are added, the lines with steppers, two more sets
+ * that fills as designs are added, the lines with steppers, two more sets
  * to add in the size already chosen, a note, then the subtotal and checkout.
  * Used in the drawer and on /bag.
  */
@@ -32,10 +32,9 @@ export function BagView({ page }: { page?: boolean }) {
   const { closeSheet, openSheet } = useUI()
   const { items, count, subtotal, setQty, remove, add, lastSize, note, setNote } = useBag()
   const [noteOpen, setNoteOpen] = useState(!!note)
-  // only Collection 01 counts toward the whole collection, not the placeholder colourways
-  const colourways = new Set(items.map((i) => i.slug).filter((slug) => SETS.some((s) => s.slug === slug))).size
+  const designs = new Set(items.map((i) => i.slug).filter((slug) => SETS.some((s) => s.slug === slug))).size
   const size: Size = lastSize ?? 'M'
-  const recs = SETS.filter((s) => !items.some((i) => i.slug === s.slug)).slice(0, items.length ? 2 : 4)
+  const recs = SETS.filter((s) => !items.some((i) => i.slug === s.slug)).slice(0, items.length ? 2 : 3)
 
   return (
     <div className={cn('bagv', page && 'bagv--page')}>
@@ -59,14 +58,14 @@ export function BagView({ page }: { page?: boolean }) {
           </h2>
           <div className="bagv__meter">
             <div className="meter" aria-hidden="true">
-              <span style={{ width: `${(colourways / SETS.length) * 100}%` }} />
+              <span style={{ width: `${(designs / SETS.length) * 100}%` }} />
             </div>
             <p>
-              {colourways === 0
-                ? 'Four colourways to start. Pick the one that is yours.'
-                : colourways === SETS.length
-                  ? 'All four colourways. The whole of Collection 01.'
-                  : `${colourways} of ${SETS.length} colourways. ${SETS.length - colourways} more makes the whole collection.`}
+              {designs === 0
+                ? 'Three designs to start. Pick the one that is yours.'
+                : designs === SETS.length
+                  ? 'All three designs. The whole of Collection 01.'
+                  : `${designs} of ${SETS.length} designs. ${SETS.length - designs} more makes the whole collection.`}
             </p>
           </div>
           <p className="bagv__aside">Every set arrives folded in its own Solae swim pouch, ready for the beach bag.</p>
@@ -94,7 +93,7 @@ export function BagView({ page }: { page?: boolean }) {
                 <TransitionLink to={`/sets/${it.slug}`} className="bline__name" onClick={closeSheet}>
                   The {it.set.name} set
                 </TransitionLink>
-                <p>{it.set.name}, with {it.set.inkName.toLowerCase()} print</p>
+                <p>{it.set.top}, {it.set.shorts}</p>
                 <p>Size {it.size}</p>
               </div>
               <QtyBox
@@ -115,12 +114,12 @@ export function BagView({ page }: { page?: boolean }) {
         {recs.length > 0 && (
           <div className="bagv__row bagv__recs">
             <p className="bagv__label">{items.length ? 'You may also like' : 'Collection 01'}</p>
-            <div className={cn('mini', recs.length > 2 && 'mini--4')}>
+            <div className={cn('mini', recs.length > 2 && 'mini--3')}>
               {recs.map((s) => (
                 <div className="mini__cell" key={s.slug}>
                   <TransitionLink to={`/sets/${s.slug}`} className="mini__link" onClick={closeSheet}>
                     <span className="mini__name">The {s.name} set</span>
-                    <span className="mini__sub">{s.name}</span>
+                    <span className="mini__sub">{s.top}</span>
                     <span className="mini__img">
                       <img src={s.photo.src} alt="" loading="lazy" />
                     </span>

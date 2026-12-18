@@ -12,21 +12,23 @@ const SORTS: { id: Sort; label: string }[] = [
   { id: 'az', label: 'Name: A to Z' },
   { id: 'za', label: 'Name: Z to A' },
 ]
-const PRINTS = [...new Set(ALL_SETS.map((s) => s.inkName))]
+/** the shorts come plain or in the one-piece's print */
+const kind = (s: SwimSet) => (s.shorts.includes('print') ? 'Printed' : 'Plain')
+const PRINTS = [...new Set(ALL_SETS.map(kind))]
 type Cols = 3 | 4 | 6
 const VIEWS: Cols[] = [3, 4, 6]
 
 const ALL_TEXT =
-  'Collection 01: a modest one-piece and matching shorts that go over the top, in a run of sunny colours. Every set arrives folded in its own Solae swim pouch, ready for the beach bag.'
-const blurb = (s: SwimSet) => `${s.lede} Modest by design, with short sleeves and a longer line, ${s.mood}.`
+  'Collection 01: three of Ghalia\'s designs, each a one-piece with shorts to wear over it. Every set arrives folded in its own Solae swim pouch, ready for the beach bag.'
+const blurb = (s: SwimSet) => s.lede
 
 const toggleIn = (list: string[], v: string) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v])
 
 /**
  * The shop, after AOI's collection page: a title and a few lines beside a
- * strip of tall colourway pictures, a bar that stays under the header with
- * filters, the colourway tabs and sorting, then the sets three to a row.
- * The chosen colourways live in the address (?colour=berry), so a filtered
+ * strip of tall pictures, one per design, a bar that stays under the header with
+ * filters, a tab per design and sorting, then the sets three to a row.
+ * The chosen designs live in the address (?colour=turtle), so a filtered
  * view can be shared.
  */
 export function CollectionPage() {
@@ -37,7 +39,7 @@ export function CollectionPage() {
   )
   const [prints, setPrints] = useState<string[]>([])
   const [sort, setSort] = useState<Sort>('featured')
-  const [cols, setCols] = useState<Cols>(4)
+  const [cols, setCols] = useState<Cols>(3)
 
   const setColours = (next: string[]) =>
     setParams(next.length ? { colour: next.join(',') } : {}, { replace: true, state: { keepScroll: true } })
@@ -48,7 +50,7 @@ export function CollectionPage() {
 
   const shown = useMemo(() => {
     const list = ALL_SETS.filter(
-      (s) => (!colours.length || colours.includes(s.slug)) && (!prints.length || prints.includes(s.inkName)),
+      (s) => (!colours.length || colours.includes(s.slug)) && (!prints.length || prints.includes(kind(s))),
     )
     if (sort === 'az') return [...list].sort((a, b) => a.name.localeCompare(b.name))
     if (sort === 'za') return [...list].sort((a, b) => b.name.localeCompare(a.name))
@@ -62,7 +64,7 @@ export function CollectionPage() {
 
   return (
     <div className="page page--cat">
-      <section className="cat-head" id="colourways">
+      <section className="cat-head" id="designs">
         <div className="cat-head__copy">
           <h1 className="cat-head__title">
             {title}
@@ -101,7 +103,7 @@ export function CollectionPage() {
   )
 }
 
-/** Tall pictures, one per colourway, that pick it; an arrow appears when there are more than fit */
+/** Tall pictures, one per design, that pick it; an arrow appears when there are more than fit */
 function Strip({ active, onPick }: { active: string[]; onPick: (slug: string) => void }) {
   const track = useRef<HTMLDivElement>(null)
   const [more, setMore] = useState(false)
@@ -132,7 +134,7 @@ function Strip({ active, onPick }: { active: string[]; onPick: (slug: string) =>
               aria-pressed={on}
               onClick={() => onPick(s.slug)}
             >
-              <img src={s.scene.src} alt="" decoding="async" />
+              <img src={s.photo.src} alt="" decoding="async" />
               <span>{s.name}</span>
             </button>
           )
@@ -142,7 +144,7 @@ function Strip({ active, onPick }: { active: string[]; onPick: (slug: string) =>
         <button
           type="button"
           className="cat-strip__next"
-          aria-label="More colourways"
+          aria-label="More designs"
           onClick={() => track.current?.scrollBy({ left: track.current.clientWidth * 0.6, behavior: 'smooth' })}
         >
           <ChevronRightIcon aria-hidden="true" />
@@ -164,7 +166,7 @@ type BarProps = {
   setCols: (c: Cols) => void
 }
 
-/** Filters on the left, colourway tabs in the middle (a menu on a phone), sorting on the right */
+/** Filters on the left, a tab per design in the middle (a menu on a phone), sorting on the right */
 function Bar({ colours, setColours, prints, setPrints, sort, setSort, title, cols, setCols }: BarProps) {
   const ref = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState<'filters' | 'sort' | null>(null)
@@ -205,7 +207,7 @@ function Bar({ colours, setColours, prints, setPrints, sort, setSort, title, col
           <ChevronDownIcon aria-hidden="true" />
         </button>
 
-        <div className="cat-tabs" role="group" aria-label="Colourways">
+        <div className="cat-tabs" role="group" aria-label="Designs">
           <button type="button" aria-pressed={!colours.length} onClick={() => setColours([])}>
             All
           </button>
@@ -217,7 +219,7 @@ function Bar({ colours, setColours, prints, setPrints, sort, setSort, title, col
         </div>
 
         <label className="cat-select">
-          <span className="sr-only">Colourway</span>
+          <span className="sr-only">Design</span>
           <span className="cat-select__now" aria-hidden="true">
             {title}
           </span>
@@ -263,7 +265,7 @@ function Bar({ colours, setColours, prints, setPrints, sort, setSort, title, col
         <div className="cat-filters" id="cat-filters">
           <div className="cat-group" role="group" aria-labelledby="cat-g-colour">
             <p className="cat-group__label" id="cat-g-colour">
-              Colour
+              Design
             </p>
             <div className="cat-group__list">
               {ALL_SETS.map((s) => (
@@ -281,14 +283,14 @@ function Bar({ colours, setColours, prints, setPrints, sort, setSort, title, col
           </div>
           <div className="cat-group" role="group" aria-labelledby="cat-g-print">
             <p className="cat-group__label" id="cat-g-print">
-              Print
+              Shorts
             </p>
             <div className="cat-group__list">
               {PRINTS.map((p) => (
                 <label key={p} className="cat-opt">
                   <input type="checkbox" checked={prints.includes(p)} onChange={() => setPrints(toggleIn(prints, p))} />
                   <i aria-hidden="true" />
-                  <span>{p} print</span>
+                  <span>{p}</span>
                 </label>
               ))}
             </div>

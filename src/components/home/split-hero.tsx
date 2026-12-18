@@ -1,21 +1,38 @@
 import { useRef } from 'react'
+import coast from '@/assets/photos/coast.webp'
+import courtyard from '@/assets/photos/courtyard.webp'
 import hatWall from '@/assets/photos/hat-wall.webp'
+import pouch from '@/assets/photos/pouch.webp'
+import shore from '@/assets/photos/shore.webp'
+import towel from '@/assets/photos/towel.webp'
 import umbrella from '@/assets/photos/umbrella.webp'
+import water from '@/assets/photos/water.webp'
 import { useIntro } from '@/app/intro'
 import { TransitionLink } from '@/app/transition'
 import { useUI } from '@/app/ui'
 import { Lockup } from '@/components/sections/closing'
-import { SETS, type Photo } from '@/data/sets'
+import { type Photo } from '@/data/sets'
 import { CustomEase, gsap, reduceMotion, ScrollTrigger, useGSAP } from '@/lib/gsap'
 
 type Pair = { a: Photo; b: Photo }
 
-/** Each pair: a set out in the sun beside the same set on linen, then one pair of summer things */
+/** Pairs of summer places and things: the sets themselves come right after, in the shop */
 const PAIRS: Pair[] = [
-  ...[1, 2, 3, 0].map((i) => ({ a: SETS[i].scene, b: SETS[i].photo })),
   {
-    a: { src: umbrella, alt: 'Looking up into an apricot and cream striped beach umbrella against a clear sky and palms' },
-    b: { src: hatWall, alt: 'A straw sun hat on a peg against a sunlit plaster wall, palm shadows, a coral towel on a stool' },
+    a: { src: shore, alt: 'A striped towel and a straw hat on pale sand at the edge of clear water' },
+    b: { src: water, alt: 'Clear turquoise pool water with palm shadows across it' },
+  },
+  {
+    a: { src: towel, alt: 'A coral striped towel, sandals and a glass of water on stone beside a pool' },
+    b: { src: courtyard, alt: 'A sunlit courtyard with plaster arches and an olive tree in a terracotta pot' },
+  },
+  {
+    a: { src: coast, alt: 'A cream canopy and two loungers on a quiet beach, the sea beyond' },
+    b: { src: umbrella, alt: 'Looking up into an apricot and cream striped beach umbrella against a clear sky and palms' },
+  },
+  {
+    a: { src: hatWall, alt: 'A straw sun hat on a peg against a sunlit plaster wall, palm shadows, a coral towel on a stool' },
+    b: { src: pouch, alt: 'A berry drawstring swim pouch, sunglasses and a folded towel on the stone edge of a pool' },
   },
 ]
 
@@ -160,8 +177,8 @@ export function SplitHero() {
         <Lockup className="sh__mark lockup" />
 
         <div className="sh__ui">
-          <TransitionLink to="/sets#colourways" className="sh__cat sh__cat--a">
-            <span aria-hidden="true">‹</span> Colourways
+          <TransitionLink to="/sets#designs" className="sh__cat sh__cat--a">
+            <span aria-hidden="true">‹</span> The designs
           </TransitionLink>
           <div className="sh__toggle">
             <TransitionLink to="/sets">Shop Collection 01</TransitionLink>

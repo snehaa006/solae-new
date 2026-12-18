@@ -3,7 +3,7 @@ import { TransitionLink } from '@/app/transition'
 import { Wordmark } from '@/components/brand/icon'
 import { Sun } from '@/components/brand/sun'
 import { WaitlistForm } from '@/components/sections/waitlist'
-import { SETS } from '@/data/sets'
+import { picsOf, SETS } from '@/data/sets'
 import { gsap, reduceMotion, useGSAP } from '@/lib/gsap'
 
 /** Sun over wordmark, stacked: the tall lockup that sits over AOI-style pictures */
@@ -16,14 +16,11 @@ export function Lockup({ className }: { className?: string }) {
   )
 }
 
-const THUMBS = SETS.flatMap((s) => [
-  { set: s, src: s.photo.src, key: s.slug + '-flat' },
-  { set: s, src: s.scene.src, key: s.slug + '-scene' },
-])
+const THUMBS = SETS.flatMap((s) => picsOf(s).map((p, i) => ({ set: s, src: p.src, key: `${s.slug}-${i}` })))
 
 /**
  * After AOI's closing band: one picture across the screen with the lockup
- * over it, colour tabs along its foot and a strip of every set beneath.
+ * over it, a tab for each design along its foot and a strip of every set beneath.
  */
 export function LogoBand({ src, alt, pos = '50% 50%' }: { src: string; alt: string; pos?: string }) {
   const ref = useRef<HTMLElement>(null)
@@ -49,7 +46,7 @@ export function LogoBand({ src, alt, pos = '50% 50%' }: { src: string; alt: stri
       </div>
       <Lockup className="band__lockup lockup" />
       <div className="band__bar">
-        <div className="tabs tabs--light" role="group" aria-label="Show a colour">
+        <div className="tabs tabs--light" role="group" aria-label="Show a design">
           <button type="button" aria-pressed={!colour} onClick={() => setColour(null)}>
             All
           </button>

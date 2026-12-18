@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, ShoppingBag } from 'lucide-react'
 import { TransitionLink } from '@/app/transition'
 import { useUI } from '@/app/ui'
 import { useAddToBag } from '@/components/sections/product-card'
-import { formatPrice, SIZES, type SwimSet } from '@/data/sets'
+import { formatPrice, picsOf, SIZES, type SwimSet } from '@/data/sets'
 import { cn } from '@/lib/utils'
 
 type Props = { set: SwimSet; eager?: boolean; dim?: boolean; swap?: boolean }
@@ -20,7 +20,7 @@ type Props = { set: SwimSet; eager?: boolean; dim?: boolean; swap?: boolean }
 export function ShopCard({ set, eager, dim, swap }: Props) {
   const { openQuick } = useUI()
   const addToBag = useAddToBag()
-  const pics = [set.photo, set.scene, ...(set.detail ? [set.detail] : [])]
+  const pics = picsOf(set)
   const [i, setI] = useState(0)
   const href = `/sets/${set.slug}`
   const step = (d: number) => setI((n) => (n + d + pics.length) % pics.length)
@@ -47,8 +47,8 @@ export function ShopCard({ set, eager, dim, swap }: Props) {
         <div className="scard__corner" aria-hidden="true">
           {set.tag && <span className="scard__tag">{set.tag}</span>}
           <span className="scard__dots">
+            <i style={{ background: `url(${set.swatch}) center / cover` }} />
             <i style={{ background: set.color }} />
-            <i style={{ background: set.ink }} />
           </span>
         </div>
 
@@ -79,7 +79,7 @@ export function ShopCard({ set, eager, dim, swap }: Props) {
       <div className="scard__cap">
         <h3 className="scard__name">
           <TransitionLink to={href}>
-            The {set.name} set, one-piece and {set.inkName.toLowerCase()} print shorts
+            The {set.name} set, {set.top.toLowerCase()} and {set.shorts}
           </TransitionLink>
         </h3>
         {!swap && (

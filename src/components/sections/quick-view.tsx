@@ -4,12 +4,12 @@ import { TransitionLink } from '@/app/transition'
 import { useUI } from '@/app/ui'
 import { useAddToBag } from '@/components/sections/product-card'
 import { SheetClose, SheetDescription, SheetTitle } from '@/components/ui/sheet'
-import { ALL_SETS, formatPrice, SIZES, type Size, type SwimSet } from '@/data/sets'
+import { ALL_SETS, formatPrice, picsOf, SIZES, type Size, type SwimSet } from '@/data/sets'
 import { cn } from '@/lib/utils'
 
 /**
  * The quick view drawer (after John Hardy): the pictures at the top, then
- * the name and price, the colourways, the sizes in small boxes, the size
+ * the name and price, a swatch per design, the sizes in small boxes, the size
  * guide, a wide "Add to bag" bar and a short list of details.
  */
 export function QuickView({ set }: { set: SwimSet }) {
@@ -19,7 +19,7 @@ export function QuickView({ set }: { set: SwimSet }) {
   const [nudge, setNudge] = useState(0)
   const [pic, setPic] = useState(0)
   const track = useRef<HTMLDivElement>(null)
-  const pics = [set.photo, set.scene, ...(set.detail ? [set.detail] : [])]
+  const pics = picsOf(set)
 
   const go = (n: number) => {
     const el = track.current
@@ -35,8 +35,8 @@ export function QuickView({ set }: { set: SwimSet }) {
 
   const details = [
     ['Style no', `SOL-${set.no}-${set.slug.toUpperCase()}`],
-    ['One-piece', set.name],
-    ['Print', `${set.inkName} crabs, stingrays and palms`],
+    ['One-piece', set.top],
+    ['Shorts', set.shorts[0].toUpperCase() + set.shorts.slice(1)],
     ['In the set', 'One-piece, matching shorts, swim pouch'],
     ['Arrives', 'April 2027'],
   ]
@@ -86,14 +86,14 @@ export function QuickView({ set }: { set: SwimSet }) {
 
         <div className="qv__field">
           <p className="qv__label">
-            Colour: <span>{set.name}</span>
+            Design: <span>{set.name}</span>
           </p>
-          <div className="qv__swatches" role="group" aria-label="Colourway">
+          <div className="qv__swatches" role="group" aria-label="Design">
             {ALL_SETS.map((s) => (
               <button
                 key={s.slug}
                 type="button"
-                style={{ background: s.color }}
+                style={{ background: `url(${s.swatch}) center / cover` }}
                 aria-label={s.name}
                 aria-pressed={s.slug === set.slug}
                 onClick={() => openQuick(s.slug)}

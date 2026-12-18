@@ -1,5 +1,5 @@
 import { isRouteErrorResponse, useRouteError } from 'react-router'
-import pool from '@/assets/photos/scene-coral-pink.webp'
+import pool from '@/assets/photos/pool.webp'
 import { TransitionLink } from '@/app/transition'
 import { Button } from '@/components/ui/button'
 import { useDocumentTitle } from '@/hooks/use-document-title'
@@ -8,7 +8,7 @@ function Lost({ label, title, text, cta }: { label: string; title: string; text:
   return (
     <section className="wrap lost page">
       <figure className="lost__photo">
-        <img src={pool} alt="The coral pink set on a towel on a teak lounger by the pool" width={1080} height={1360} />
+        <img src={pool} alt="A turquoise pool in palm shade, white towels and a straw hat on the warm stone edge" />
       </figure>
       <div className="lost__copy">
         <p className="eyebrow">{label}</p>

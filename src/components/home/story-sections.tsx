@@ -1,8 +1,8 @@
 import { useRef } from 'react'
 import courtyard from '@/assets/photos/courtyard.webp'
-import gift from '@/assets/photos/gift.webp'
 import pool from '@/assets/photos/pool.webp'
-import row from '@/assets/photos/sets-row.webp'
+import row from '@/assets/photos/designs/lineup.webp'
+import pouch from '@/assets/photos/pouch.webp'
 import sewing from '@/assets/photos/sewing.webp'
 import sketches from '@/assets/photos/sketches.webp'
 import towel from '@/assets/photos/towel.webp'
@@ -123,7 +123,7 @@ const STEPS: Step[] = [
     title: 'So I decided to create it',
     text: 'Solae makes matching swim sets: a one-piece paired with shorts.',
     src: sketches,
-    alt: 'Pencil sketches of modest swim sets on an oak table, with swatches in the four colours, scissors and a tape measure',
+    alt: 'Pencil sketches of swim sets on an oak table, with fabric swatches, scissors and a tape measure',
   },
   {
     title: 'For girls like me',
@@ -141,14 +141,14 @@ const STEPS: Step[] = [
     title: 'Bright, free, your own',
     text: 'To me, it represents what summer should feel like: bright, free and completely your own.',
     src: row,
-    alt: 'The four sets folded in a row on linen: berry, coral pink, seafoam and apricot',
+    alt: 'Ghalia’s three sets side by side: the turtle print, the stripes and the shells, each with its shorts',
     pos: '50% 50%',
   },
   {
     title: 'Collection 01',
-    text: 'Arriving in April 2027 in four colours to start, each set folded in its own Solae swim pouch.',
-    src: gift,
-    alt: 'An apricot set folded on blush tissue in a cream box, with a kraft hang tag and a berry swim pouch',
+    text: 'Arriving in April 2027 in three designs to start, each set folded in its own Solae swim pouch.',
+    src: pouch,
+    alt: 'A berry drawstring swim pouch, sunglasses and a folded towel on the stone edge of a pool',
   },
 ]
 

@@ -34,7 +34,7 @@ export function ProductCard({ set, eager, dim, className }: CardProps) {
         <h3 className="cell__name">The {set.name} set</h3>
         <p className="cell__sub">
           <span>
-            {set.name}, with {set.inkName.toLowerCase()} print
+            {set.top}, {set.shorts}
           </span>
           <span className="cell__kind">One-piece and shorts</span>
         </p>

@@ -5,7 +5,7 @@ import { TransitionLink } from '@/app/transition'
 import { Roll } from '@/app/motion'
 import { useUI } from '@/app/ui'
 import { Logo } from '@/components/brand/logo'
-import { MORE_SETS, SETS, type Photo } from '@/data/sets'
+import { SETS, type Photo } from '@/data/sets'
 import { cn } from '@/lib/utils'
 
 /** Thin berry line of news above the header; the home page opens full screen without it */
@@ -43,23 +43,16 @@ function Chevron() {
 
 type MegaItem = { id: string; name: string; to: string; text: string; pics: Photo[] }
 
-/** What the Shop panel lists: the collection, each set, then the extra colourways */
+/** What the Shop panel lists: the collection, then each of Ghalia's designs */
 const MEGA: MegaItem[] = [
   {
     id: 'all',
     name: 'Collection 01',
     to: '/sets',
-    text: 'Four modest swim sets, each a one-piece with matching printed shorts. Arriving April 2027.',
-    pics: [SETS[0].scene, SETS[1].scene],
+    text: 'Three swim sets, each a one-piece with matching shorts. Arriving April 2027.',
+    pics: [SETS[0].photo, SETS[2].photo],
   },
   ...SETS.map((s) => ({ id: s.slug, name: s.name, to: `/sets/${s.slug}`, text: s.lede, pics: [s.photo, s.scene] })),
-  {
-    id: 'new',
-    name: 'The new colours',
-    to: '/sets',
-    text: `Four more colourways: ${MORE_SETS.map((s) => s.name).join(', ')}.`,
-    pics: [MORE_SETS[0].photo, MORE_SETS[1].photo],
-  },
 ]
 
 // AOI's timings: hover opens after 200ms (at once if a menu closed under 300ms ago)
