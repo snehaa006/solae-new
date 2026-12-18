@@ -7,6 +7,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/compone
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { cn } from '@/lib/utils'
+import { chime, sfx } from '@/lib/sfx'
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
@@ -49,12 +50,14 @@ export function WaitlistForm({
     e.preventDefault()
     if (!EMAIL_RE.test(email.trim())) {
       setNote({ text: 'That email looks a little off. Mind checking it?', error: true })
+      sfx('caution', 0.45)
       return
     }
     joinWaitlist(email.trim(), interest)
     setEmail('')
     setNote({ text: done })
     toast('You are on the list', { description: 'Collection 01 · April 2027' })
+    chime()
     onDone?.()
   }
 
@@ -63,7 +66,7 @@ export function WaitlistForm({
       <div
         className={cn(
           'flex items-center gap-2',
-          cta && 'rounded-full border border-berry/25 bg-white/70 p-1 pl-0 transition-colors focus-within:border-berry',
+          cta && 'rounded-full border border-berry/25 bg-cream/70 p-1 pl-0 transition-colors focus-within:border-berry',
         )}
       >
         <Label htmlFor={id} className="sr-only">
@@ -79,7 +82,7 @@ export function WaitlistForm({
           aria-invalid={!!note?.error}
           aria-describedby={`${id}-note`}
           className={cn(
-            'h-[46px] flex-1 rounded-full border-berry/25 bg-white/55 px-5 text-[15px] text-berry shadow-none placeholder:text-berry/45 focus-visible:border-berry focus-visible:ring-0 aria-invalid:border-[#A3263C] aria-invalid:ring-0 md:text-[15px]',
+            'h-[46px] flex-1 rounded-full border-berry/25 bg-cream/55 px-5 text-[15px] text-berry shadow-none placeholder:text-berry/45 focus-visible:border-berry focus-visible:ring-0 aria-invalid:border-[#A3263C] aria-invalid:ring-0 md:text-[15px]',
             cta && 'h-10 border-0 bg-transparent focus-visible:border-0',
           )}
         />

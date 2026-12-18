@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router'
 import { BagProvider } from '@/app/bag'
 import { IntroProvider } from '@/app/intro'
+import { Motion } from '@/app/motion'
 import { SmoothScrollProvider } from '@/app/smooth-scroll'
 import { TransitionProvider } from '@/app/transition'
 import { UIProvider } from '@/app/ui'
@@ -50,6 +51,7 @@ export function RootLayout() {
               <WaitlistDialog />
               <Toaster />
               <SlideLines />
+              <Motion />
             </TooltipProvider>
           </TransitionProvider>
         </SmoothScrollProvider>

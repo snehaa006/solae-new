@@ -1,4 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react'
+import { SoundToggle } from '@/app/motion'
 import { TransitionLink } from '@/app/transition'
 import { useUI } from '@/app/ui'
 import { INSTAGRAM } from '@/components/brand/logo'
@@ -7,8 +8,9 @@ import { Line } from '@/components/ui/slide-line'
 import { SETS } from '@/data/sets'
 import { LETTERS } from '@/lib/brand'
 import { gsap, useGSAP } from '@/lib/gsap'
+import { chime, sfx } from '@/lib/sfx'
 
-const WORD = Object.values(LETTERS).join(' ')
+const WORD = Object.entries(LETTERS)
 
 /** how far the wordmark's light edge moves with the pointer, in rem, each way */
 const SHADOW_MAX = 0.5
@@ -24,12 +26,14 @@ function FootForm() {
     const v = email.trim()
     if (!v || !EMAIL_RE.test(v)) {
       setNote({ text: v ? 'Please enter a valid email address' : 'Please enter your email', error: true })
+      sfx('caution', 0.45)
       input.current?.focus()
       return
     }
     joinWaitlist(v, 'footer')
     setEmail('')
     setNote({ text: 'Thanks, you’re on the list. See you in April.' })
+    chime()
   }
 
   return (
@@ -66,8 +70,9 @@ function FootForm() {
 
 /**
  * Footer, as Cocoon's (cocoonblanket.com), from its own code:
- * - near black, the wordmark across the full width in the same black, so it
- *   shows only by a soft light edge (a 1px drop shadow) and a faint glow;
+ * - on cream, the wordmark across the full width with each letter in one of
+ *   Ghalia's colours (seafoam, coral, apricot, coral, seafoam), raised by a
+ *   soft berry edge (a 1px drop shadow) and a faint glow;
  * - that light edge follows the pointer, up to 0.5rem each way, easing over
  *   1s (power3.out), as if a lamp moved across raised letters;
  * - the waitlist on the left, two columns of links from the middle, a legal
@@ -129,7 +134,9 @@ export function SiteFooter() {
         <div className="foot__word" ref={word}>
           <span className="foot__mark" ref={mark}>
             <svg viewBox="0 0 1243 415" role="img" aria-label="Solae">
-              <path d={WORD} />
+              {WORD.map(([l, d]) => (
+                <path key={l} d={d} />
+              ))}
             </svg>
           </span>
         </div>
@@ -193,6 +200,9 @@ export function SiteFooter() {
                     <Line />
                   </a>
                 </li>
+                <li>
+                  <SoundToggle />
+                </li>
               </ul>
             </nav>
           </div>
@@ -206,6 +216,9 @@ export function SiteFooter() {
                 Instagram
                 <Line />
               </a>
+            </li>
+            <li>
+              <SoundToggle />
             </li>
           </ul>
           <p className="foot__credit">

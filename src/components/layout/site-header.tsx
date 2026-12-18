@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type PointerEvent } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type FocusEvent, type KeyboardEvent, type PointerEvent } from 'react'
 import { useLocation } from 'react-router'
 import { useBag } from '@/app/bag'
 import { TransitionLink } from '@/app/transition'
+import { Roll } from '@/app/motion'
 import { useUI } from '@/app/ui'
 import { Logo } from '@/components/brand/logo'
 import { MORE_SETS, SETS, type Photo } from '@/data/sets'
@@ -83,13 +84,27 @@ function lightAt(x: number, y: number): boolean | null {
     const { r, g, b, a } = parseRGBA(getComputedStyle(el).backgroundColor)
     if (a > 0.05) return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.5
   }
-  return true // the page itself is white
+  return true // the page itself is light
+}
+
+/** The colour of the chapter under a point: the first full-width background behind it,
+ *  so the header takes on the section it sits over (a picture inside it doesn't count). */
+function groundAt(x: number, y: number): string | null {
+  const hit = document.elementFromPoint(x, y)
+  if (!hit || hit.closest('.pt')) return null
+  for (let el: Element | null = hit; el && el !== document.documentElement; el = el.parentElement) {
+    if (el.getBoundingClientRect().width < window.innerWidth * 0.9) continue
+    const bg = getComputedStyle(el).backgroundColor
+    if (parseRGBA(bg).a > 0.95) return bg
+  }
+  return null
 }
 
 /** Header after AOI: spaced capitals across the full width, logo in the middle.
  *  Like AOI it checks three points just under itself (left, middle, right) once scrolling has
- *  rested for 100ms: over a light page it fills white with berry type, over a photo or a dark
- *  band it clears to light type, fading .5s. Shop opens AOI's drop-down panel. */
+ *  rested for 100ms: over a light page it fills with the colour of the chapter beneath (shell,
+ *  seafoam light, cream) with berry type, over a photo or a dark band it clears to light type,
+ *  fading .5s. Shop opens AOI's drop-down panel, in the same colour. */
 export function SiteHeader() {
   const head = useRef<HTMLElement>(null)
   const count = useRef<HTMLSpanElement>(null)
@@ -99,6 +114,7 @@ export function SiteHeader() {
   const { count: n } = useBag()
   const { pathname } = useLocation()
   const [light, setLight] = useState(false)
+  const [ground, setGround] = useState<string | null>(null)
   const [open, setOpen] = useState(false)
   const [primed, setPrimed] = useState(false)
   const [active, setActive] = useState(MEGA[0].id)
@@ -124,6 +140,7 @@ export function SiteHeader() {
       }
       if (seen < 3 && document.querySelector('.pt.is-active')) return later() // look again once the wipe is gone
       if (seen) setLight(lit / seen >= 0.5)
+      setGround(groundAt(g.left + g.width / 2, y))
     }
     const later = () => {
       clearTimeout(t)
@@ -226,7 +243,11 @@ export function SiteHeader() {
   const here = (p: string) => (pathname === p ? 'page' : undefined)
 
   return (
-    <header className={cn('nav', light && 'is-light', open && 'is-open')} ref={head}>
+    <header
+      className={cn('nav', light && 'is-light', open && 'is-open')}
+      ref={head}
+      style={light && ground ? ({ '--nav-bg': ground } as CSSProperties) : undefined}
+    >
       <nav className="nav__side" aria-label="Main">
         <button
           className="nav__burger"
@@ -247,28 +268,28 @@ export function SiteHeader() {
             aria-controls="nav-mega"
             onKeyDown={onShopKey}
           >
-            Shop
+            <Roll>Shop</Roll>
             <Chevron />
           </TransitionLink>
         </div>
         <TransitionLink to="/story" className="nav__a" aria-current={here('/story')}>
-          Our story
+          <Roll>Our story</Roll>
         </TransitionLink>
       </nav>
       <Logo className="nav__logo" />
       <div className="nav__side nav__side--end">
         <button type="button" className="nav__a" onClick={() => openSheet('waitlist')}>
-          Waitlist
+          <Roll>Waitlist</Roll>
         </button>
         <button type="button" className="nav__a nav__bag" onClick={() => openSheet('bag')} aria-label={`Bag, ${n} items`}>
-          Bag
+          <Roll>Bag</Roll>
           <span className="nav__count" ref={count}>
             [ {n} ]
           </span>
         </button>
       </div>
 
-      {/* AOI's drop-down: a dim layer over the page, a white panel that grows down from
+      {/* AOI's drop-down: a dim layer over the page, a panel that grows down from
           behind the header, and a hairline under the header once it has opened */}
       <div className="nav__shade" aria-hidden="true" />
       <div className="mega" id="nav-mega" ref={mega} onPointerEnter={stay} onPointerLeave={hideSoon} onBlur={onMegaBlur}>
@@ -286,7 +307,7 @@ export function SiteHeader() {
                     hide()
                   }}
                 >
-                  {m.name}
+                  <Roll>{m.name}</Roll>
                 </TransitionLink>
               </li>
             ))}

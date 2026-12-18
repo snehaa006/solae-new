@@ -10,10 +10,10 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-berry text-cream hover:bg-[#7E2C5B]",
+        default: "bg-berry text-cream hover:bg-coral hover:text-berry",
         outline: "border-berry text-berry hover:bg-berry hover:text-cream",
         secondary: "bg-berry/[.07] text-berry hover:bg-berry/[.12]",
-        light: "bg-[#FFFCF7] text-berry hover:bg-white",
+        light: "bg-paper text-berry hover:bg-cream",
         ghost: "text-berry hover:bg-berry/[.06]",
         link: "h-auto rounded-none px-0 text-berry hover:underline hover:underline-offset-4",
       },

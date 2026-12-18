@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { getSet, type Size, type SwimSet } from '@/data/sets'
+import { sfx } from '@/lib/sfx'
 
 export type BagLine = { slug: string; size: Size; qty: number }
 type BagItem = BagLine & { set: SwimSet }
@@ -52,6 +53,7 @@ export function BagProvider({ children }: { children: ReactNode }) {
   }, [lines, note])
 
   const add = useCallback((slug: string, size: Size, qty = 1) => {
+    sfx('celebration', 0.5)
     setLastSize(size)
     setLines((ls) => {
       const hit = ls.find((l) => l.slug === slug && l.size === size)

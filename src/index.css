@@ -70,21 +70,21 @@
 }
 
 :root {
-  --background: #FFFFFF;          /* pure white page */
+  --background: #F9DCD5;          /* shell: the ground */
   --foreground: #6B1F4A;          /* berry */
   --card: #FFFCF6;                /* paper */
   --card-foreground: #6B1F4A;
-  --popover: #FFFFFF;
+  --popover: #FAF2E3;             /* cream: sheets and dialogs */
   --popover-foreground: #6B1F4A;
   --primary: #6B1F4A;             /* berry */
   --primary-foreground: #FAF2E3;
   --secondary: #F9DCD5;           /* shell */
   --secondary-foreground: #6B1F4A;
-  --muted: #F6EDE2;
+  --muted: #F6EAD5;               /* cream deep */
   --muted-foreground: #85496A;    /* berry soft */
   --accent: #F2A65A;              /* apricot */
   --accent-foreground: #6B1F4A;
-  --destructive: #A3263C;
+  --destructive: #6B1F4A;
   --border: #E6D5CE;              /* line */
   --input: #E6D5CE;
   --ring: #6B1F4A;
@@ -93,7 +93,7 @@
 
 @layer base {
   * { @apply border-border outline-ring/50; }
-  html { @apply font-sans; background: #FFFFFF; }
+  html { @apply font-sans; background: #F9DCD5; }
   body { @apply bg-background text-foreground; }
   button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
 }
