@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent, type RefObject } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import { SoundToggle } from '@/app/motion'
 import { TransitionLink } from '@/app/transition'
 import { useUI } from '@/app/ui'
@@ -14,63 +14,6 @@ const WORD = Object.entries(LETTERS)
 
 /** how far the wordmark's light edge moves with the pointer, in rem, each way */
 const SHADOW_MAX = 0.5
-
-/*
- * TRYING: versions of the wordmark's touch of colour (see .foot[data-look] in solae.css), with a
- * switcher shown only on the testing site and locally. Remove the switcher and the unchosen
- * versions once one is picked.
- */
-const LOOKS = [
-  ['0', 'As it was'],
-  ['A', 'Sunlit edge'],
-  ['B', 'Warm glow'],
-  ['C', 'Coral depth'],
-  ['D', 'Coral shadow'],
-  ['E', 'Sun and depth'],
-] as const
-type Look = (typeof LOOKS)[number][0]
-const TRYING = typeof window !== 'undefined' && /^(solae-staging\.|localhost$|127\.)/.test(window.location.hostname)
-const isLook = (v: string | null): v is Look => LOOKS.some(([k]) => k === v)
-
-function startLook(): Look {
-  if (!TRYING) return 'A'
-  const fromUrl = new URLSearchParams(window.location.search).get('footer')?.toUpperCase() ?? null
-  if (isLook(fromUrl)) return fromUrl
-  const saved = localStorage.getItem('solae-foot')
-  return isLook(saved) ? saved : 'A'
-}
-
-/** The switcher: shows while the footer is on screen */
-function LookPicker({ look, setLook, foot }: { look: Look; setLook: (l: Look) => void; foot: RefObject<HTMLElement | null> }) {
-  const [near, setNear] = useState(false)
-  useEffect(() => {
-    const el = foot.current
-    if (!el) return
-    const io = new IntersectionObserver(([e]) => setNear(e.isIntersecting), { threshold: 0.25 })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [foot])
-  if (!near) return null
-  return (
-    <div className="foot__try" role="group" aria-label="Footer version (testing only)" data-sfx="none">
-      <span>{LOOKS.find(([k]) => k === look)![1]}</span>
-      {LOOKS.map(([k, name]) => (
-        <button
-          key={k}
-          type="button"
-          title={name}
-          aria-pressed={look === k}
-          onClick={() => {
-            setLook(k)
-            localStorage.setItem('solae-foot', k)
-          }}
-        >
-          {k === '0' ? 'Off' : k}
-        </button>
-      ))}
-    </div>
-  )
-}
 
 /** Email field and a light button, with a line under them for the reply */
 function FootForm() {
@@ -128,8 +71,8 @@ function FootForm() {
 /**
  * Footer, as Cocoon's (cocoonblanket.com), from its own code:
  * - on white, the wordmark across the full width in white letters, raised
- *   only by a 1px berry shade and a faint glow, with one small touch of
- *   colour (the versions are being tried on the testing site);
+ *   by a 1px berry shade with a soft coral depth behind it, a thin line of
+ *   apricot sunlight on the other side, and a faint glow;
  * - that light edge follows the pointer, up to 0.5rem each way, easing over
  *   1s (power3.out), as if a lamp moved across raised letters;
  * - the waitlist on the left, two columns of links from the middle, a legal
@@ -141,7 +84,6 @@ function FootForm() {
 export function SiteFooter() {
   const { openSheet } = useUI()
   const ref = useRef<HTMLElement>(null)
-  const [look, setLook] = useState<Look>(startLook)
   const word = useRef<HTMLDivElement>(null)
   const mark = useRef<HTMLSpanElement>(null)
 
@@ -187,7 +129,7 @@ export function SiteFooter() {
   const toTop = () => window.dispatchEvent(new Event('solae:top'))
 
   return (
-    <footer className="foot" id="footer" ref={ref} data-look={look}>
+    <footer className="foot" id="footer" ref={ref}>
       <div className="foot__in">
         <div className="foot__word" ref={word}>
           <span className="foot__mark" ref={mark}>
@@ -287,7 +229,6 @@ export function SiteFooter() {
           </p>
         </div>
       </div>
-      {TRYING && <LookPicker look={look} setLook={setLook} foot={ref} />}
     </footer>
   )
 }
