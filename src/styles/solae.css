@@ -920,17 +920,31 @@
   .rev__label { font: var(--t-small); letter-spacing: .02em; color: var(--ink-3); }
 
   /* ---------- footer ---------- */
-  .foot { --fb: var(--cream); --fw: var(--ink); --fl: rgba(107, 31, 74, .74); --f-edge: rgba(107, 31, 74, .3); --f-hi: rgba(255, 255, 255, .95); --f-lo: rgba(107, 31, 74, .3); position: relative; overflow: hidden; background: var(--fb); color: var(--fw); }
+  .foot { --fb: #FFFFFF; --fw: var(--ink); --fl: rgba(107, 31, 74, .74); --f-edge: rgba(107, 31, 74, .3); --f-hi: rgba(255, 255, 255, .95); --f-lo: rgba(107, 31, 74, .3); position: relative; overflow: hidden; border-top: 1px solid var(--line); background: var(--fb); color: var(--fw); }
   .foot__in { display: flex; flex-direction: column; min-height: 100svh; padding: max(4rem, calc(var(--nav-h) + 4px)) 1.5rem 1.5rem; font: var(--t-small); letter-spacing: .02em; }
   .foot__word { width: 100%; margin-bottom: 4rem; }
-  /* the raised wordmark on the white footer: pale letters, each edged in a deeper shade of its own
-     colour on the side away from the pointer and faintly on the lit side; both follow the pointer, so
-     the letters seem to turn towards it */
-  .foot__mark { --fsx: 0; --fsy: -3; display: block; width: 100%; }
-  .foot__mark svg { display: block; width: 100%; height: auto; max-height: max(8rem, calc(100svh - 25rem)); }
-  /* each letter in a pale brand colour, its edge drawn in the deeper shade of the same colour */
-  .foot__mark path { --lit: var(--seafoam); --glow: rgba(168, 213, 194, .25); fill: var(--sea); filter: drop-shadow(calc(var(--fsx) * -1px) calc(var(--fsy) * -1px) .0625rem var(--lit)) drop-shadow(calc(var(--fsx) * .5px) calc(var(--fsy) * .5px) .0625rem rgba(107, 31, 74, .08)) drop-shadow(0 0 .625rem var(--glow)); }
-  .foot__mark path:nth-child(even) { --lit: var(--coral); --glow: rgba(238, 140, 126, .2); fill: var(--bg); }
+  /* the raised wordmark: white letters on the white footer, shown only by a berry shade cast on one side
+     and a fainter one on the other; both follow the pointer, so the letters seem to turn towards it.
+     TRYING: the versions below add one small touch of colour each (data-look, chosen on the testing site) */
+  .foot__mark { --fsx: 0; --fsy: -3; display: block; width: 100%; filter: drop-shadow(calc(var(--fsx) * -1px) calc(var(--fsy) * -1px) .0625rem rgba(107, 31, 74, .42)) drop-shadow(calc(var(--fsx) * .5px) calc(var(--fsy) * .5px) .0625rem rgba(107, 31, 74, .1)) drop-shadow(0 0 .625rem rgba(107, 31, 74, .07)); will-change: filter; }
+  .foot__mark svg { display: block; width: 100%; height: auto; max-height: max(8rem, calc(100svh - 25rem)); fill: var(--fb); }
+  /* A, sunlit edge: the lit side catches a thin line of apricot */
+  .foot[data-look="A"] .foot__mark { filter: drop-shadow(calc(var(--fsx) * -1px) calc(var(--fsy) * -1px) .0625rem rgba(107, 31, 74, .42)) drop-shadow(calc(var(--fsx) * .6px) calc(var(--fsy) * .6px) .0625rem rgba(242, 166, 90, .8)) drop-shadow(0 0 .625rem rgba(107, 31, 74, .07)); }
+  /* B, warm glow: a faint coral haze around the letters */
+  .foot[data-look="B"] .foot__mark { filter: drop-shadow(calc(var(--fsx) * -1px) calc(var(--fsy) * -1px) .0625rem rgba(107, 31, 74, .42)) drop-shadow(calc(var(--fsx) * .5px) calc(var(--fsy) * .5px) .0625rem rgba(107, 31, 74, .1)) drop-shadow(0 0 1.5rem rgba(238, 140, 126, .28)); }
+  /* C, coral depth: a soft coral layer behind the berry shade */
+  .foot[data-look="C"] .foot__mark { filter: drop-shadow(calc(var(--fsx) * -1px) calc(var(--fsy) * -1px) .0625rem rgba(107, 31, 74, .42)) drop-shadow(calc(var(--fsx) * -2.2px) calc(var(--fsy) * -2.2px) .125rem rgba(238, 140, 126, .55)) drop-shadow(calc(var(--fsx) * .5px) calc(var(--fsy) * .5px) .0625rem rgba(107, 31, 74, .1)) drop-shadow(0 0 .625rem rgba(107, 31, 74, .07)); }
+  /* D, coral shadow: the shade itself in coral */
+  .foot[data-look="D"] .foot__mark { filter: drop-shadow(calc(var(--fsx) * -1px) calc(var(--fsy) * -1px) .0625rem rgba(238, 140, 126, .85)) drop-shadow(calc(var(--fsx) * .5px) calc(var(--fsy) * .5px) .0625rem rgba(107, 31, 74, .1)) drop-shadow(0 0 .625rem rgba(238, 140, 126, .12)); }
+  /* E, sun and depth: A and C together */
+  .foot[data-look="E"] .foot__mark { filter: drop-shadow(calc(var(--fsx) * -1px) calc(var(--fsy) * -1px) .0625rem rgba(107, 31, 74, .42)) drop-shadow(calc(var(--fsx) * -2.2px) calc(var(--fsy) * -2.2px) .125rem rgba(238, 140, 126, .45)) drop-shadow(calc(var(--fsx) * .6px) calc(var(--fsy) * .6px) .0625rem rgba(242, 166, 90, .7)) drop-shadow(0 0 .625rem rgba(107, 31, 74, .07)); }
+  /* the version switcher, on the testing site only */
+  .foot__try { position: fixed; right: 16px; bottom: 16px; z-index: 60; display: flex; align-items: center; gap: 4px; padding: 6px 6px 6px 14px; border-radius: 999px; background: var(--ink); color: var(--cream); font: 500 11px/1 var(--font-sans); letter-spacing: .04em; box-shadow: 0 10px 30px -12px rgba(48, 14, 32, .5); }
+  .foot__try span { margin-right: 6px; white-space: nowrap; }
+  .foot__try button { min-width: 30px; height: 30px; padding: 0 8px; border-radius: 999px; color: var(--cream); font: inherit; transition: background-color .2s, color .2s; }
+  .foot__try button:hover { background: rgba(255, 252, 246, .16); }
+  .foot__try button[aria-pressed="true"] { background: var(--cream); color: var(--ink); }
+  body:has(.atc) .foot__try { bottom: calc(var(--atc-h) + 16px); }
   .foot__body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2rem; margin-bottom: auto; }
   .foot__news { grid-column: span 4; }
   .foot__label { margin-bottom: .5rem; color: var(--fl); }
