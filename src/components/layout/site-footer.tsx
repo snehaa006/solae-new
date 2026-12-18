@@ -70,9 +70,9 @@ function FootForm() {
 
 /**
  * Footer, as Cocoon's (cocoonblanket.com), from its own code:
- * - on cream, the wordmark across the full width with each letter in one of
- *   Ghalia's colours (seafoam, coral, apricot, coral, seafoam), raised by a
- *   soft berry edge (a 1px drop shadow) and a faint glow;
+ * - on white, the wordmark across the full width, its letters in pale seafoam
+ *   and shell by turns, each raised by a 1px edge in the deeper shade of its
+ *   own colour (seafoam, coral) and a faint glow;
  * - that light edge follows the pointer, up to 0.5rem each way, easing over
  *   1s (power3.out), as if a lamp moved across raised letters;
  * - the waitlist on the left, two columns of links from the middle, a legal
