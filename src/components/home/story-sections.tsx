@@ -9,9 +9,9 @@ import towel from '@/assets/photos/towel.webp'
 import umbrella from '@/assets/photos/umbrella.webp'
 import { TransitionLink } from '@/app/transition'
 import { Sun } from '@/components/brand/sun'
-import { SCRIPT_STROKES, SCRIPT_VIEWBOX, SCRIPT_WORD } from '@/components/home/ghalia-script'
+import { GHALIA_LINES, GHALIA_VIEWBOX } from '@/components/home/ghalia-script'
 import { GHALIA_PORTRAIT } from '@/data/ghalia'
-import { gsap, reduceMotion, ScrollTrigger, useGSAP } from '@/lib/gsap'
+import { clamp, gsap, reduceMotion, ScrollTrigger, useGSAP } from '@/lib/gsap'
 import { cn } from '@/lib/utils'
 
 /** Her portrait (see data/ghalia.ts); until it is in, a summer still life stands in for it */
@@ -22,10 +22,14 @@ const PICTURE = GHALIA_PORTRAIT
 /**
  * The founder, laid out after Tilly Sveaas: a box the full width of the page,
  * her words on a quiet panel on the left and her picture filling the right
- * half, both halves square. Under the quote her name is signed by hand: the
- * pen follows each stroke in order (the G, the h, the a, the l, the i, the a,
- * then the dot), in step with the scroll, and lifts it off again on the way
- * back up.
+ * half, both halves square.
+ *
+ * Her name is written across her picture the way John Hardy writes
+ * "handcrafted" across theirs: one even line, as if in marker, that runs past
+ * the edge of the picture. The pen writes it as the picture comes up the
+ * screen (the G, the h, the a, the l, the i, the a, then the dot) at one
+ * steady speed, each stroke starting where the last one ended, and takes it
+ * back off on the way up.
  */
 export function Handwritten() {
   const ref = useRef<HTMLElement>(null)
@@ -33,25 +37,39 @@ export function Handwritten() {
   useGSAP(
     () => {
       const q = gsap.utils.selector(ref)
-      const pen = q<SVGPathElement>('.hand__pen path')
-      if (!pen.length) return
+      const sign = q<SVGSVGElement>('.hand__sign')[0]
+      const lines = q<SVGPathElement>('.hand__sign path')
+      if (!sign || !lines.length) return
+      const lengths = lines.map((l) => l.getTotalLength())
+      const total = lengths.reduce((a, b) => a + b, 0)
+      lines.forEach((l, i) => (l.style.strokeDasharray = `${lengths[i]} ${lengths[i]}`))
+
+      // how much of the name is written, 0 to 1: one pen, one speed. A line
+      // stays hidden until the pen reaches it, since a round nib would leave a
+      // dot where nothing has been written yet.
+      const write = (progress: number) => {
+        let ink = total * clamp(progress, 0, 1)
+        lines.forEach((l, i) => {
+          const done = clamp(ink / lengths[i], 0, 1)
+          ink -= lengths[i]
+          l.style.strokeDashoffset = String(lengths[i] * (1 - done))
+          l.style.visibility = done > 0 ? 'visible' : 'hidden'
+        })
+      }
+
       if (reduceMotion) {
-        gsap.set(pen, { drawSVG: '100%' })
+        write(1)
         return
       }
-      // one constant pen speed: each stroke takes as long as it is long, with a
-      // short lift between strokes. The signing starts as the name comes up
-      // into view and is done by the time the box sits in the middle of the screen.
-      // A stroke stays hidden until the pen reaches it: a round nib leaves a
-      // dot even where nothing has been drawn yet.
-      gsap.set(pen, { drawSVG: '0%', visibility: 'hidden' })
-      const tl = gsap.timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: { trigger: q('.hand__word')[0], start: 'top 94%', end: 'top 54%', scrub: 0.6 },
-      })
-      pen.forEach((p, i) => {
-        const at = i ? '+=0.05' : 0
-        tl.set(p, { visibility: 'visible' }, at).to(p, { drawSVG: '100%', duration: p.getTotalLength() / 100 }, '<')
+      write(0)
+      // John Hardy's range: from the name's middle at the foot of the screen to
+      // its middle two fifths of the way down
+      const pen = { progress: 0 }
+      gsap.to(pen, {
+        progress: 1,
+        ease: 'none',
+        onUpdate: () => write(pen.progress),
+        scrollTrigger: { trigger: sign, start: 'center 100%', end: 'center 40%', scrub: true },
       })
     },
     { scope: ref },
@@ -71,19 +89,6 @@ export function Handwritten() {
             </p>
           </blockquote>
 
-          <svg className="hand__word" viewBox={SCRIPT_VIEWBOX} aria-hidden="true">
-            <defs>
-              <mask id="hand-ink" maskUnits="userSpaceOnUse" x="-31" y="-208" width="399" height="315">
-                <g className="hand__pen">
-                  {SCRIPT_STROKES.map((s, i) => (
-                    <path key={i} d={s.d} strokeWidth={s.w} />
-                  ))}
-                </g>
-              </mask>
-            </defs>
-            <path d={SCRIPT_WORD} mask="url(#hand-ink)" />
-          </svg>
-
           <TransitionLink to="/story" className="tl__link hand__link">
             Discover our story
           </TransitionLink>
@@ -92,6 +97,11 @@ export function Handwritten() {
 
       <figure className="hand__media">
         <img src={PICTURE.src} alt={PICTURE.alt} loading="lazy" decoding="async" />
+        <svg className="hand__sign" viewBox={GHALIA_VIEWBOX} aria-hidden="true">
+          {GHALIA_LINES.map((d, i) => (
+            <path key={i} d={d} />
+          ))}
+        </svg>
       </figure>
     </section>
   )

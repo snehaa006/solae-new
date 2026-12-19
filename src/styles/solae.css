@@ -768,12 +768,13 @@
   .hand__panel { display: flex; align-items: center; aspect-ratio: 1; background: var(--sun); }
   .hand__text { width: 46%; min-width: 280px; margin-left: 27%; }
   .hand__quote p { font: 400 clamp(16px, 1.2vw, 21px)/1.45 var(--font-serif); color: var(--ink); text-wrap: pretty; }
-  /* her name, signed under the quote: round-nibbed pen strokes in a mask, drawn one after another */
-  .hand__word { display: block; width: 74%; height: auto; margin: clamp(18px, 2vw, 34px) 0 0 -3%; overflow: visible; rotate: -7deg; fill: var(--ink); pointer-events: none; }
-  .hand__pen path { fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; }
   .hand__text .hand__link { display: inline-block; margin: clamp(22px, 2.4vw, 40px) 0 0; }
-  .hand__media { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--sand); }
+  /* no clipping: her name runs past the edge of the picture */
+  .hand__media { position: relative; aspect-ratio: 1; background: var(--sand); }
   .hand__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* her name across the picture, after John Hardy's "handcrafted": one even line in the ink colour, rising a little, its middle at
+     (--sign-x, --sign-y) of the picture, crossing onto the panel beside it. Written on as it scrolls in (Handwritten). */
+  .hand__sign { --sign-x: 18%; --sign-y: 62%; --sign-w: 84%; position: absolute; z-index: 2; left: var(--sign-x); top: var(--sign-y); width: var(--sign-w); height: auto; overflow: visible; translate: -50% -50%; rotate: -6deg; fill: none; stroke: var(--ink); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
 
   .tl { padding-top: var(--sec); background: var(--raise); }
   .tl__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 24px; padding-inline: var(--g); }
@@ -810,6 +811,7 @@
   .scard__sizes { top: 10px; }
   .hand { grid-template-columns: 1fr; }
   .hand__media { order: -1; aspect-ratio: 4 / 5; }
+  .hand__sign { --sign-x: 50%; --sign-y: 82%; --sign-w: 76%; stroke-width: 4.4; }
   .hand__panel { aspect-ratio: auto; justify-content: center; padding: clamp(56px, 14vw, 96px) var(--g); }
   .hand__text { width: min(100%, 420px); min-width: 0; margin: 0; }
   .tl__item { flex-basis: 84vw; }
@@ -1129,7 +1131,7 @@ body:has(.atc) .foot__in { padding-bottom: calc(var(--atc-h) + 1.5rem); }
   .hand__panel { padding: 48px 32px 56px; }
   .hand__text { width: 100%; text-align: center; }
   .hand__quote p { font-size: 18px; line-height: 27px; }
-  .hand__word { width: 52%; margin: 24px auto 0; }
+  .hand__sign { --sign-x: 50%; --sign-y: 84%; --sign-w: 88%; stroke-width: 5; }
   .hand__text .hand__link { margin-top: 24px; }
 
   /* reviews: cards the size of the picture row */
