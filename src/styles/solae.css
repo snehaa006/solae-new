@@ -768,10 +768,9 @@
   .hand__panel { display: flex; align-items: center; aspect-ratio: 1; background: var(--sun); }
   .hand__text { width: 46%; min-width: 280px; margin-left: 27%; }
   .hand__quote p { font: 400 clamp(16px, 1.2vw, 21px)/1.45 var(--font-serif); color: var(--ink); text-wrap: pretty; }
-  /* her name, signed under the quote: round-nibbed pen strokes in a mask, drawn one after another */
-  .hand__word { display: block; width: 74%; height: auto; margin: clamp(18px, 2vw, 34px) 0 0 -3%; overflow: visible; rotate: -7deg; fill: var(--ink); pointer-events: none; }
-  .hand__pen path { fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; }
   .hand__text .hand__link { display: inline-block; margin: clamp(22px, 2.4vw, 40px) 0 0; }
+  /* her name, signed under the quote in the even line of John Hardy's "handcrafted", written on as it scrolls in (Handwritten) */
+  .hand__sign { display: block; width: 71%; height: auto; margin: clamp(18px, 2vw, 34px) 0 0 -3%; overflow: visible; rotate: -7deg; fill: none; stroke: var(--ink); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
   .hand__media { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--sand); }
   .hand__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
@@ -1129,7 +1128,7 @@ body:has(.atc) .foot__in { padding-bottom: calc(var(--atc-h) + 1.5rem); }
   .hand__panel { padding: 48px 32px 56px; }
   .hand__text { width: 100%; text-align: center; }
   .hand__quote p { font-size: 18px; line-height: 27px; }
-  .hand__word { width: 52%; margin: 24px auto 0; }
+  .hand__sign { width: 50%; margin: 24px auto 0; stroke-width: 5; }
   .hand__text .hand__link { margin-top: 24px; }
 
   /* reviews: cards the size of the picture row */
