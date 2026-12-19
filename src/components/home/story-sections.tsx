@@ -152,6 +152,70 @@ const STEPS: Step[] = [
   },
 ]
 
+/** Holds the timeline in place while its track slides past (screens from 48rem) */
+function hold(root: HTMLElement) {
+  const q = gsap.utils.selector(root)
+  const pin = q('.tl__pin')[0] as HTMLElement
+  const track = q('.tl__track')[0] as HTMLElement
+  const fill = q('.tl__fill')[0] as HTMLElement
+  const dots = q('.tl__dot') as HTMLElement[]
+  root.classList.add('is-pinned')
+
+  const distance = () => Math.max(0, track.scrollWidth - window.innerWidth)
+  let marks: number[] = []
+  const measure = () => {
+    const w = track.scrollWidth
+    marks = dots.map((d) => (d.offsetLeft + (d.closest('.tl__item') as HTMLElement).offsetLeft) / w)
+  }
+  const paint = (tip: number) => {
+    // the line fills as the track slides, so its tip crosses the screen from left to right
+    gsap.set(fill, { scaleX: tip })
+    dots.forEach((d, i) => d.classList.toggle('is-on', tip >= marks[i] - 0.0005))
+  }
+
+  gsap.to(track, {
+    x: () => -distance(),
+    ease: 'none',
+    scrollTrigger: {
+      trigger: pin,
+      start: 'top top',
+      end: () => '+=' + distance(),
+      pin: true,
+      scrub: 0.5,
+      invalidateOnRefresh: true,
+      onRefresh: (self) => {
+        measure()
+        paint(self.progress)
+      },
+      onUpdate: (self) => paint(self.progress),
+      // while the story is held, the navbar slides away so the frame is only the line and the steps
+      onToggle: (self) => document.documentElement.classList.toggle('nav-away', self.isActive),
+    },
+  })
+  measure()
+  paint(0)
+
+  // text above can reflow once the fonts arrive; re-measure so the hold starts on time
+  const page = root.closest('main') ?? document.body
+  let last = page.offsetHeight
+  let raf = 0
+  const ro = new ResizeObserver(() => {
+    const h = page.offsetHeight
+    if (Math.abs(h - last) < 2) return
+    last = h
+    cancelAnimationFrame(raf)
+    raf = requestAnimationFrame(() => ScrollTrigger.refresh())
+  })
+  ro.observe(page)
+
+  return () => {
+    ro.disconnect()
+    cancelAnimationFrame(raf)
+    root.classList.remove('is-pinned')
+    document.documentElement.classList.remove('nav-away')
+  }
+}
+
 /**
  * After John Hardy's timeline: the section holds still while the steps of
  * her story slide past from right to left. A thin line runs along the top;
@@ -165,69 +229,15 @@ export function Timeline() {
     () => {
       if (reduceMotion || !ref.current) return
       const root = ref.current
-      const q = gsap.utils.selector(root)
-      const pin = q('.tl__pin')[0] as HTMLElement
-      const track = q('.tl__track')[0] as HTMLElement
-      const fill = q('.tl__fill')[0] as HTMLElement
-      const dots = q('.tl__dot') as HTMLElement[]
-      root.classList.add('is-pinned')
-
-      const distance = () => Math.max(0, track.scrollWidth - window.innerWidth)
-      let marks: number[] = []
-      const measure = () => {
-        const w = track.scrollWidth
-        marks = dots.map((d) => (d.offsetLeft + (d.closest('.tl__item') as HTMLElement).offsetLeft) / w)
-      }
-      const paint = (tip: number) => {
-        // the line fills as the track slides, so its tip crosses the screen from left to right
-        gsap.set(fill, { scaleX: tip })
-        dots.forEach((d, i) => d.classList.toggle('is-on', tip >= marks[i] - 0.0005))
-      }
-
-      gsap.to(track, {
-        x: () => -distance(),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: pin,
-          start: 'top top',
-          end: () => '+=' + distance(),
-          pin: true,
-          scrub: 0.5,
-          invalidateOnRefresh: true,
-          onRefresh: (self) => {
-            measure()
-            paint(self.progress)
-          },
-          onUpdate: (self) => paint(self.progress),
-          // while the story is held, the navbar slides away so the frame is only the line and the steps
-          onToggle: (self) => document.documentElement.classList.toggle('nav-away', self.isActive),
-        },
-      })
-      measure()
-      paint(0)
-
-      // text above can reflow once the fonts arrive; re-measure so the hold starts on time
-      const page = root.closest('main') ?? document.body
-      let last = page.offsetHeight
-      let raf = 0
-      const ro = new ResizeObserver(() => {
-        const h = page.offsetHeight
-        if (Math.abs(h - last) < 2) return
-        last = h
-        cancelAnimationFrame(raf)
-        raf = requestAnimationFrame(() => ScrollTrigger.refresh())
-      })
-      ro.observe(page)
-
-      return () => {
-        ro.disconnect()
-        cancelAnimationFrame(raf)
-        root.classList.remove('is-pinned')
-        document.documentElement.classList.remove('nav-away')
-      }
+      // on a phone the steps simply stack down the page, so nothing is held (see .tl in solae.css)
+      const mm = gsap.matchMedia()
+      mm.add('(min-width: 48rem)', () => hold(root))
+      return () => mm.revert()
     },
     { scope: ref },
   )
+
+
 
   return (
     <section className="tl" ref={ref} data-manual aria-labelledby="tl-title">

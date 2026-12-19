@@ -82,7 +82,7 @@ export function WaitlistForm({
           aria-invalid={!!note?.error}
           aria-describedby={`${id}-note`}
           className={cn(
-            'h-[46px] flex-1 rounded-full border-berry/25 bg-cream/55 px-5 text-[15px] text-berry shadow-none placeholder:text-berry/45 focus-visible:border-berry focus-visible:ring-0 aria-invalid:border-[#A3263C] aria-invalid:ring-0 md:text-[15px]',
+            'h-[46px] flex-1 rounded-full border-berry/25 bg-cream/55 px-5 text-[16px] text-berry shadow-none placeholder:text-berry/45 focus-visible:border-berry focus-visible:ring-0 aria-invalid:border-[#A3263C] aria-invalid:ring-0 md:text-[15px]',
             cta && 'h-10 border-0 bg-transparent focus-visible:border-0',
           )}
         />
