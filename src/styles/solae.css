@@ -988,3 +988,115 @@ body:has(.atc) .foot__in { padding-bottom: calc(var(--atc-h) + 1.5rem); }
   .foot__legal > .foot__social { display: none; }
   .foot__legal > .foot__credit { grid-column: span 2; }
 }
+
+/* ==========================================================================
+   PHONES: room for a thumb and type that reads in the sun. Every tap target
+   is at least 44px tall (small text links keep their look and get a larger
+   invisible hit area), nothing reads smaller than 10px, email fields are
+   16px so iOS does not zoom on them, the menu leads straight to the three
+   designs, the bag suggestions become a list, and her story stacks down the
+   page instead of holding the scroll.
+   ========================================================================== */
+@media (max-width: 860px) {
+  /* bar, header */
+  :root { --bar-h: 34px; }
+  .announce { font-size: 10px; letter-spacing: .12em; }
+  .nav__burger { width: 44px; height: 44px; margin-left: -12px; }
+  .nav__logo { padding: 11px 6px; }
+  .nav__bag { height: 44px; padding-left: 12px; font-size: 11px; }
+
+  /* small text links: a 44px hit area around the words, without moving them (.sh__cat is already placed absolutely) */
+  :is(.announce button, .tl__link, .band__all, .crumbs a, .atc__guide, .qv__guide, .qv__more, .bagv__bar :is(a, button), .bline__end button, .allsets__head .slink, .foot__col .slink, .foot__credit .slink, .cat-filters__end button, .cat-sort__end button) { position: relative; }
+  :is(.announce button, .sh__cat, .tl__link, .band__all, .atc__guide, .qv__guide, .qv__more, .bagv__bar :is(a, button), .bline__end button, .allsets__head .slink, .cat-filters__end button, .cat-sort__end button)::after { content: ""; position: absolute; inset: -14px -8px; }
+  .crumbs a::after { content: ""; position: absolute; inset: -16px -4px; }
+  .foot__col ul { gap: 1.25rem; }
+  :is(.foot__col, .foot__credit) .slink::after { content: ""; position: absolute; inset: -.625rem -.5rem; }
+
+  /* type */
+  .sh__cat { font-size: 11.5px; }
+  .tl__link, .band__all, .qv__guide, .qv__more { font-size: 10.5px; }
+  .crumbs, .pdp__label, .drow__item figcaption, .cat-tile span { font-size: 11px; }
+  .pairs__chips { font-size: 12px; }
+  .pdp__panel figcaption { font-size: 10.5px; }
+
+  /* buttons */
+  .pill { height: 44px; padding-inline: 26px; font-size: 10.5px; }
+  .sh__toggle > * { height: 42px; font-size: 9.5px; letter-spacing: .14em; }
+  .band__bar .tabs button { padding-block: 13px; font-size: 10.5px; }
+  .rev__nav { gap: 0; margin-right: -10px; }
+  .rev__arrow { width: 44px; height: 44px; }
+  .cell__bar { height: 44px; }
+  .cell__add { font-size: 10px; }
+
+  /* email fields at 16px, and their buttons a thumb tall */
+  .foot__input, .notify__form input { font-size: 16px; }
+  .notify__form button[type="submit"] { height: 44px; font-size: 10px; }
+
+  /* menu: bigger links, then the three designs, then the bag and the waitlist */
+  .menu { overflow-y: auto; padding-bottom: 32px; }
+  .menu__close { width: 44px; height: 44px; margin-left: -2px; }
+  .menu__nav { margin-top: 2vh; }
+  .menu__nav > a { padding-block: 20px; font-size: 14px; }
+  .menu__sets { margin-top: 28px; animation: menu-item .9s var(--ease) both; animation-delay: calc(var(--i) * 50ms + 200ms); }
+  .menu__label { margin-bottom: 12px; font: 500 10.5px/1 var(--font-sans); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-3); }
+  .menu__sets ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .menu__sets a { display: grid; gap: 8px; }
+  .menu__sets img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--sand); }
+  .menu__sets span { font: 400 14px/1.2 var(--font-serif); color: var(--ink); }
+  .menu__small { gap: 0; margin-top: 20px; font-size: 11px; }
+  .menu__small button { min-height: 44px; }
+
+  /* shop: the bar, the filters and the sort list */
+  .cat-bar__btn { height: 44px; font-size: 10.5px; }
+  .cat-select { padding-block: 13px; font-size: 12px; }
+  .cat-opt { padding-block: 11px; font-size: 10.5px; }
+  .cat-group__label { font-size: 10.5px; }
+  .cat-filters__end button, .cat-sort__end button { font-size: 10.5px; }
+  .scard__quick { width: 40px; height: 40px; }
+
+  /* product page: a thumb-sized bar along the foot */
+  :root { --atc-h: 140px; }
+  .atc { gap: 8px 10px; }
+  .atc__size .atc__label, .atc__guide { font-size: 10.5px; }
+  .atc__sizes button { height: 42px; font-size: 12px; }
+  .qtybox { width: 120px; height: 46px; }
+  .qtybox button { width: 40px; }
+  .qtybox span { font-size: 14px; }
+  .atc__add { height: 46px; gap: 10px; padding-inline: 14px; white-space: nowrap; letter-spacing: .14em; }
+
+  /* quick view */
+  .qv__swatches { gap: 12px; }
+  .qv__swatches button { width: 32px; height: 32px; }
+  .qv__sizes button { height: 44px; }
+
+  /* bag: the suggestions as a list, a small picture beside the name */
+  .mini, .mini--3 { grid-template-columns: minmax(0, 1fr); }
+  .mini__link { grid-template-columns: 64px minmax(0, 1fr); grid-template-rows: auto auto; align-content: center; gap: 4px 14px; padding: 12px; }
+  .mini__img { grid-column: 1; grid-row: 1 / span 2; margin: 0; }
+  .mini__name { align-self: end; font-size: 11.5px; }
+  .mini__sub { align-self: start; font-size: 12.5px; }
+  .mini__add { flex-direction: row; align-items: center; min-height: 44px; font-size: 10px; }
+}
+
+/* her story on a phone: the steps down the page on a line with a dot for each, a picture beside the words */
+@media (max-width: 47.99rem) {
+  .tl:not(.is-pinned) .tl__pin { padding-block: 12px 56px; overflow: visible; }
+  .tl:not(.is-pinned) .tl__track { width: auto; padding-top: 12px; }
+  .tl__line { left: calc(var(--g) + 3px); right: auto; top: 24px; bottom: 0; width: 1px; height: auto; }
+  .tl__dot { top: 9px; }
+  .tl__fill { top: 0; width: 1px; height: 100%; }
+  .tl__list { flex-direction: column; gap: 44px; }
+  .tl__item, .tl__item:last-child { flex: none; padding: 0 0 0 26px; }
+  .tl__title { margin-bottom: 16px; font-size: 21px; }
+  .tl__body { grid-template-columns: minmax(0, 44%) minmax(0, 1fr); gap: 16px; }
+  .tl__text, .tl__item--low .tl__text { align-self: center; font-size: 13.5px; line-height: 1.6; }
+}
+
+/* the narrowest phones: the hero choice and the add button keep to one line */
+@media (max-width: 360px) {
+  .announce { font-size: 9px; letter-spacing: .06em; }
+  .sh__toggle > * { padding-inline: 12px; font-size: 8.5px; letter-spacing: .12em; }
+  .atc__add { letter-spacing: .1em; padding-inline: 12px; }
+  .qtybox { width: 108px; }
+  .qtybox button { width: 36px; }
+}

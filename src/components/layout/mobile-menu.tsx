@@ -4,6 +4,7 @@ import { useBag } from '@/app/bag'
 import { TransitionLink } from '@/app/transition'
 import { useUI } from '@/app/ui'
 import { Logo } from '@/components/brand/logo'
+import { SETS } from '@/data/sets'
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet'
 
 const i = (n: number) => ({ '--i': n }) as CSSProperties
@@ -39,7 +40,20 @@ export function MobileMenu() {
           <TransitionLink to="/story" style={i(2)}>
             Our story
           </TransitionLink>
-          <div className="menu__small" style={i(3)}>
+          <div className="menu__sets" style={i(3)}>
+            <p className="menu__label">Collection 01</p>
+            <ul>
+              {SETS.map((s) => (
+                <li key={s.slug}>
+                  <TransitionLink to={`/sets/${s.slug}`}>
+                    <img src={s.photo.src} alt="" loading="lazy" />
+                    <span>{s.name}</span>
+                  </TransitionLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="menu__small" style={i(4)}>
             <button type="button" onClick={() => openSheet('bag')}>Bag ({count})</button>
             <button type="button" onClick={() => openSheet('waitlist')}>Join the waitlist</button>
           </div>
