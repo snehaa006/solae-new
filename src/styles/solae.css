@@ -1078,20 +1078,6 @@ body:has(.atc) .foot__in { padding-bottom: calc(var(--atc-h) + 1.5rem); }
   .mini__add { flex-direction: row; align-items: center; min-height: 44px; font-size: 10px; }
 }
 
-/* her story on a phone: the steps down the page on a line with a dot for each, a picture beside the words */
-@media (max-width: 47.99rem) {
-  .tl:not(.is-pinned) .tl__pin { padding-block: 12px 56px; overflow: visible; }
-  .tl:not(.is-pinned) .tl__track { width: auto; padding-top: 12px; }
-  .tl__line { left: calc(var(--g) + 3px); right: auto; top: 24px; bottom: 0; width: 1px; height: auto; }
-  .tl__dot { top: 9px; }
-  .tl__fill { top: 0; width: 1px; height: 100%; }
-  .tl__list { flex-direction: column; gap: 44px; }
-  .tl__item, .tl__item:last-child { flex: none; padding: 0 0 0 26px; }
-  .tl__title { margin-bottom: 16px; font-size: 21px; }
-  .tl__body { grid-template-columns: minmax(0, 44%) minmax(0, 1fr); gap: 16px; }
-  .tl__text, .tl__item--low .tl__text { align-self: center; font-size: 13.5px; line-height: 1.6; }
-}
-
 /* the narrowest phones: the hero choice and the add button keep to one line */
 @media (max-width: 360px) {
   .announce { font-size: 9px; letter-spacing: .06em; }
@@ -1099,4 +1085,61 @@ body:has(.atc) .foot__in { padding-bottom: calc(var(--atc-h) + 1.5rem); }
   .atc__add { letter-spacing: .1em; padding-inline: 12px; }
   .qtybox { width: 108px; }
   .qtybox button { width: 36px; }
+}
+
+/* ==========================================================================
+   HOME ON A PHONE, AT JOHN HARDY'S PHONE SIZES (their collection page at
+   390px wide): a 3:4 picture under the header; banners 3:4 with their words
+   centred at the foot; words centred in a 34px margin with 28px titles and
+   13px text; a row of pictures 83vw wide with the next one showing; her
+   picture across the full width at 5:6 with the quote centred under it at
+   18px; and the story held while its steps slide past, pictures 81vw at 4:5
+   with 13px words in a column beside them. What is on the page stays.
+   ========================================================================== */
+@media (max-width: 47.99rem) {
+  /* hero: 3:4 under the header */
+  .sh__stage { height: calc(var(--nav-h) + 133.333vw); min-height: 0; }
+
+  /* the two collections: 3:4, words centred at the foot */
+  .feat__row .feat__hero { aspect-ratio: 3 / 4; padding: 1.5rem 1.25rem 1.75rem; }
+  .feat__row .feat__over { align-items: center; gap: .75rem; text-align: center; }
+  .feat__row .feat__title { align-self: center; font-size: 28px; line-height: 1.2; }
+  .feat__row .feat__side { align-items: center; gap: 1.25rem; width: min(100%, 20rem); }
+  .feat__row .feat__side p { font-size: 13px; line-height: 1.5; }
+  .feat__row .feat__side .obtn { width: auto; }
+
+  /* in the box: the words centred, then the pictures 83vw wide with the next one showing */
+  .drow { gap: 32px; padding: 56px 0; }
+  .drow__copy { justify-items: center; max-width: none; padding-inline: 34px; text-align: center; }
+  .drow__copy .caps-h { font-size: 28px; line-height: 1.5; }
+  .drow__copy .copy { font-size: 13px; line-height: 1.5; }
+  .drow__row { grid-auto-columns: 83vw; gap: 16px; padding-inline: 16px; scroll-padding-inline: 16px; scroll-snap-type: x mandatory; }
+  .drow__tile { aspect-ratio: 324 / 384; }
+
+  /* her story: held with the line about 88px from the top, pictures 81vw at 4:5, words 13px in a 47vw column beside them */
+  .tl__pin { min-height: 0; padding-top: 88px; }
+  .tl__item { flex-basis: 149vw; }
+  .tl__item:last-child { flex-basis: auto; }
+  .tl__title { margin-bottom: 22px; font-size: 24px; line-height: 30px; }
+  .tl__body { grid-template-columns: 81vw 47vw; gap: 6vw; }
+  .tl__text { font-size: 13px; line-height: 1.5; }
+
+  /* Ghalia: her picture across the full width at 5:6, the quote centred under it */
+  .hand__media { aspect-ratio: 390 / 470; }
+  .hand__panel { padding: 48px 32px 56px; }
+  .hand__text { width: 100%; text-align: center; }
+  .hand__quote p { font-size: 18px; line-height: 27px; }
+  .hand__word { width: 52%; margin: 24px auto 0; }
+  .hand__text .hand__link { margin-top: 24px; }
+
+  /* reviews: cards the size of the picture row */
+  .rev__item { width: 83vw; height: auto; aspect-ratio: 324 / 384; }
+
+  /* our story page: her picture across the full width at 5:6 too */
+  .gh__pic { width: calc(100% + 32px); margin-inline: -16px; aspect-ratio: 390 / 470; }
+}
+/* short phones (the first iPhone SE): the held story starts a little higher so the pictures stay whole */
+@media (max-width: 47.99rem) and (max-height: 620px) {
+  .tl__pin { padding-top: 60px; }
+  .tl__title { margin-bottom: 14px; }
 }
