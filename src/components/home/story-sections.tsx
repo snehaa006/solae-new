@@ -152,7 +152,7 @@ const STEPS: Step[] = [
   },
 ]
 
-/** Holds the timeline in place while its track slides past (screens from 48rem) */
+/** Holds the timeline in place while its track slides past */
 function hold(root: HTMLElement) {
   const q = gsap.utils.selector(root)
   const pin = q('.tl__pin')[0] as HTMLElement
@@ -228,11 +228,8 @@ export function Timeline() {
   useGSAP(
     () => {
       if (reduceMotion || !ref.current) return
-      const root = ref.current
-      // on a phone the steps simply stack down the page, so nothing is held (see .tl in solae.css)
-      const mm = gsap.matchMedia()
-      mm.add('(min-width: 48rem)', () => hold(root))
-      return () => mm.revert()
+      // held on every screen; on a phone at John Hardy's phone sizes (see .tl in solae.css)
+      return hold(ref.current)
     },
     { scope: ref },
   )
